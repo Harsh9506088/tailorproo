@@ -8,6 +8,8 @@ import 'package:tailorproo/Screens/Customer/Screens/CustomerListScreen.dart';
 import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
 import '../../Core/Network/api_client.dart';
+import '../../Core/whatsapp.dart';
+import '../../l10n/app_localizations.dart';
 
 import '../Customer/Bloc/CustomerDetailBloc.dart';
 import '../Customer/Bloc/CustomerDetailEvent.dart';
@@ -356,9 +358,7 @@ class _Header extends StatelessWidget {
                 const Spacer(),
                 InkWell(
                   borderRadius: BorderRadius.circular(30),
-                  onTap: () {
-                    // TODO: launch dialer (e.g. via url_launcher).
-                  },
+                  onTap: () => callNumber(customer.mobileNumber),
                   child: Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
@@ -398,7 +398,7 @@ class _Header extends StatelessWidget {
                                 ? customer.name[0].toUpperCase()
                                 : '?',
                             style: AppFonts.style(
-                              color: AppColors.primary,
+                              color: AppColors.white,
                               fontSize: sizes.titleFontSize,
                               fontWeight: FontWeight.w700,
                             ),
@@ -416,7 +416,7 @@ class _Header extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: AppFonts.style(
-                          color: AppColors.primary,
+                          color: AppColors.white,
                           fontSize: sizes.titleFontSize,
                           fontWeight: FontWeight.w700,
                         ),
@@ -444,7 +444,59 @@ class _Header extends StatelessWidget {
                 ),
               ],
             ),
+            SizedBox(height: sizes.cardSpacing),
+            Row(
+              children: [
+                Expanded(
+                  child: _ContactButton(
+                    icon: Icons.call_rounded,
+                    label: AppLocalizations.of(context)!.callAction,
+                    onTap: () => callNumber(customer.mobileNumber),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _ContactButton(
+                    icon: Icons.chat_rounded,
+                    label: AppLocalizations.of(context)!.whatsappAction,
+                    onTap: () => openWhatsApp(context, customer.mobileNumber, ''),
+                  ),
+                ),
+              ],
+            ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A big light button on the dark header: call the customer, or open WhatsApp.
+class _ContactButton extends StatelessWidget {
+  const _ContactButton({required this.icon, required this.label, required this.onTap});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white.withValues(alpha: 0.14),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onTap,
+        child: SizedBox(
+          height: 52,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, color: Colors.white, size: 24),
+              const SizedBox(width: 8),
+              Text(label, style: AppFonts.style(fontSize: 17, fontWeight: FontWeight.w700, color: Colors.white)),
+            ],
+          ),
         ),
       ),
     );
