@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../Core/Theme/tokens.dart';
 import '../../l10n/app_localizations.dart';
 
 /// One place for what an order's status is called, how it looks, and what
@@ -22,12 +23,12 @@ class OrderStatusWords {
   }
 
   static Color color(String status) => switch (status.toUpperCase()) {
-        'PENDING' || 'CONFIRMED' => Colors.orange.shade800,
-        'IN_PROGRESS' => Colors.blue.shade700,
-        'READY' => Colors.green.shade700,
-        'DELIVERED' => Colors.grey.shade700,
-        'CANCELLED' || 'RETURNED' => Colors.red.shade700,
-        _ => Colors.black87,
+        'PENDING' || 'CONFIRMED' => TpColors.statusNew,
+        'IN_PROGRESS' => TpColors.statusStitching,
+        'READY' => TpColors.statusReady,
+        'DELIVERED' => TpColors.statusDone,
+        'CANCELLED' || 'RETURNED' => TpColors.late,
+        _ => TpColors.inkMuted,
       };
 
   static IconData icon(String status) => switch (status.toUpperCase()) {
