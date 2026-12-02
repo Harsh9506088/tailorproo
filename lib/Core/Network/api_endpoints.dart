@@ -1,8 +1,13 @@
 class ApiEndpoints {
   ApiEndpoints._();
 
-  static const String baseUrl =
-      'https://tailorpro-backend-287588540657.asia-south1.run.app/api/v1';
+  /// Override for local testing:
+  ///   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:5050/api/v1
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue:
+        'https://tailorpro-backend-287588540657.asia-south1.run.app/api/v1',
+  );
 
   static const String register = '/auth/register';
   static const String login = '/auth/login';
