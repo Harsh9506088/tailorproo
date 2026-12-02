@@ -7,6 +7,7 @@ import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Data/Models/OrderModel.dart';
+import '../NewOrder/new_order_wizard.dart';
 import '../Screens/QuickOrderScreen.dart';
 
 enum OrderCreateMode { detailed, quick }
@@ -29,7 +30,7 @@ Future<dynamic> startNewOrderFlow(
 
   final Widget screen = mode == OrderCreateMode.quick
       ? QuickOrderScreen(customer: customer)
-      : CreateOrderScreen(customer: customer);
+      : NewOrderWizard(customer: customer);
 
   return Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 }
