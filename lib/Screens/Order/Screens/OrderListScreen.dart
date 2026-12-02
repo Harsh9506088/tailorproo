@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../order_status.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -40,32 +41,11 @@ const List<String> kOrderStatuses = [
   'CANCELLED',
 ];
 
-Color statusColor(String status) {
-  switch (status.toUpperCase()) {
-    case 'PENDING':
-      return Colors.orange.shade700;
-    case 'IN_PROGRESS':
-      return Colors.blue.shade700;
-    case 'READY':
-      return Colors.purple.shade700;
-    case 'DELIVERED':
-      return Colors.green.shade700;
-    case 'CANCELLED':
-      return Colors.red.shade700;
-    default:
-      return AppColors.black;
-  }
-}
+Color statusColor(String status) => OrderStatusWords.color(status);
 
-// NOTE: kept English-only by design — this derives the display label from
-// the API's status enum ('IN_PROGRESS' -> 'In Progress'), not free text,
-// so it isn't wired through AppLocalizations.
-String statusLabel(String status) {
-  return status
-      .split('_')
-      .map((w) => w.isEmpty ? w : '${w[0]}${w.substring(1).toLowerCase()}')
-      .join(' ');
-}
+/// The status in the app's language (New, Stitching, Ready…).
+String statusLabel(BuildContext context, String status) =>
+    OrderStatusWords.label(context, status);
 
 class OrderListScreen extends StatelessWidget {
   final bool showBackButton;
@@ -626,7 +606,7 @@ class _StatusFilterRow extends StatelessWidget {
           for (final status in kOrderStatuses) ...[
             SizedBox(width: sizes.cardSpacing * 0.5),
             _FilterChip(
-              label: statusLabel(status),
+              label: statusLabel(context, status),
               active: selected == status,
               color: statusColor(status),
               onTap: () => onSelected(status),

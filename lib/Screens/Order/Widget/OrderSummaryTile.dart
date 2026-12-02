@@ -72,7 +72,7 @@ class OrderSummaryTile extends StatelessWidget {
       orderNumber: orderNumber,
       balanceAmount: balanceAmount,
       garmentSummary: _summary(l10n),
-      statusLabel: statusLabel(status),
+      statusLabel: statusLabel(context, status),
       statusColor: statusColor(status),
       totalAmount: totalAmount,
       dueDateLabel: _dateLabel(l10n),

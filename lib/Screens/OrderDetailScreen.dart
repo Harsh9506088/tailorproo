@@ -691,7 +691,7 @@ class _Header extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        statusLabel(order.status),
+                        statusLabel(context, order.status),
                         style: AppFonts.style(
                           color: Colors.white.withValues(alpha: 0.85),
                           fontSize: sizes.labelFontSize,
@@ -815,7 +815,7 @@ class _StatusOptionTile extends StatelessWidget {
               SizedBox(width: sizes.cardSpacing * 0.7),
               Expanded(
                 child: Text(
-                  statusLabel(status),
+                  statusLabel(context, status),
                   style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
@@ -1030,7 +1030,7 @@ class _StatusTimeline extends StatelessWidget {
         children: [
           for (int i = 0; i < _flow.length; i++) ...[
             _StageDot(
-              label: statusLabel(_flow[i]),
+              label: statusLabel(context, _flow[i]),
               color: statusColor(_flow[i]),
               done: i <= currentIndex,
               isCurrent: i == currentIndex,
@@ -1760,7 +1760,7 @@ class _StatusBottomBar extends StatelessWidget {
                         ),
                         const SizedBox(width: 7),
                         Text(
-                          statusLabel(status),
+                          statusLabel(context, status),
                           style: AppFonts.style(
                             color: color,
                             fontSize: sizes.labelFontSize,

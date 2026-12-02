@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Order/order_status.dart';
 import 'package:flutter/services.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
@@ -13,11 +14,8 @@ import 'Customerdetailsharead.dart';
 // CustomerOrdersScreen — full list of a customer's orders, with a quick
 // status filter row. Reached via "View All" on the detail screen.
 //
-// NOTE: the filter chip values ('All', 'Pending', 'Ready', 'Delivered')
-// are intentionally kept in English — they are compared directly against
-// CustomerOrder.status, which is also kept English-only for that same
-// reason (see Customerdetailsharead.dart). Localizing the display text
-// here without a separate matching key would break the filter logic.
+// The chips filter on the API's status (PENDING, READY…) and show it in
+// the app's language, so filtering works in Hindi too.
 // ---------------------------------------------------------------------------
 class CustomerOrdersScreen extends StatefulWidget {
   final Customer customer;
@@ -66,7 +64,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
               child: _FilterRow(
                 sizes: sizes,
                 selected: _filter,
-                options: const ['All', 'Pending', 'Ready', 'Delivered'],
+                options: const ['All', 'PENDING', 'IN_PROGRESS', 'READY', 'DELIVERED'],
                 onSelected: (value) => setState(() => _filter = value),
               ),
             ),
@@ -164,7 +162,9 @@ class _FilterRow extends StatelessWidget {
                 ),
               ),
               child: Text(
-                option,
+                option == 'All'
+                    ? AppLocalizations.of(context)!.allFilter
+                    : OrderStatusWords.label(context, option),
                 style: AppFonts.style(
                   color: isSelected
                       ? AppColors.white

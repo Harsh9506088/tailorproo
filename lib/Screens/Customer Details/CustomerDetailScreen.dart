@@ -57,26 +57,9 @@ class _CustomerDetailScreenBody extends StatelessWidget {
       id: o.orderNumber,
       itemName: garmentNames.isEmpty ? 'Order' : garmentNames,
       orderDate: DateTime.tryParse(o.orderDate) ?? DateTime.now(),
-      status: _statusLabel(o.status),
+      status: o.status.toUpperCase(),
       notes: (o.notes != null && o.notes!.trim().isNotEmpty) ? o.notes : null,
     );
-  }
-
-  String _statusLabel(String raw) {
-    switch (raw.toUpperCase()) {
-      case 'PENDING':
-        return 'Pending';
-      case 'IN_PROGRESS':
-        return 'Ready';
-      case 'READY':
-        return 'Ready';
-      case 'DELIVERED':
-        return 'Delivered';
-      case 'CANCELLED':
-        return 'Cancelled';
-      default:
-        return raw;
-    }
   }
 
   // Every order ITEM becomes one measurement card, dated by its order.

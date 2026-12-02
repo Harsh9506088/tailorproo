@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../Order/order_status.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../AppColors.dart';
@@ -106,16 +107,7 @@ String formatOrderDate(DateTime date) {
   return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
 
-Color orderStatusColor(String status) {
-  switch (status.toLowerCase()) {
-    case 'delivered':
-      return const Color(0xFF2E7D32);
-    case 'ready':
-      return const Color(0xFF1565C0);
-    default:
-      return const Color(0xFFB26A00);
-  }
-}
+Color orderStatusColor(String status) => OrderStatusWords.color(status);
 
 // ---------------------------------------------------------------------------
 // ExpandableCard — tap header to expand/collapse details. Used by both
@@ -279,7 +271,7 @@ class OrderCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
-              order.status,
+              OrderStatusWords.label(context, order.status),
               style: AppFonts.style(
                 color: statusColor,
                 fontWeight: FontWeight.w700,
