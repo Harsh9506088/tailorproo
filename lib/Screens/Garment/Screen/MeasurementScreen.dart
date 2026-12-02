@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
@@ -748,7 +747,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
         : 640.0;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: MultiBlocListener(
@@ -889,7 +888,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
   ) {
     if (state.status == GarmentListStatus.loading && state.garments.isEmpty) {
       return const Center(
-        child: SpinKitWave(color: AppColors.primary, size: 36),
+        child: SizedBox(width: 36, height: 36, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
       );
     }
 
@@ -926,7 +925,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
             return const Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
               child: Center(
-                child: SpinKitWave(color: AppColors.primary, size: 24),
+                child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
               ),
             );
           }
@@ -983,13 +982,6 @@ class _CategoryCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
       ),
       child: Column(
         children: [
@@ -1153,10 +1145,7 @@ class _CategoryCard extends StatelessWidget {
                           alignment: Alignment.centerRight,
                           child: Padding(
                             padding: EdgeInsets.symmetric(vertical: 6),
-                            child: SpinKitWave(
-                              color: AppColors.primary,
-                              size: 20,
-                            ),
+                            child: SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                           ),
                         );
                       }
@@ -1362,7 +1351,7 @@ class _PrimaryButton extends StatelessWidget {
                 ? const SizedBox(
                     height: 20,
                     width: 20,
-                    child: SpinKitWave(color: AppColors.white, size: 18),
+                    child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.white)),
                   )
                 : Text(
                     label,
@@ -1419,7 +1408,7 @@ class _FieldChip extends StatelessWidget {
                   child: SizedBox(
                     width: 14,
                     height: 14,
-                    child: SpinKitWave(color: AppColors.primary, size: 14),
+                    child: SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                   ),
                 )
               : InkWell(

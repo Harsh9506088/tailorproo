@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Core/Network/api_client.dart';
 import '../../../Widget/AppHeader.dart';
@@ -253,7 +254,7 @@ class _BottomBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
       decoration: const BoxDecoration(
         color: AppColors.background,
-        boxShadow: [BoxShadow(color: AppColors.shadow, blurRadius: 12, offset: Offset(0, -4))],
+        border: Border(top: BorderSide(color: TpColors.line)),
       ),
       child: SafeArea(
         top: false,

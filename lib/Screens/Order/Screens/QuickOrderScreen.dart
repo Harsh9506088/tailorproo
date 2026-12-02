@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/CreateOrderScreen.dart';
@@ -392,7 +391,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
           final balance = _total - _advance;
 
           return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
+            value: SystemUiOverlayStyle.dark,
             child: Scaffold(
               backgroundColor: AppColors.background,
               body: Stack(
@@ -531,7 +530,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
                     Container(
                       color: Colors.black.withValues(alpha: 0.35),
                       child: const Center(
-                        child: SpinKitWave(color: AppColors.primary, size: 36),
+                        child: SizedBox(width: 36, height: 36, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                       ),
                     ),
                 ],

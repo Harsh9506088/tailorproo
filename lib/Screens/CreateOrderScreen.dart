@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
@@ -1208,7 +1207,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                   : createState.status == CreateOrderStatus.loading;
 
               return AnnotatedRegion<SystemUiOverlayStyle>(
-                value: SystemUiOverlayStyle.light,
+                value: SystemUiOverlayStyle.dark,
                 child: Scaffold(
                   backgroundColor: AppColors.background,
                   body: Stack(
@@ -1279,10 +1278,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                                   vertical: 20,
                                                 ),
                                                 child: Center(
-                                                  child: SpinKitWave(
-                                                    color: AppColors.primary,
-                                                    size: 28,
-                                                  ),
+                                                  child: SizedBox(width: 28, height: 28, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                                                 ),
                                               );
                                             }
@@ -1611,10 +1607,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                         Container(
                           color: Colors.black.withValues(alpha: 0.35),
                           child: const Center(
-                            child: SpinKitWave(
-                              color: AppColors.primary,
-                              size: 36,
-                            ),
+                            child: SizedBox(width: 36, height: 36, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                           ),
                         ),
                     ],
@@ -1774,13 +1767,6 @@ class SelectedCustomerCard extends StatelessWidget {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
       ),
       child: Row(
         children: [
@@ -2441,7 +2427,7 @@ class _MeasurementFields extends StatelessWidget {
                 SizedBox(
                   width: 13,
                   height: 13,
-                  child: SpinKitWave(color: accentColor, size: 13),
+                  child: SizedBox(width: 13, height: 13, child: CircularProgressIndicator(strokeWidth: 2, color: accentColor)),
                 ),
                 const SizedBox(width: 6),
                 Text(
@@ -2951,7 +2937,7 @@ class _PrimaryButton extends StatelessWidget {
                 ? const SizedBox(
                     height: 20,
                     width: 20,
-                    child: SpinKitWave(color: AppColors.black, size: 18),
+                    child: SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.black)),
                   )
                 : Text(
                     label,
@@ -2992,13 +2978,6 @@ class BottomBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.background,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 12,
-            offset: const Offset(0, -4),
-          ),
-        ],
       ),
       child: SafeArea(
         top: false,
@@ -3024,13 +3003,6 @@ class BottomBar extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.primary.withValues(alpha: 0.35),
-                          blurRadius: 12,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
                     ),
                     child: Center(
                       child: Text(
@@ -3296,7 +3268,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                 return const Padding(
                   padding: EdgeInsets.symmetric(vertical: 40),
                   child: Center(
-                    child: SpinKitWave(color: AppColors.primary, size: 32),
+                    child: SizedBox(width: 32, height: 32, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                   ),
                 );
               }
@@ -3381,7 +3353,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                     return const Padding(
                       padding: EdgeInsets.symmetric(vertical: 14),
                       child: Center(
-                        child: SpinKitWave(color: AppColors.primary, size: 22),
+                        child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary)),
                       ),
                     );
                   }

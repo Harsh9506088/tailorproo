@@ -61,13 +61,6 @@ class OrderTileWidget extends StatelessWidget {
             color: AppColors.surface,
             borderRadius: BorderRadius.circular(compact ? 16 : 20),
             border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.shadow,
-                blurRadius: compact ? 8 : 10,
-                offset: const Offset(0, 3),
-              ),
-            ],
           ),
           child: Row(
             crossAxisAlignment:

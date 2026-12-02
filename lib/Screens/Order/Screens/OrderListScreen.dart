@@ -5,7 +5,6 @@ import '../../../Core/UI/tp_widgets.dart';
 import '../Widget/next_step_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
@@ -117,7 +116,7 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
       context: context,
       barrierDismissible: false,
       builder: (_) =>
-          const Center(child: SpinKitWave(color: AppColors.primary, size: 36)),
+          const Center(child: SizedBox(width: 36, height: 36, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.primary))),
     );
 
     try {
@@ -300,7 +299,7 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
     final isGrid = sizes.sizeClass != AppSizeClass.small;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: MultiBlocListener(
