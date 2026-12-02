@@ -2252,6 +2252,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Coming up'**
   String get homeUpcoming;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @photoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photo'**
+  String get photoLabel;
 }
 
 class _AppLocalizationsDelegate

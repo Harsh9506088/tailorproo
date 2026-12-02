@@ -1184,4 +1184,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get homeUpcoming => 'आगे के दिन';
+
+  @override
+  String get languageLabel => 'भाषा';
+
+  @override
+  String get photoLabel => 'फोटो लगाएं';
 }

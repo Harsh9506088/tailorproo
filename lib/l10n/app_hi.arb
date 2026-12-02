@@ -357,5 +357,7 @@
   "homeTodayTitle": "आज",
   "homeDueLine": "{count} ऑर्डर देने हैं",
   "homeLateWord": "{count} देर से",
-  "homeUpcoming": "आगे के दिन"
+  "homeUpcoming": "आगे के दिन",
+  "languageLabel": "भाषा",
+  "photoLabel": "फोटो लगाएं"
 }

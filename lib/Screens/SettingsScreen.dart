@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
-import '../AppColors.dart';
+import '../Core/Theme/tokens.dart';
+import '../Widget/AppHeader.dart';
+import '../Core/UI/tp_widgets.dart';
 import '../Constants/AppSizeClass.dart';
 import '../Constants/Local/LocaleCubit.dart';
 
@@ -27,32 +28,14 @@ class SettingsScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text(
-          l10n.logoutTitle,
-          style: AppFonts.style(fontWeight: FontWeight.w700),
-        ),
-        content: Text(
-          l10n.logoutConfirm,
-          style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.65)),
-        ),
+        title: Text(l10n.logoutTitle),
+        content: Text(l10n.logoutConfirm),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              l10n.cancel,
-              style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.6)),
-            ),
-          ),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.cancel)),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              l10n.logoutTitle,
-              style: AppFonts.style(
-                color: Colors.red.shade600,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            style: TextButton.styleFrom(foregroundColor: TpColors.late),
+            child: Text(l10n.logoutTitle),
           ),
         ],
       ),
@@ -64,10 +47,9 @@ class SettingsScreen extends StatelessWidget {
     await SessionManager.clearSession();
 
     if (!context.mounted) return;
-    Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (context) => const LoginScreen()),
-      (route) => false,
-    );
+    Navigator.of(
+      context,
+    ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const LoginScreen()), (route) => false);
   }
 
   @override
@@ -76,62 +58,58 @@ class SettingsScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: Column(
           children: [
-            _Header(sizes: sizes),
+            AppHeader(sizes: sizes, showBackButton: false, title: l10n.settingsTitle),
             Expanded(
-              child: SafeArea(
-                top: false,
-                bottom: false,
-                child: ListView(
-                  padding: EdgeInsets.fromLTRB(
-                    sizes.horizontalPadding,
-                    sizes.cardSpacing * 1.3,
-                    sizes.horizontalPadding,
-                    sizes.cardSpacing,
+              child: ListView(
+                padding: const EdgeInsets.only(top: TpSpace.xs, bottom: TpSpace.xl),
+                children: [
+                  GroupedRows(
+                    children: [
+                      _SettingsTile(
+                        icon: Icons.storefront_outlined,
+                        title: l10n.profileTitle,
+                        subtitle: l10n.profileSubtitle,
+                        onTap: () =>
+                            Navigator.of(context).push(MaterialPageRoute(builder: (context) => const ProfileScreen())),
+                      ),
+                      _SettingsTile(
+                        icon: Icons.straighten_rounded,
+                        title: l10n.actionMeasurement,
+                        subtitle: l10n.measurementSubtitle,
+                        onTap: () => Navigator.of(
+                          context,
+                        ).push(MaterialPageRoute(builder: (context) => const MeasurementScreen())),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(TpSpace.m, TpSpace.xs, TpSpace.xs, TpSpace.xs),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.translate_rounded, color: TpColors.inkMuted),
+                            const SizedBox(width: TpSpace.m),
+                            Expanded(child: Text(l10n.languageLabel, style: TpText.bodyStrong())),
+                            const _LanguageToggle(),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
-                  children: [
-                    _SettingsTile(
-                      icon: Icons.person_rounded,
-                      title: l10n.profileTitle,
-                      subtitle: l10n.profileSubtitle,
-                      sizes: sizes,
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) => const ProfileScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: sizes.cardSpacing * 0.7),
-                    _SettingsTile(
-                      icon: Icons.straighten_rounded,
-                      title: l10n.actionMeasurement,
-                      subtitle: l10n.measurementSubtitle,
-                      sizes: sizes,
-                      onTap: () {
-                        Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) => const MeasurementScreen(),
-                          ),
-                        );
-                      },
-                    ),
-                    SizedBox(height: sizes.cardSpacing * 1.5),
-                    _SettingsTile(
-                      icon: Icons.logout_rounded,
-                      title: l10n.logoutTitle,
-                      subtitle: l10n.logoutSubtitle,
-                      sizes: sizes,
-                      isDestructive: true,
-                      onTap: () => _confirmLogout(context),
-                    ),
-                  ],
-                ),
+                  const SizedBox(height: TpSpace.l),
+                  GroupedRows(
+                    children: [
+                      _SettingsTile(
+                        icon: Icons.logout_rounded,
+                        title: l10n.logoutTitle,
+                        subtitle: l10n.logoutSubtitle,
+                        isDestructive: true,
+                        onTap: () => _confirmLogout(context),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
@@ -141,133 +119,40 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Header — same gradient style, no back button (it's a tab root).
-// Settings icon replaced with the expanded EN/हिन्दी language toggle,
-// same pill widget used on LoginScreen.
-// ---------------------------------------------------------------------------
-class _Header extends StatelessWidget {
-  final AppSizes sizes;
-
-  const _Header({required this.sizes});
-
-  @override
-  Widget build(BuildContext context) {
-    final topInset = MediaQuery.of(context).padding.top;
-    final l10n = AppLocalizations.of(context)!;
-
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
-      ),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          topInset + 16,
-          sizes.horizontalPadding,
-          28,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.settingsTitle,
-                style: AppFonts.style(
-                  color: AppColors.primary,
-                  fontSize: sizes.titleFontSize,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const _LanguageToggle(),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// EN / HI pill toggle — reads + writes LocaleCubit. Same widget/pattern
-// as LoginScreen's _LanguageToggle, duplicated here so SettingsScreen
-// has no cross-file widget dependency on the Auth screen.
-// ---------------------------------------------------------------------------
+/// हिन्दी or English, as two words; the one in use is green and bold.
 class _LanguageToggle extends StatelessWidget {
   const _LanguageToggle();
 
   @override
   Widget build(BuildContext context) {
     final currentCode = context.watch<LocaleCubit>().state.languageCode;
-
-    Widget pill(String code, String label) {
-      final isSelected = currentCode == code;
-      return GestureDetector(
-        onTap: () => context.read<LocaleCubit>().changeLocale(code),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isSelected ? AppColors.primary : Colors.grey.shade300,
-              width: 1,
-            ),
-          ),
-          child: Text(
-            label,
-            style: AppFonts.style(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: isSelected ? AppColors.white : Colors.grey.shade700,
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          pill('en', 'English'),
-          const SizedBox(width: 4),
-          pill('hi', 'हिन्दी'),
-        ],
+    return SegmentedButton<String>(
+      showSelectedIcon: false,
+      segments: const [
+        ButtonSegment(value: 'hi', label: Text('हिन्दी')),
+        ButtonSegment(value: 'en', label: Text('English')),
+      ],
+      selected: {currentCode},
+      onSelectionChanged: (v) {
+        HapticFeedback.selectionClick();
+        context.read<LocaleCubit>().changeLocale(v.first);
+      },
+      style: SegmentedButton.styleFrom(
+        selectedBackgroundColor: TpColors.brandTint,
+        selectedForegroundColor: TpColors.brandDeep,
+        foregroundColor: TpColors.inkMuted,
+        side: const BorderSide(color: TpColors.line),
+        visualDensity: VisualDensity.compact,
       ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// One settings row — icon, title + subtitle, chevron. Supports a
-// destructive style (red tones) for actions like Logout.
-// ---------------------------------------------------------------------------
+/// One settings row: an icon, what it is and a line about it, an arrow.
 class _SettingsTile extends StatelessWidget {
   final IconData icon;
   final String title;
   final String subtitle;
-  final AppSizes sizes;
   final VoidCallback onTap;
   final bool isDestructive;
 
@@ -275,85 +160,32 @@ class _SettingsTile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
-    required this.sizes,
     required this.onTap,
     this.isDestructive = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = isDestructive
-        ? Colors.red.shade600
-        : AppColors.primaryDark;
-    final iconBg = isDestructive
-        ? Colors.red.shade50
-        : AppColors.primary.withValues(alpha: 0.18);
-    final titleColor = isDestructive ? Colors.red.shade600 : AppColors.black;
-
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.shadow,
-                blurRadius: 8,
-                offset: const Offset(0, 3),
+    final color = isDestructive ? TpColors.late : TpColors.ink;
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(TpSpace.m, TpSpace.s, TpSpace.s, TpSpace.s),
+        child: Row(
+          children: [
+            Icon(icon, color: isDestructive ? TpColors.late : TpColors.inkMuted),
+            const SizedBox(width: TpSpace.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: TpText.bodyStrong(color: color)),
+                  Text(subtitle, style: TpText.caption(color: TpColors.inkMuted)),
+                ],
               ),
-            ],
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: iconBg,
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  icon,
-                  color: iconColor,
-                  size: sizes.iconSize * 0.55,
-                ),
-              ),
-              SizedBox(width: sizes.cardSpacing),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppFonts.style(
-                        color: titleColor,
-                        fontSize: sizes.labelFontSize + 2,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle,
-                      style: AppFonts.style(
-                        color: AppColors.black.withValues(alpha: 0.5),
-                        fontSize: sizes.labelFontSize - 1,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.black.withValues(alpha: 0.3),
-                size: sizes.iconSize * 0.55,
-              ),
-            ],
-          ),
+            ),
+            if (!isDestructive) const Icon(Icons.chevron_right_rounded, color: TpColors.inkFaint),
+          ],
         ),
       ),
     );

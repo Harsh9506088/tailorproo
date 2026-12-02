@@ -1187,4 +1187,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeUpcoming => 'Coming up';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get photoLabel => 'Add photo';
 }

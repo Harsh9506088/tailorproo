@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/Profile/Data/Repository/ProfileRepository.dart';
 
-import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
+import '../../../Core/UI/tp_widgets.dart';
+import '../../../Widget/AppHeader.dart';
 import '../../../Constants/AppSizeClass.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -23,9 +23,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) =>
-      ProfileBloc(ProfileRepository(ApiClient()))
-        ..add(const ProfileRequested()),
+      create: (_) => ProfileBloc(ProfileRepository(ApiClient()))..add(const ProfileRequested()),
       child: const _ProfileView(),
     );
   }
@@ -40,333 +38,96 @@ class _ProfileView extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: Column(
           children: [
-            _Header(sizes: sizes, l10n: l10n),
+            AppHeader(sizes: sizes, title: l10n.profileTitle),
             Expanded(
-              child: SafeArea(
-                top: false,
-                bottom: false,
-                child: BlocBuilder<ProfileBloc, ProfileState>(
-                  builder: (context, state) {
-                    if (state.status == ProfileStatus.loading ||
-                        state.status == ProfileStatus.initial) {
-                      return const Center(
-                        child: SpinKitWave(color: AppColors.primary, size: 36),
-                      );
-                    }
+              child: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state.status == ProfileStatus.loading || state.status == ProfileStatus.initial) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
 
-                    if (state.status == ProfileStatus.failure) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                state.errorMessage ??
-                                    l10n.failedToLoadProfile,
-                                textAlign: TextAlign.center,
-                                style: AppFonts.style(
-                                  color: AppColors.black,
-                                ),
-                              ),
-                              SizedBox(height: sizes.cardSpacing),
-                              ElevatedButton(
-                                onPressed: () => context
-                                    .read<ProfileBloc>()
-                                    .add(const ProfileRequested()),
-                                child: Text(
-                                  l10n.retry,
-                                  style: const TextStyle(
-                                    color: AppColors.white,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    }
-
-                    final profile = state.profile!;
-
-                    return SingleChildScrollView(
-                      padding: EdgeInsets.fromLTRB(
-                        sizes.horizontalPadding,
-                        sizes.cardSpacing * 1.5,
-                        sizes.horizontalPadding,
-                        sizes.cardSpacing,
-                      ),
-                      child: Column(
-                        children: [
-                          CircleAvatar(
-                            radius: sizes.iconSize * 1.3,
-                            backgroundColor: AppColors.primary.withValues(
-                              alpha: 0.18,
-                            ),
-                            backgroundImage:
-                            (profile.shop?.logo != null &&
-                                profile.shop!.logo!.isNotEmpty)
-                                ? NetworkImage(profile.shop!.logo!)
-                                : null,
-                            child:
-                            (profile.shop?.logo == null ||
-                                profile.shop!.logo!.isEmpty)
-                                ? Icon(
-                              Icons.person_rounded,
-                              color: AppColors.primaryDark,
-                              size: sizes.iconSize * 1.3,
-                            )
-                                : null,
-                          ),
-                          SizedBox(height: sizes.cardSpacing),
-                          Text(
-                            profile.name,
-                            style: AppFonts.style(
-                              color: AppColors.black,
-                              fontSize: sizes.titleFontSize,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            profile.role,
-                            style: AppFonts.style(
-                              color: AppColors.black.withValues(alpha: 0.55),
-                              fontSize: sizes.labelFontSize,
-                            ),
-                          ),
-                          SizedBox(height: sizes.cardSpacing * 2),
-
-                          _InfoTile(
-                            icon: Icons.call_rounded,
-                            label: l10n.phoneLabel,
-                            value: profile.mobileNumber,
-                            sizes: sizes,
-                          ),
-                          SizedBox(height: sizes.cardSpacing * 0.7),
-                          _InfoTile(
-                            icon: Icons.storefront_rounded,
-                            label: l10n.shopIdLabel,
-                            value: profile.shopId.toString(),
-                            sizes: sizes,
-                          ),
-                          SizedBox(height: sizes.cardSpacing * 0.7),
-                          _InfoTile(
-                            icon: Icons.verified_user_rounded,
-                            label: l10n.statusLabel,
-                            value: profile.isActive
-                                ? l10n.activeStatus
-                                : l10n.inactiveStatus,
-                            sizes: sizes,
-                          ),
-                          SizedBox(height: sizes.cardSpacing * 2),
-
-                          _EditButton(sizes: sizes, l10n: l10n, profile: profile),
-                        ],
+                  if (state.status == ProfileStatus.failure) {
+                    return Center(
+                      child: ErrorNote(
+                        message: state.errorMessage ?? l10n.failedToLoadProfile,
+                        retryLabel: l10n.retry,
+                        onRetry: () => context.read<ProfileBloc>().add(const ProfileRequested()),
                       ),
                     );
-                  },
-                ),
+                  }
+
+                  final profile = state.profile!;
+                  final shop = profile.shop;
+                  final logo = shop?.logo;
+                  final hasLogo = logo != null && logo.isNotEmpty;
+
+                  return ListView(
+                    padding: const EdgeInsets.only(bottom: TpSpace.xl),
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(TpSpace.gutter, TpSpace.xs, TpSpace.gutter, TpSpace.m),
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 32,
+                              backgroundColor: TpColors.brandTint,
+                              backgroundImage: hasLogo ? NetworkImage(logo) : null,
+                              child: hasLogo
+                                  ? null
+                                  : const Icon(Icons.storefront_outlined, color: TpColors.brandDeep, size: 30),
+                            ),
+                            const SizedBox(width: TpSpace.m),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(shop?.name ?? profile.name, style: TpText.heading()),
+                                  Text(profile.name, style: TpText.body(color: TpColors.inkMuted)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      GroupedRows(
+                        children: [
+                          FactRow(label: l10n.phoneLabel, value: profile.mobileNumber),
+                          FactRow(label: l10n.shopIdLabel, value: profile.shopId.toString()),
+                          FactRow(
+                            label: l10n.statusLabel,
+                            value: profile.isActive ? l10n.activeStatus : l10n.inactiveStatus,
+                            valueColor: profile.isActive ? TpColors.statusReady : TpColors.late,
+                          ),
+                          if ((shop?.address ?? '').trim().isNotEmpty)
+                            FactRow(label: l10n.addressLabel, value: shop!.address!.trim()),
+                        ],
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(TpSpace.gutter, TpSpace.l, TpSpace.gutter, 0),
+                        child: OutlinedButton.icon(
+                          onPressed: () async {
+                            final updated = await Navigator.of(context).push<ProfileModel>(
+                              MaterialPageRoute(builder: (_) => EditProfileScreen(profile: profile)),
+                            );
+                            if (updated != null && context.mounted) {
+                              context.read<ProfileBloc>().add(const ProfileRequested());
+                            }
+                          },
+                          icon: const Icon(Icons.edit_outlined),
+                          label: Text(l10n.editProfile),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                        ),
+                      ),
+                    ],
+                  );
+                },
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  final AppSizes sizes;
-  final AppLocalizations l10n;
-
-  const _Header({required this.sizes, required this.l10n});
-
-  @override
-  Widget build(BuildContext context) {
-    final topInset = MediaQuery.of(context).padding.top;
-
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
-      ),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          topInset + 16,
-          sizes.horizontalPadding,
-          22,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Row(
-          children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () => Navigator.of(context).maybePop(),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.arrow_back_rounded,
-                  color: Colors.white,
-                  size: sizes.iconSize * 0.55,
-                ),
-              ),
-            ),
-            SizedBox(width: sizes.cardSpacing),
-            Text(
-              l10n.profileTitle,
-              style: AppFonts.style(
-                color: AppColors.primary,
-                fontSize: sizes.titleFontSize,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-  final AppSizes sizes;
-
-  const _InfoTile({
-    required this.icon,
-    required this.label,
-    required this.value,
-    required this.sizes,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.18),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              icon,
-              color: AppColors.primaryDark,
-              size: sizes.iconSize * 0.5,
-            ),
-          ),
-          SizedBox(width: sizes.cardSpacing),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: AppFonts.style(
-                    color: AppColors.black.withValues(alpha: 0.5),
-                    fontSize: sizes.labelFontSize - 2,
-                  ),
-                ),
-                Text(
-                  value,
-                  style: AppFonts.style(
-                    color: AppColors.black,
-                    fontSize: sizes.labelFontSize + 1,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _EditButton extends StatelessWidget {
-  final AppSizes sizes;
-  final AppLocalizations l10n;
-  final ProfileModel profile;
-
-  const _EditButton({
-    required this.sizes,
-    required this.l10n,
-    required this.profile,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: () async {
-          final updated = await Navigator.of(context).push<ProfileModel>(
-            MaterialPageRoute(
-              builder: (_) => EditProfileScreen(profile: profile),
-            ),
-          );
-          if (updated != null && context.mounted) {
-            context.read<ProfileBloc>().add(const ProfileRequested());
-          }
-        },
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Center(
-            child: Text(
-              l10n.editProfile,
-              style: AppFonts.style(
-                color: AppColors.white,
-                fontSize: sizes.labelFontSize + 2,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
         ),
       ),
     );

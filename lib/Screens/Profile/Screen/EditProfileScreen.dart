@@ -8,6 +8,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/Profile/Data/Repository/ProfileRepository.dart';
 
 import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
+import '../../../Widget/AppHeader.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
@@ -103,12 +105,11 @@ class _EditProfileViewState extends State<_EditProfileView> {
     final sizes = AppSizes.of(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: Column(
           children: [
-            _Header(sizes: sizes),
+            AppHeader(sizes: sizes, title: l10n.editProfileTitle),
             Expanded(
               child: SafeArea(
                 top: false,
@@ -234,7 +235,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
                               onChanged: isSubmitting
                                   ? null
                                   : (v) => setState(() => _changePassword = v),
-                              activeColor: AppColors.primary,
                               title: Text(
                                 l10n.changePassword,
                                 style: AppFonts.style(
@@ -277,34 +277,16 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                             SizedBox(height: sizes.cardSpacing * 2.5),
 
-                            Material(
-                              color: AppColors.primary,
-                              borderRadius: BorderRadius.circular(18),
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(18),
-                                onTap: isSubmitting ? null : () => _submit(context),
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 16),
-                                  alignment: Alignment.center,
-                                  child: isSubmitting
-                                      ? const SizedBox(
-                                    width: 22,
-                                    height: 22,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2.5,
-                                      color: AppColors.white,
-                                    ),
-                                  )
-                                      : Text(
-                                    l10n.saveChanges,
-                                    style: AppFonts.style(
-                                      color: AppColors.white,
-                                      fontSize: sizes.labelFontSize + 2,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
-                              ),
+                            FilledButton(
+                              onPressed: isSubmitting ? null : () => _submit(context),
+                              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                              child: isSubmitting
+                                  ? const SizedBox(
+                                      width: 22,
+                                      height: 22,
+                                      child: CircularProgressIndicator(strokeWidth: 2.4, color: TpColors.onBrand),
+                                    )
+                                  : Text(l10n.saveChanges),
                             ),
                           ],
                         ),
@@ -334,22 +316,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
       obscureText: obscureText,
       maxLines: obscureText ? 1 : maxLines,
       validator: validator,
-      style: AppFonts.style(color: AppColors.black),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: AppFonts.style(color: AppColors.black.withValues(alpha: 0.4)),
-        filled: true,
-        fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: BorderSide.none,
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Colors.redAccent),
-        ),
-      ),
+      style: TpText.body(),
+      decoration: InputDecoration(hintText: hint),
     );
   }
 }
@@ -363,78 +331,8 @@ class _FieldLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 6),
-      child: Text(
-        text,
-        style: AppFonts.style(
-          color: AppColors.black.withValues(alpha: 0.6),
-          fontSize: sizes.labelFontSize - 1,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
-class _Header extends StatelessWidget {
-  final AppSizes sizes;
-
-  const _Header({required this.sizes});
-
-  @override
-  Widget build(BuildContext context) {
-    final topInset = MediaQuery.of(context).padding.top;
-    final l10n = AppLocalizations.of(context)!;
-
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
-      ),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          topInset + 16,
-          sizes.horizontalPadding,
-          22,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Row(
-          children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () => Navigator.of(context).maybePop(),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.arrow_back_rounded,
-                  color: Colors.white,
-                  size: sizes.iconSize * 0.55,
-                ),
-              ),
-            ),
-            SizedBox(width: sizes.cardSpacing),
-            Text(
-              l10n.editProfileTitle,
-              style: AppFonts.style(
-                color: AppColors.primary,
-                fontSize: sizes.titleFontSize,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ],
-        ),
-      ),
+      padding: const EdgeInsets.only(bottom: TpSpace.xs),
+      child: Text(text, style: TpText.label(color: TpColors.ink)),
     );
   }
 }

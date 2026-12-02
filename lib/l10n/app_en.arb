@@ -681,5 +681,7 @@
       }
     }
   },
-  "homeUpcoming": "Coming up"
+  "homeUpcoming": "Coming up",
+  "languageLabel": "Language",
+  "photoLabel": "Add photo"
 }

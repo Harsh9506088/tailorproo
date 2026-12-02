@@ -224,3 +224,58 @@ class RowsSkeleton extends StatelessWidget {
     );
   }
 }
+
+/// A labelled fact as one row: the label at the left, the value at the
+/// right, for an order's dates, number and the like.
+class FactRow extends StatelessWidget {
+  const FactRow({super.key, required this.label, required this.value, this.valueColor});
+
+  final String label;
+  final String value;
+  final Color? valueColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: TpSpace.gutter, vertical: 13),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(label, style: TpText.body(color: TpColors.inkMuted)),
+          const SizedBox(width: TpSpace.m),
+          Expanded(
+            child: Text(value, textAlign: TextAlign.end, style: TpText.bodyStrong(color: valueColor ?? TpColors.ink)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Rows grouped on one white sheet with hairlines between them: the one
+/// place a container earns its keep, holding facts that belong together.
+class GroupedRows extends StatelessWidget {
+  const GroupedRows({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: TpSpace.m),
+      decoration: BoxDecoration(
+        color: TpColors.surface,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        border: Border.all(color: TpColors.line),
+      ),
+      child: Column(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            if (i > 0) const Divider(indent: TpSpace.gutter),
+            children[i],
+          ],
+        ],
+      ),
+    );
+  }
+}
