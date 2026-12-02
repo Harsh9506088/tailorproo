@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// The one typeface for the whole app.
 ///
 /// Mukta draws Hindi (Devanagari) and English from the same family, so a
 /// screen mixing both reads as one voice instead of falling back to the
-/// phone's system font for every Hindi word.
+/// phone's system font for every Hindi word. The font files ship inside the
+/// app (assets/fonts/mukta, see pubspec.yaml), so nothing is downloaded.
 class AppFonts {
   AppFonts._();
+
+  static const String family = 'Mukta';
 
   /// Devanagari letters sit taller than Latin ones; 1.3 keeps the matras
   /// clear without the font's very loose default spacing.
@@ -21,7 +23,8 @@ class AppFonts {
     FontStyle? fontStyle,
     double? height,
   }) {
-    return GoogleFonts.mukta(
+    return TextStyle(
+      fontFamily: family,
       color: color,
       fontSize: fontSize,
       fontWeight: fontWeight,
@@ -32,5 +35,5 @@ class AppFonts {
   }
 
   static TextTheme textTheme([TextTheme? base]) =>
-      GoogleFonts.muktaTextTheme(base);
+      (base ?? ThemeData.light().textTheme).apply(fontFamily: family);
 }
