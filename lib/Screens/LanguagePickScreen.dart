@@ -32,9 +32,7 @@ class LanguagePickScreen extends StatelessWidget {
             children: [
               const Spacer(flex: 2),
               Center(
-                child: ClipOval(
-                  child: Image.asset('assets/appicon/appicon.png', width: 96, height: 96),
-                ),
+                child: Image.asset('assets/appicon/appicon.png', width: 96, height: 96),
               ),
               const SizedBox(height: 28),
               Text(
