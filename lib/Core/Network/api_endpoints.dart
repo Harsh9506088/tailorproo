@@ -6,7 +6,7 @@ class ApiEndpoints {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
     defaultValue:
-        'https://tailorpro-backend-287588540657.asia-south1.run.app/api/v1',
+        'https://tailorpro.irajcore.com/api/v1',
   );
 
   static const String register = '/auth/register';
