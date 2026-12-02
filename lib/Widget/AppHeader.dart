@@ -85,8 +85,8 @@ class AppHeader extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppFonts.style(
-                            color: AppColors.primary,
-                            fontSize: sizes.titleFontSize,
+                            color: AppColors.white,
+                            fontSize: sizes.titleFontSize + 2,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -98,7 +98,7 @@ class AppHeader extends StatelessWidget {
                           Text(
                             subtitle!,
                             style: AppFonts.style(
-                              color: Colors.white.withValues(alpha: 0.7),
+                              color: Colors.white.withValues(alpha: 0.85),
                               fontSize: sizes.labelFontSize,
                             ),
                           ),
