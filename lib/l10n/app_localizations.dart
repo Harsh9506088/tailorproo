@@ -2264,6 +2264,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add photo'**
   String get photoLabel;
+
+  /// No description provided for @editOrderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit order'**
+  String get editOrderTitle;
+
+  /// No description provided for @editMeasuredCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} filled'**
+  String editMeasuredCount(String done, String total);
+
+  /// No description provided for @editNoDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo or notes'**
+  String get editNoDesign;
+
+  /// No description provided for @editPhotoAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo attached'**
+  String get editPhotoAttached;
+
+  /// No description provided for @editPriceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Some prices are missing'**
+  String get editPriceMissing;
+
+  /// No description provided for @editDiscardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard your changes?'**
+  String get editDiscardTitle;
+
+  /// No description provided for @editDiscardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order stays as it was.'**
+  String get editDiscardBody;
+
+  /// No description provided for @editGarmentGone.
+  ///
+  /// In en, this message translates to:
+  /// **'A garment on this order was deleted from your list, so it isn\'t shown here.'**
+  String get editGarmentGone;
+
+  /// No description provided for @measurementCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No measurements yet} =1{1 measurement} other{{count} measurements}}'**
+  String measurementCountLabel(int count);
 }
 
 class _AppLocalizationsDelegate

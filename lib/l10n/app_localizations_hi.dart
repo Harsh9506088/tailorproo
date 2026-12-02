@@ -1190,4 +1190,42 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get photoLabel => 'फोटो लगाएं';
+
+  @override
+  String get editOrderTitle => 'ऑर्डर बदलें';
+
+  @override
+  String editMeasuredCount(String done, String total) {
+    return '$total में से $done भरे';
+  }
+
+  @override
+  String get editNoDesign => 'कोई फोटो या बात नहीं';
+
+  @override
+  String get editPhotoAttached => 'फोटो लगी है';
+
+  @override
+  String get editPriceMissing => 'कुछ दाम भरने बाकी हैं';
+
+  @override
+  String get editDiscardTitle => 'बदलाव छोड़ दें?';
+
+  @override
+  String get editDiscardBody => 'ऑर्डर पहले जैसा ही रहेगा।';
+
+  @override
+  String get editGarmentGone =>
+      'इस ऑर्डर का एक कपड़ा आपकी सूची से हटा दिया गया है, इसलिए यहाँ नहीं दिख रहा।';
+
+  @override
+  String measurementCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नाप',
+      zero: 'अभी कोई नाप नहीं',
+    );
+    return '$_temp0';
+  }
 }

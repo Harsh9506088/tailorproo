@@ -359,5 +359,14 @@
   "homeLateWord": "{count} देर से",
   "homeUpcoming": "आगे के दिन",
   "languageLabel": "भाषा",
-  "photoLabel": "फोटो लगाएं"
+  "photoLabel": "फोटो लगाएं",
+  "editOrderTitle": "ऑर्डर बदलें",
+  "editMeasuredCount": "{total} में से {done} भरे",
+  "editNoDesign": "कोई फोटो या बात नहीं",
+  "editPhotoAttached": "फोटो लगी है",
+  "editPriceMissing": "कुछ दाम भरने बाकी हैं",
+  "editDiscardTitle": "बदलाव छोड़ दें?",
+  "editDiscardBody": "ऑर्डर पहले जैसा ही रहेगा।",
+  "editGarmentGone": "इस ऑर्डर का एक कपड़ा आपकी सूची से हटा दिया गया है, इसलिए यहाँ नहीं दिख रहा।",
+  "measurementCountLabel": "{count, plural, =0{अभी कोई नाप नहीं} other{{count} नाप}}"
 }

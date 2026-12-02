@@ -683,5 +683,31 @@
   },
   "homeUpcoming": "Coming up",
   "languageLabel": "Language",
-  "photoLabel": "Add photo"
+  "photoLabel": "Add photo",
+  "editOrderTitle": "Edit order",
+  "editMeasuredCount": "{done} of {total} filled",
+  "editNoDesign": "No photo or notes",
+  "editPhotoAttached": "Photo attached",
+  "editPriceMissing": "Some prices are missing",
+  "editDiscardTitle": "Discard your changes?",
+  "editDiscardBody": "The order stays as it was.",
+  "editGarmentGone": "A garment on this order was deleted from your list, so it isn't shown here.",
+  "@editMeasuredCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "measurementCountLabel": "{count, plural, =0{No measurements yet} =1{1 measurement} other{{count} measurements}}",
+  "@measurementCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

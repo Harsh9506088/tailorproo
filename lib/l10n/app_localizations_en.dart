@@ -1193,4 +1193,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoLabel => 'Add photo';
+
+  @override
+  String get editOrderTitle => 'Edit order';
+
+  @override
+  String editMeasuredCount(String done, String total) {
+    return '$done of $total filled';
+  }
+
+  @override
+  String get editNoDesign => 'No photo or notes';
+
+  @override
+  String get editPhotoAttached => 'Photo attached';
+
+  @override
+  String get editPriceMissing => 'Some prices are missing';
+
+  @override
+  String get editDiscardTitle => 'Discard your changes?';
+
+  @override
+  String get editDiscardBody => 'The order stays as it was.';
+
+  @override
+  String get editGarmentGone =>
+      'A garment on this order was deleted from your list, so it isn\'t shown here.';
+
+  @override
+  String measurementCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count measurements',
+      one: '1 measurement',
+      zero: 'No measurements yet',
+    );
+    return '$_temp0';
+  }
 }
