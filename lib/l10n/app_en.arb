@@ -663,5 +663,23 @@
     }
   },
   "callAction": "Call",
-  "whatsappAction": "WhatsApp"
+  "whatsappAction": "WhatsApp",
+  "homeTodayTitle": "Today",
+  "homeDueLine": "{count} orders to hand over",
+  "@homeDueLine": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeLateWord": "{count} late",
+  "@homeLateWord": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeUpcoming": "Coming up"
 }

@@ -48,12 +48,16 @@ class TodayWork {
   final num moneyPending;
   final List<TodayOrder> orders;
 
+  /// Open orders due in the next seven days.
+  final List<TodayOrder> upcoming;
+
   const TodayWork({
     required this.dueTodayCount,
     required this.overdueCount,
     required this.readyCount,
     required this.moneyPending,
     required this.orders,
+    this.upcoming = const [],
   });
 
   static const empty = TodayWork(dueTodayCount: 0, overdueCount: 0, readyCount: 0, moneyPending: 0, orders: []);
@@ -64,6 +68,9 @@ class TodayWork {
         readyCount: _asInt(json['readyCount']),
         moneyPending: _asNum(json['moneyPending']),
         orders: (json['orders'] as List? ?? const [])
+            .map((e) => TodayOrder.fromJson((e as Map).cast<String, dynamic>()))
+            .toList(),
+        upcoming: (json['upcoming'] as List? ?? const [])
             .map((e) => TodayOrder.fromJson((e as Map).cast<String, dynamic>()))
             .toList(),
       );

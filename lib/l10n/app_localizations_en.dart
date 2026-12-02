@@ -1171,4 +1171,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappAction => 'WhatsApp';
+
+  @override
+  String get homeTodayTitle => 'Today';
+
+  @override
+  String homeDueLine(String count) {
+    return '$count orders to hand over';
+  }
+
+  @override
+  String homeLateWord(String count) {
+    return '$count late';
+  }
+
+  @override
+  String get homeUpcoming => 'Coming up';
 }

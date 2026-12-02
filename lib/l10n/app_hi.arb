@@ -353,5 +353,9 @@
   "lateByDays": "{days} दिन देर",
   "owedAmount": "₹{amount} लेने हैं",
   "callAction": "कॉल",
-  "whatsappAction": "WhatsApp"
+  "whatsappAction": "WhatsApp",
+  "homeTodayTitle": "आज",
+  "homeDueLine": "{count} ऑर्डर देने हैं",
+  "homeLateWord": "{count} देर से",
+  "homeUpcoming": "आगे के दिन"
 }

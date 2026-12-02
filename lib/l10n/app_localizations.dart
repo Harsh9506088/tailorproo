@@ -2228,6 +2228,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp'**
   String get whatsappAction;
+
+  /// No description provided for @homeTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeTodayTitle;
+
+  /// No description provided for @homeDueLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} orders to hand over'**
+  String homeDueLine(String count);
+
+  /// No description provided for @homeLateWord.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} late'**
+  String homeLateWord(String count);
+
+  /// No description provided for @homeUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming up'**
+  String get homeUpcoming;
 }
 
 class _AppLocalizationsDelegate

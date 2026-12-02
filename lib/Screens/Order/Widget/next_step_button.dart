@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
 import '../../../Core/Network/api_client.dart';
 import '../../../Core/whatsapp.dart';
 import '../../../l10n/app_localizations.dart';
@@ -126,14 +127,16 @@ class _NextStepButtonState extends State<NextStepButton> {
   @override
   Widget build(BuildContext context) {
     final status = widget.order.status;
-    if (OrderStatusWords.next(status) == null) return const SizedBox.shrink();
-    // Delivered's own colour is a quiet grey, which reads as disabled on a
-    // button; handing over gets the brand green instead.
-    final next = OrderStatusWords.next(status)!;
-    final color = next == 'DELIVERED' ? AppColors.primary : OrderStatusWords.color(next);
+    final next = OrderStatusWords.next(status);
+    if (next == null) return const SizedBox.shrink();
+    // Handing over closes the order and takes money: the one solid button.
+    // The steps before it are a quiet tint, so a list of them doesn't shout.
+    final handOver = next == 'DELIVERED';
+    final background = handOver ? TpColors.brand : TpColors.brandTint;
+    final foreground = handOver ? TpColors.onBrand : TpColors.brandDeep;
 
     return SizedBox(
-      height: widget.compact ? 48 : 56,
+      height: widget.compact ? 44 : 56,
       child: FilledButton.icon(
         onPressed: _busy
             ? null
@@ -143,17 +146,16 @@ class _NextStepButtonState extends State<NextStepButton> {
                 if (mounted) setState(() => _busy = false);
               },
         style: FilledButton.styleFrom(
-          backgroundColor: color,
+          backgroundColor: background,
+          foregroundColor: foreground,
+          minimumSize: Size(0, widget.compact ? 44 : 56),
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          textStyle: TpText.bodyStrong(color: foreground).copyWith(fontSize: widget.compact ? 16 : 17),
         ),
         icon: _busy
-            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.5, color: AppColors.white))
-            : Icon(OrderStatusWords.nextIcon(status), size: 22),
-        label: Text(
-          OrderStatusWords.nextLabel(context, status),
-          style: AppFonts.style(fontSize: widget.compact ? 16 : 18, fontWeight: FontWeight.w700, color: AppColors.white),
-        ),
+            ? SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground))
+            : Icon(OrderStatusWords.nextIcon(status), size: 20),
+        label: Text(OrderStatusWords.nextLabel(context, status)),
       ),
     );
   }
