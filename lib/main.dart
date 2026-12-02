@@ -61,7 +61,7 @@ class MyApp extends StatelessWidget {
               seedColor: AppColors.primary,
               brightness: Brightness.light,
               primary: AppColors.primary,
-              onPrimary: AppColors.black,
+              onPrimary: AppColors.white,
               secondary: AppColors.black,
               onSecondary: AppColors.background,
               surface: AppColors.surface,
@@ -83,13 +83,14 @@ class MyApp extends StatelessWidget {
             ),
             floatingActionButtonTheme: const FloatingActionButtonThemeData(
               backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.black,
+              foregroundColor: AppColors.white,
             ),
             elevatedButtonTheme: ElevatedButtonThemeData(
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.black,
-                textStyle: AppFonts.style(fontWeight: FontWeight.w600),
+                foregroundColor: AppColors.white,
+                minimumSize: const Size(64, 56),
+                textStyle: AppFonts.style(fontSize: 17, fontWeight: FontWeight.w600),
               ),
             ),
           ),
