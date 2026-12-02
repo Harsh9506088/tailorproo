@@ -380,6 +380,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load dashboard'**
   String get dashboardLoadErrorTitle;
 
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your login has expired. Please log in again.'**
+  String get sessionExpired;
+
   /// No description provided for @retry.
   ///
   /// In en, this message translates to:

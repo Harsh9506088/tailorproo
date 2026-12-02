@@ -153,6 +153,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dashboardLoadErrorTitle => 'डैशबोर्ड लोड नहीं हो सका';
 
   @override
+  String get sessionExpired =>
+      'आपका लॉगिन समाप्त हो गया है। कृपया फिर से लॉगिन करें।';
+
+  @override
   String get retry => 'पुनः प्रयास करें';
 
   @override

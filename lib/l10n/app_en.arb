@@ -54,6 +54,7 @@
   "statTotalOrders": "Total Orders",
   "statTotalCustomers": "Total Customers",
   "dashboardLoadErrorTitle": "Couldn't load dashboard",
+  "sessionExpired": "Your login has expired. Please log in again.",
   "retry": "Retry",
   "showingLastKnownNumbers": "Showing last known numbers — tap to refresh",
   "todaysDelivery": "Today's Delivery",

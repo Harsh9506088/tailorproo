@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'AppColors.dart';
 import 'Constants/Local/LocaleCubit.dart';
+import 'Core/Network/api_client.dart';
 import 'Core/notifications/notification_service.dart';
 import 'Screens/DashboardScreen.dart';
 import 'Screens/Auth/Screen/LoginScreen.dart';
@@ -24,6 +25,8 @@ void main() async {
   // the first frame instead of holding the app on a blank screen.
   unawaited(NotificationService().initialize());
 
+  ApiClient.onSessionExpired = _returnToLogin;
+
   final savedLocale = await LocaleCubit.getSavedLocale();
 
   runApp(
@@ -31,6 +34,24 @@ void main() async {
       create: (_) => LocaleCubit(savedLocale),
       child: const MyApp(),
     ),
+  );
+}
+
+final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
+
+/// Clears the screens and shows login, with a short note on why.
+void _returnToLogin() {
+  final navigator = _navigatorKey.currentState;
+  if (navigator == null) return;
+  navigator.pushAndRemoveUntil(
+    MaterialPageRoute(builder: (_) => const LoginScreen()),
+    (_) => false,
+  );
+  final context = navigator.context;
+  final l10n = AppLocalizations.of(context);
+  if (l10n == null) return;
+  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+    SnackBar(content: Text(l10n.sessionExpired)),
   );
 }
 
@@ -45,6 +66,7 @@ class MyApp extends StatelessWidget {
       builder: (context, locale) {
         return MaterialApp(
           title: 'TailorPro',
+          navigatorKey: _navigatorKey,
           debugShowCheckedModeBanner: false,
           locale: locale,
           supportedLocales: const [Locale('en'), Locale('hi')],

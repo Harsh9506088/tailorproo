@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../Session/SessionManager.dart';
 import 'api_endpoints.dart';
 import 'api_exceptions.dart';
 
@@ -29,7 +30,17 @@ class ApiClient {
           }
           handler.next(options);
         },
-        onError: (error, handler) {
+        onError: (error, handler) async {
+          // A 401 on anything but login means the saved token is no longer
+          // valid: forget it once, and let the app send the person back to
+          // the login screen instead of failing on every screen.
+          final isLogin = error.requestOptions.path.endsWith(ApiEndpoints.login);
+          if (error.response?.statusCode == 401 && !isLogin && !_expiring) {
+            _expiring = true;
+            await SessionManager.clearSession();
+            onSessionExpired?.call();
+            _expiring = false;
+          }
           handler.next(error);
         },
       ),
@@ -43,6 +54,10 @@ class ApiClient {
   }
 
   static final ApiClient _instance = ApiClient._internal();
+
+  /// Set once in main(): what to do when the server says the login expired.
+  static void Function()? onSessionExpired;
+  static bool _expiring = false;
 
   factory ApiClient() => _instance;
 

@@ -47,6 +47,7 @@
   "statTotalOrders": "कुल ऑर्डर",
   "statTotalCustomers": "कुल ग्राहक",
   "dashboardLoadErrorTitle": "डैशबोर्ड लोड नहीं हो सका",
+  "sessionExpired": "आपका लॉगिन समाप्त हो गया है। कृपया फिर से लॉगिन करें।",
   "retry": "पुनः प्रयास करें",
   "showingLastKnownNumbers": "पिछले ज्ञात आंकड़े दिखाए जा रहे हैं — रिफ्रेश करने के लिए टैप करें",
   "todaysDelivery": "आज की डिलीवरी",

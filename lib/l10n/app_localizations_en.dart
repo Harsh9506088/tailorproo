@@ -153,6 +153,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardLoadErrorTitle => 'Couldn\'t load dashboard';
 
   @override
+  String get sessionExpired => 'Your login has expired. Please log in again.';
+
+  @override
   String get retry => 'Retry';
 
   @override
