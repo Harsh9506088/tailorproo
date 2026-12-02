@@ -508,7 +508,7 @@ class _ErrorBanner extends StatelessWidget {
           Text(
             message,
             style: AppFonts.style(
-              fontSize: 12,
+              fontSize: 14,
               color: AppColors.black.withValues(alpha: 0.6),
             ),
           ),
@@ -547,7 +547,7 @@ class _InlineRetryNotice extends StatelessWidget {
           child: Text(
             l10n.showingLastKnownNumbers,
             style: AppFonts.style(
-              fontSize: 11,
+              fontSize: 14,
               color: AppColors.black.withValues(alpha: 0.5),
             ),
           ),
@@ -562,7 +562,7 @@ class _InlineRetryNotice extends StatelessWidget {
           child: Text(
             l10n.retry,
             style: AppFonts.style(
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w700,
               color: AppColors.primaryDark,
             ),

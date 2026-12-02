@@ -430,7 +430,7 @@ class MeasurementCard extends StatelessWidget {
                       e.key,
                       style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.45),
-                        fontSize: sizes.labelFontSize - 3,
+                        fontSize: sizes.captionFontSize,
                       ),
                     ),
                     Text(

@@ -198,7 +198,7 @@ class _ModeCard extends StatelessWidget {
                               badge!,
                               style: AppFonts.style(
                                 color: const Color(0xFF2E7D6B),
-                                fontSize: sizes.labelFontSize - 4,
+                                fontSize: sizes.captionFontSize,
                                 fontWeight: FontWeight.w800,
                               ),
                             ),

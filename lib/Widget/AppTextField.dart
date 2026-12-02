@@ -173,7 +173,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     focusedErrorBorder: InputBorder.none,
                     errorStyle: AppFonts.style(
                       color: Colors.redAccent,
-                      fontSize: sizes.labelFontSize - 3,
+                      fontSize: sizes.captionFontSize,
                     ),
                   ),
                 ),

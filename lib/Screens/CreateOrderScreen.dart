@@ -2439,7 +2439,7 @@ class _MeasurementFields extends StatelessWidget {
                   l10n.checkingPreviousMeasurements,
                   style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.45),
-                    fontSize: sizes.labelFontSize - 3,
+                    fontSize: sizes.captionFontSize,
                     fontStyle: FontStyle.italic,
                   ),
                 ),
@@ -2615,7 +2615,7 @@ class _MeasurementInput extends StatelessWidget {
                   unitLabel,
                   style: AppFonts.style(
                     color: darkAccent,
-                    fontSize: sizes.labelFontSize - 4,
+                    fontSize: sizes.captionFontSize,
                     fontWeight: FontWeight.w800,
                   ),
                 ),

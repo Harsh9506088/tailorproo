@@ -248,7 +248,7 @@ class _StatusBadge extends StatelessWidget {
       child: Text(
         status.label,
         style: AppFonts.style(
-          fontSize: sizes.labelFontSize - 4,
+          fontSize: sizes.captionFontSize,
           fontWeight: FontWeight.w700,
           color: status.color,
         ),

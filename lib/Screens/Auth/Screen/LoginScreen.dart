@@ -264,7 +264,7 @@ class _LanguageToggle extends StatelessWidget {
           child: Text(
             label,
             style: AppFonts.style(
-              fontSize: 11,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
               color: isSelected ? AppColors.white : Colors.grey.shade700,
             ),

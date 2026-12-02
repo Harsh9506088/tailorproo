@@ -712,7 +712,7 @@ class _Header extends StatelessWidget {
                           order.priority,
                           style: AppFonts.style(
                             color: Colors.white,
-                            fontSize: sizes.labelFontSize - 3,
+                            fontSize: sizes.captionFontSize,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -1101,7 +1101,7 @@ class _StageDot extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: AppFonts.style(
-              fontSize: sizes.labelFontSize - 4,
+              fontSize: sizes.captionFontSize,
               fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
               color: isCurrent
                   ? AppColors.black
@@ -1269,7 +1269,7 @@ class _InfoTile extends StatelessWidget {
           Text(
             label,
             style: AppFonts.style(
-              fontSize: sizes.labelFontSize - 3,
+              fontSize: sizes.captionFontSize,
               color: AppColors.black.withValues(alpha: 0.45),
               fontWeight: FontWeight.w600,
             ),
@@ -1489,7 +1489,7 @@ class _ItemMeasurementCard extends StatelessWidget {
                       Text(
                         m.fieldName,
                         style: AppFonts.style(
-                          fontSize: sizes.labelFontSize - 4,
+                          fontSize: sizes.captionFontSize,
                           color: darkColor.withValues(alpha: 0.85),
                           fontWeight: FontWeight.w600,
                         ),
@@ -1645,7 +1645,7 @@ class _AssignedUserCard extends StatelessWidget {
               user.role,
               style: AppFonts.style(
                 color: AppColors.primaryDark,
-                fontSize: sizes.labelFontSize - 3,
+                fontSize: sizes.captionFontSize,
                 fontWeight: FontWeight.w700,
               ),
             ),
