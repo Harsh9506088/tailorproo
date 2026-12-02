@@ -22,6 +22,17 @@ class GarmentRepository {
     throw ApiException(body['message']?.toString() ?? 'Failed to create category');
   }
 
+  /// Adds Shirt, Pant, Kurta and the other common garments, with their
+  /// measurements, to a shop that doesn't have them yet.
+  Future<void> addStarterGarments() async {
+    final response = await _apiClient.post('${ApiEndpoints.garments}/starter');
+    final body = response.data;
+    if (body is Map<String, dynamic> && body['success'] == true) return;
+    throw ApiException(body is Map<String, dynamic>
+        ? (body['message']?.toString() ?? 'Failed to add garments')
+        : 'Failed to add garments');
+  }
+
   Future<GarmentListResponse> getGarments({
     required int page,
     required int limit,
