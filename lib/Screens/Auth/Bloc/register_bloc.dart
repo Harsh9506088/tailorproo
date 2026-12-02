@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../../core/network/api_exceptions.dart';
-import '../data/models/register_model.dart';
-import '../data/repository/auth_repository.dart';
+import '../../../Core/Network/api_exceptions.dart';
+import '../Data/Models/register_model.dart';
+import '../Data/repository/auth_repository.dart';
 import 'register_event.dart';
 import 'register_state.dart';
 

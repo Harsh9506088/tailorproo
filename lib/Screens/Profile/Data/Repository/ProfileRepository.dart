@@ -1,9 +1,9 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 
-import '../../../../core/network/api_client.dart';
-import '../../../../core/network/api_endpoints.dart';
-import '../../../../core/network/api_exceptions.dart';
+import '../../../../Core/Network/api_client.dart';
+import '../../../../Core/Network/api_endpoints.dart';
+import '../../../../Core/Network/api_exceptions.dart';
 import '../Model/ProfileModel.dart';
 
 class ProfileRepository {

@@ -7,7 +7,7 @@ import 'package:tailorproo/Screens/Customer/Screens/CustomerListScreen.dart';
 
 import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
-import '../../core/network/api_client.dart';
+import '../../Core/Network/api_client.dart';
 
 import '../Customer/Bloc/CustomerDetailBloc.dart';
 import '../Customer/Bloc/CustomerDetailEvent.dart';

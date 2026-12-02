@@ -7,7 +7,7 @@ import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppHeader.dart';
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../Dashboard/DashboardTabRefresher.dart';
 import '../../OrderDetailScreen.dart';

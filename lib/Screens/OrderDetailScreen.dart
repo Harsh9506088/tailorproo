@@ -11,7 +11,7 @@ import 'Order/OrderModeDialog/OrderModeDialog.dart';
 import 'Order/Screens/MeasurementPdfScreen.dart';
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
-import '../core/network/api_client.dart';
+import '../Core/Network/api_client.dart';
 import '../l10n/app_localizations.dart';
 import 'Order/Bloc/OrderDetailBloc.dart';
 import 'Order/Bloc/OrderDetailEvent.dart';

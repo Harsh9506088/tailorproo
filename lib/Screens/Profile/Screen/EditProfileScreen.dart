@@ -9,7 +9,7 @@ import 'package:tailorproo/Screens/Profile/Data/Repository/ProfileRepository.dar
 
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Bloc/EditProfileBloc.dart';
 import '../Bloc/EditProfileEvent.dart';

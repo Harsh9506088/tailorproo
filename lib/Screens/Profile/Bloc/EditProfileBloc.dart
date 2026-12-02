@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/network/api_exceptions.dart';
+import '../../../Core/Network/api_exceptions.dart';
 import '../Data/Repository/ProfileRepository.dart';
 import 'EditProfileEvent.dart';
 import 'EditProfileState.dart';

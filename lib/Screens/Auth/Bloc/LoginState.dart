@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../data/models/login_model.dart';
+import '../Data/Models/login_model.dart';
 
 enum LoginStatus { initial, loading, success, failure }
 

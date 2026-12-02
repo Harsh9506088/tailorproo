@@ -12,7 +12,7 @@ import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppHeader.dart';
 import '../../../Widget/AppTextField.dart';
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Bloc/AddCustomerEvent.dart';
 import '../Bloc/AddCustomerState.dart';

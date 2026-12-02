@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../data/models/register_model.dart';
+import '../Data/Models/register_model.dart';
 
 enum RegisterStatus { initial, loading, success, failure }
 

@@ -11,11 +11,11 @@ import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Constants/Local/LocaleCubit.dart';
 import '../../../Widget/AppTextField.dart';
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Bloc/LoginEvent.dart';
 import '../Bloc/LoginState.dart';
-import '../data/repository/auth_repository.dart';
+import '../Data/repository/auth_repository.dart';
 import 'SignupScreen.dart';
 
 // ---------------------------------------------------------------------------

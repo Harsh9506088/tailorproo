@@ -9,7 +9,7 @@ import '../../../Constants/AppSizeClass.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Bloc/ProfileBloc.dart';
 import '../Bloc/ProfileEvent.dart';

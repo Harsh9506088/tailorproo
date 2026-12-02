@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../core/notifications/models/notification_payload.dart';
-import '../../../core/notifications/notification_service.dart';
+import '../../../Core/notifications/models/notification_payload.dart';
+import '../../../Core/notifications/notification_service.dart';
 
 part 'notification_event.dart';
 part 'notification_state.dart';

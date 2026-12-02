@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../core/network/api_exceptions.dart';
+import '../../../Core/Network/api_exceptions.dart';
 import '../Data/Repository/CustomerRepository.dart';
 import 'CustomerDetailEvent.dart';
 import 'CustomerDetailState.dart';

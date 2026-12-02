@@ -1,8 +1,8 @@
-import '../../../../core/network/api_client.dart';
-import '../../../../core/network/api_endpoints.dart';
-import '../../../../core/network/api_exceptions.dart';
-import '../models/login_model.dart';
-import '../models/register_model.dart';
+import '../../../../Core/Network/api_client.dart';
+import '../../../../Core/Network/api_endpoints.dart';
+import '../../../../Core/Network/api_exceptions.dart';
+import '../Models/login_model.dart';
+import '../Models/register_model.dart';
 
 class AuthRepository {
   AuthRepository(this._apiClient);

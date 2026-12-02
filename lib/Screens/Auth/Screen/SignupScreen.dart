@@ -12,12 +12,12 @@ import 'package:tailorproo/Screens/DashboardScreen.dart';
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppTextField.dart';
-import '../../../core/network/api_client.dart';
+import '../../../Core/Network/api_client.dart';
 import '../../../l10n/app_localizations.dart';
 import '../Bloc/register_bloc.dart';
 import '../Bloc/register_event.dart';
 import '../Bloc/register_state.dart';
-import '../data/repository/auth_repository.dart';
+import '../Data/repository/auth_repository.dart';
 
 // ---------------------------------------------------------------------------
 // SignupScreen — shop image + ID/password + shop details. Same gradient
