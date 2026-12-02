@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
-import 'AppColors.dart';
+import 'Core/Theme/tp_theme.dart';
 import 'Constants/Local/LocaleCubit.dart';
 import 'Core/Network/api_client.dart';
 import 'Core/notifications/notification_service.dart';
@@ -66,7 +66,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseTextTheme = AppFonts.textTheme();
 
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) {
@@ -84,51 +83,15 @@ class MyApp extends StatelessWidget {
           ],
 
           builder: (context, child) {
-            return SafeArea(top: false, child: child!);
+            // Dark status-bar icons on the light screens by default; the
+            // green "pass" screens switch them to light themselves.
+            return AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+              child: SafeArea(top: false, child: child!),
+            );
           },
 
-          theme: ThemeData(
-            useMaterial3: true,
-            brightness: Brightness.light,
-            fontFamily: AppFonts.family,
-            scaffoldBackgroundColor: AppColors.background,
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: AppColors.primary,
-              brightness: Brightness.light,
-              primary: AppColors.primary,
-              onPrimary: AppColors.white,
-              secondary: AppColors.black,
-              onSecondary: AppColors.background,
-              surface: AppColors.surface,
-              onSurface: AppColors.black,
-            ),
-            textTheme: baseTextTheme.apply(
-              bodyColor: AppColors.black,
-              displayColor: AppColors.black,
-            ),
-            appBarTheme: AppBarTheme(
-              backgroundColor: AppColors.background,
-              foregroundColor: AppColors.black,
-              elevation: 0,
-              titleTextStyle: AppFonts.style(
-                color: AppColors.black,
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-            floatingActionButtonTheme: const FloatingActionButtonThemeData(
-              backgroundColor: AppColors.primary,
-              foregroundColor: AppColors.white,
-            ),
-            elevatedButtonTheme: ElevatedButtonThemeData(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: AppColors.white,
-                minimumSize: const Size(64, 56),
-                textStyle: AppFonts.style(fontSize: 17, fontWeight: FontWeight.w600),
-              ),
-            ),
-          ),
+          theme: TpTheme.light(),
           home: Builder(
             builder: (context) {
               return SplashScreen(
