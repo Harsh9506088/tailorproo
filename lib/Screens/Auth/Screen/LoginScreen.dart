@@ -343,7 +343,7 @@ class _HeaderArt extends StatelessWidget {
             Text(
               l10n.appTitle,
               style: AppFonts.style(
-                color: AppColors.primary,
+                color: AppColors.white,
                 fontSize: sizes.titleFontSize + 4,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 0.3,
