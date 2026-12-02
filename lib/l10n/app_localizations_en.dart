@@ -1073,4 +1073,102 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get priorityUrgent => 'Urgent';
+
+  @override
+  String get stPending => 'New';
+
+  @override
+  String get stConfirmed => 'Confirmed';
+
+  @override
+  String get stInProgress => 'Stitching';
+
+  @override
+  String get stReady => 'Ready';
+
+  @override
+  String get stDelivered => 'Delivered';
+
+  @override
+  String get stCancelled => 'Cancelled';
+
+  @override
+  String get stReturned => 'Returned';
+
+  @override
+  String get nextStartStitching => 'Start stitching';
+
+  @override
+  String get nextMarkReady => 'Mark ready';
+
+  @override
+  String get nextHandOver => 'Hand over';
+
+  @override
+  String statusChangedTo(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get tellOnWhatsapp => 'Tell on WhatsApp';
+
+  @override
+  String readyWhatsappMessage(String name, String number, String balance) {
+    return 'Hello $name, your order $number is ready. Balance to pay: ₹$balance. Please collect it at your convenience.';
+  }
+
+  @override
+  String get handOverTitle => 'Money taken now';
+
+  @override
+  String handOverOwed(String amount) {
+    return 'Balance was ₹$amount';
+  }
+
+  @override
+  String get handOverConfirm => 'Hand over';
+
+  @override
+  String get statusUpdateFailed => 'Couldn\'t change the order. Try again.';
+
+  @override
+  String get homeDueToday => 'Due today';
+
+  @override
+  String homeLate(String count) {
+    return '$count late';
+  }
+
+  @override
+  String get homeToCollect => 'To collect';
+
+  @override
+  String homeReadyCount(String count) {
+    return '$count ready to collect';
+  }
+
+  @override
+  String get homeTodayList => 'To deliver today';
+
+  @override
+  String get homeNothingDue => 'Nothing due today';
+
+  @override
+  String lateByDays(String days) {
+    return '$days days late';
+  }
+
+  @override
+  String owedAmount(String amount) {
+    return '₹$amount to collect';
+  }
+
+  @override
+  String get callAction => 'Call';
+
+  @override
+  String get whatsappAction => 'WhatsApp';
 }

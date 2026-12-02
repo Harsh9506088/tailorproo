@@ -577,5 +577,91 @@
   "priorityLow": "Low",
   "priorityNormal": "Normal",
   "priorityHigh": "High",
-  "priorityUrgent": "Urgent"
+  "priorityUrgent": "Urgent",
+  "stPending": "New",
+  "stConfirmed": "Confirmed",
+  "stInProgress": "Stitching",
+  "stReady": "Ready",
+  "stDelivered": "Delivered",
+  "stCancelled": "Cancelled",
+  "stReturned": "Returned",
+  "nextStartStitching": "Start stitching",
+  "nextMarkReady": "Mark ready",
+  "nextHandOver": "Hand over",
+  "statusChangedTo": "{name}: {status}",
+  "@statusChangedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "tellOnWhatsapp": "Tell on WhatsApp",
+  "readyWhatsappMessage": "Hello {name}, your order {number} is ready. Balance to pay: ₹{balance}. Please collect it at your convenience.",
+  "@readyWhatsappMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "balance": {
+        "type": "String"
+      }
+    }
+  },
+  "handOverTitle": "Money taken now",
+  "handOverOwed": "Balance was ₹{amount}",
+  "@handOverOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "handOverConfirm": "Hand over",
+  "statusUpdateFailed": "Couldn't change the order. Try again.",
+  "homeDueToday": "Due today",
+  "homeLate": "{count} late",
+  "@homeLate": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeToCollect": "To collect",
+  "homeReadyCount": "{count} ready to collect",
+  "@homeReadyCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "homeTodayList": "To deliver today",
+  "homeNothingDue": "Nothing due today",
+  "lateByDays": "{days} days late",
+  "@lateByDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "owedAmount": "₹{amount} to collect",
+  "@owedAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "callAction": "Call",
+  "whatsappAction": "WhatsApp"
 }

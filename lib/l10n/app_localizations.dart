@@ -2060,6 +2060,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Urgent'**
   String get priorityUrgent;
+
+  /// No description provided for @stPending.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get stPending;
+
+  /// No description provided for @stConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get stConfirmed;
+
+  /// No description provided for @stInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stitching'**
+  String get stInProgress;
+
+  /// No description provided for @stReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get stReady;
+
+  /// No description provided for @stDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get stDelivered;
+
+  /// No description provided for @stCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get stCancelled;
+
+  /// No description provided for @stReturned.
+  ///
+  /// In en, this message translates to:
+  /// **'Returned'**
+  String get stReturned;
+
+  /// No description provided for @nextStartStitching.
+  ///
+  /// In en, this message translates to:
+  /// **'Start stitching'**
+  String get nextStartStitching;
+
+  /// No description provided for @nextMarkReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ready'**
+  String get nextMarkReady;
+
+  /// No description provided for @nextHandOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get nextHandOver;
+
+  /// No description provided for @statusChangedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {status}'**
+  String statusChangedTo(String name, String status);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @tellOnWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell on WhatsApp'**
+  String get tellOnWhatsapp;
+
+  /// No description provided for @readyWhatsappMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, your order {number} is ready. Balance to pay: ₹{balance}. Please collect it at your convenience.'**
+  String readyWhatsappMessage(String name, String number, String balance);
+
+  /// No description provided for @handOverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Money taken now'**
+  String get handOverTitle;
+
+  /// No description provided for @handOverOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance was ₹{amount}'**
+  String handOverOwed(String amount);
+
+  /// No description provided for @handOverConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand over'**
+  String get handOverConfirm;
+
+  /// No description provided for @statusUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change the order. Try again.'**
+  String get statusUpdateFailed;
+
+  /// No description provided for @homeDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get homeDueToday;
+
+  /// No description provided for @homeLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} late'**
+  String homeLate(String count);
+
+  /// No description provided for @homeToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'To collect'**
+  String get homeToCollect;
+
+  /// No description provided for @homeReadyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} ready to collect'**
+  String homeReadyCount(String count);
+
+  /// No description provided for @homeTodayList.
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver today'**
+  String get homeTodayList;
+
+  /// No description provided for @homeNothingDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due today'**
+  String get homeNothingDue;
+
+  /// No description provided for @lateByDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days late'**
+  String lateByDays(String days);
+
+  /// No description provided for @owedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'₹{amount} to collect'**
+  String owedAmount(String amount);
+
+  /// No description provided for @callAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callAction;
+
+  /// No description provided for @whatsappAction.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get whatsappAction;
 }
 
 class _AppLocalizationsDelegate

@@ -1070,4 +1070,102 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get priorityUrgent => 'बहुत जल्दी';
+
+  @override
+  String get stPending => 'नया';
+
+  @override
+  String get stConfirmed => 'पक्का';
+
+  @override
+  String get stInProgress => 'सिलाई चल रही';
+
+  @override
+  String get stReady => 'तैयार';
+
+  @override
+  String get stDelivered => 'दे दिया';
+
+  @override
+  String get stCancelled => 'रद्द';
+
+  @override
+  String get stReturned => 'वापस आया';
+
+  @override
+  String get nextStartStitching => 'सिलाई शुरू करें';
+
+  @override
+  String get nextMarkReady => 'तैयार हो गया';
+
+  @override
+  String get nextHandOver => 'ग्राहक को दें';
+
+  @override
+  String statusChangedTo(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
+  String get undo => 'वापस करें';
+
+  @override
+  String get tellOnWhatsapp => 'WhatsApp पर बताएं';
+
+  @override
+  String readyWhatsappMessage(String name, String number, String balance) {
+    return 'नमस्ते $name, आपका ऑर्डर $number तैयार है। बाकी रकम: ₹$balance। अपनी सुविधा से आकर ले जाएँ।';
+  }
+
+  @override
+  String get handOverTitle => 'अभी कितने पैसे मिले?';
+
+  @override
+  String handOverOwed(String amount) {
+    return 'बाकी था ₹$amount';
+  }
+
+  @override
+  String get handOverConfirm => 'दे दिया';
+
+  @override
+  String get statusUpdateFailed => 'ऑर्डर बदल नहीं पाया। फिर कोशिश करें।';
+
+  @override
+  String get homeDueToday => 'आज देने हैं';
+
+  @override
+  String homeLate(String count) {
+    return '$count देर से';
+  }
+
+  @override
+  String get homeToCollect => 'लेने बाकी';
+
+  @override
+  String homeReadyCount(String count) {
+    return '$count तैयार रखे हैं';
+  }
+
+  @override
+  String get homeTodayList => 'आज देने वाले ऑर्डर';
+
+  @override
+  String get homeNothingDue => 'आज कुछ देना नहीं है';
+
+  @override
+  String lateByDays(String days) {
+    return '$days दिन देर';
+  }
+
+  @override
+  String owedAmount(String amount) {
+    return '₹$amount लेने हैं';
+  }
+
+  @override
+  String get callAction => 'कॉल';
+
+  @override
+  String get whatsappAction => 'WhatsApp';
 }
