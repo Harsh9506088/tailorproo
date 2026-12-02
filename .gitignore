@@ -46,3 +46,6 @@ app.*.map.json
 
 # Gradle build output
 /android/build/
+
+# Local design sketches
+.impeccable/
