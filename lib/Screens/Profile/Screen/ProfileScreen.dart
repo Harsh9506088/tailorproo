@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/Profile/Data/Repository/ProfileRepository.dart';
 
 import '../../../AppColors.dart';
@@ -70,7 +70,7 @@ class _ProfileView extends StatelessWidget {
                                 state.errorMessage ??
                                     l10n.failedToLoadProfile,
                                 textAlign: TextAlign.center,
-                                style: GoogleFonts.inter(
+                                style: AppFonts.style(
                                   color: AppColors.black,
                                 ),
                               ),
@@ -126,7 +126,7 @@ class _ProfileView extends StatelessWidget {
                           SizedBox(height: sizes.cardSpacing),
                           Text(
                             profile.name,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.titleFontSize,
                               fontWeight: FontWeight.w700,
@@ -134,7 +134,7 @@ class _ProfileView extends StatelessWidget {
                           ),
                           Text(
                             profile.role,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.55),
                               fontSize: sizes.labelFontSize,
                             ),
@@ -230,7 +230,7 @@ class _Header extends StatelessWidget {
             SizedBox(width: sizes.cardSpacing),
             Text(
               l10n.profileTitle,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primary,
                 fontSize: sizes.titleFontSize,
                 fontWeight: FontWeight.w700,
@@ -293,14 +293,14 @@ class _InfoTile extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.5),
                     fontSize: sizes.labelFontSize - 2,
                   ),
                 ),
                 Text(
                   value,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w600,
@@ -360,7 +360,7 @@ class _EditButton extends StatelessWidget {
           child: Center(
             child: Text(
               l10n.editProfile,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.white,
                 fontSize: sizes.labelFontSize + 2,
                 fontWeight: FontWeight.w700,

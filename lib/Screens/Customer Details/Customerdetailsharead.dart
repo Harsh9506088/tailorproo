@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
@@ -244,7 +244,7 @@ class OrderCard extends StatelessWidget {
                   order.itemName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontWeight: FontWeight.w700,
                     fontSize: sizes.labelFontSize + 1,
@@ -261,7 +261,7 @@ class OrderCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       formatOrderDate(order.orderDate),
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize - 2,
                       ),
@@ -280,7 +280,7 @@ class OrderCard extends StatelessWidget {
             ),
             child: Text(
               order.status,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: statusColor,
                 fontWeight: FontWeight.w700,
                 fontSize: sizes.labelFontSize - 2,
@@ -296,14 +296,14 @@ class OrderCard extends StatelessWidget {
           SizedBox(height: sizes.cardSpacing * 0.7),
           Text(
             l10n.orderIdLabel,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black.withValues(alpha: 0.45),
               fontSize: sizes.labelFontSize - 2,
             ),
           ),
           Text(
             order.id,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black,
               fontWeight: FontWeight.w600,
               fontSize: sizes.labelFontSize,
@@ -313,14 +313,14 @@ class OrderCard extends StatelessWidget {
             SizedBox(height: sizes.cardSpacing * 0.6),
             Text(
               l10n.sectionNotes,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.45),
                 fontSize: sizes.labelFontSize - 2,
               ),
             ),
             Text(
               order.notes!,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black,
                 fontSize: sizes.labelFontSize,
               ),
@@ -372,7 +372,7 @@ class MeasurementCard extends StatelessWidget {
               children: [
                 Text(
                   measurement.garmentType,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontWeight: FontWeight.w700,
                     fontSize: sizes.labelFontSize + 1,
@@ -389,7 +389,7 @@ class MeasurementCard extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       formatOrderDate(measurement.takenOn),
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize - 2,
                       ),
@@ -428,14 +428,14 @@ class MeasurementCard extends StatelessWidget {
                   children: [
                     Text(
                       e.key,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.45),
                         fontSize: sizes.labelFontSize - 3,
                       ),
                     ),
                     Text(
                       e.value,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black,
                         fontWeight: FontWeight.w700,
                         fontSize: sizes.labelFontSize,
@@ -476,7 +476,7 @@ class SectionHeader extends StatelessWidget {
       children: [
         Text(
           title,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.labelFontSize + 3,
             fontWeight: FontWeight.w700,
@@ -492,7 +492,7 @@ class SectionHeader extends StatelessWidget {
             ),
             child: Text(
               '$count',
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primaryDark,
                 fontWeight: FontWeight.w700,
                 fontSize: sizes.labelFontSize - 2,
@@ -511,7 +511,7 @@ class SectionHeader extends StatelessWidget {
                 children: [
                   Text(
                     l10n.viewAllLabel,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.primaryDark,
                       fontWeight: FontWeight.w700,
                       fontSize: sizes.labelFontSize - 1,
@@ -566,7 +566,7 @@ class EmptySectionCard extends StatelessWidget {
           SizedBox(height: sizes.cardSpacing * 0.6),
           Text(
             text,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black.withValues(alpha: 0.45),
               fontWeight: FontWeight.w600,
               fontSize: sizes.labelFontSize,
@@ -620,7 +620,7 @@ class StatCard extends StatelessWidget {
               children: [
                 Text(
                   value,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 4,
                     fontWeight: FontWeight.w700,
@@ -628,7 +628,7 @@ class StatCard extends StatelessWidget {
                 ),
                 Text(
                   label,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize - 2,
                   ),
@@ -707,7 +707,7 @@ class SubHeader extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.primary,
                       fontSize: sizes.titleFontSize,
                       fontWeight: FontWeight.w700,
@@ -716,7 +716,7 @@ class SubHeader extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     l10n.totalCountSuffix(count),
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: Colors.white.withValues(alpha: 0.7),
                       fontSize: sizes.labelFontSize,
                     ),

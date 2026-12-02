@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/Customer/Screens/CustomerListScreen.dart';
 
 import '../../AppColors.dart';
@@ -130,7 +130,7 @@ class _CustomerDetailScreenBody extends StatelessWidget {
                         Text(
                           state.errorMessage ?? 'Failed to load customer',
                           textAlign: TextAlign.center,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: AppColors.black.withValues(alpha: 0.6),
                           ),
                         ),
@@ -141,7 +141,7 @@ class _CustomerDetailScreenBody extends StatelessWidget {
                               .add(CustomerDetailRequested(customerId)),
                           child: Text(
                             'Retry',
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.primaryDark,
                               fontWeight: FontWeight.w700,
                             ),
@@ -152,7 +152,7 @@ class _CustomerDetailScreenBody extends StatelessWidget {
                           onPressed: () => Navigator.of(context).maybePop(),
                           child: Text(
                             'Go back',
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.5),
                             ),
                           ),
@@ -414,7 +414,7 @@ class _Header extends StatelessWidget {
                             customer.name.isNotEmpty
                                 ? customer.name[0].toUpperCase()
                                 : '?',
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.primary,
                               fontSize: sizes.titleFontSize,
                               fontWeight: FontWeight.w700,
@@ -432,7 +432,7 @@ class _Header extends StatelessWidget {
                         customer.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.primary,
                           fontSize: sizes.titleFontSize,
                           fontWeight: FontWeight.w700,
@@ -449,7 +449,7 @@ class _Header extends StatelessWidget {
                           const SizedBox(width: 4),
                           Text(
                             customer.mobileNumber,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: Colors.white.withValues(alpha: 0.7),
                               fontSize: sizes.labelFontSize,
                             ),
@@ -518,7 +518,7 @@ class _AddressCard extends StatelessWidget {
               children: [
                 Text(
                   'Address',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.45),
                     fontSize: sizes.labelFontSize - 2,
                     fontWeight: FontWeight.w600,
@@ -527,7 +527,7 @@ class _AddressCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   hasAddress ? address! : 'No address added',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: hasAddress
                         ? AppColors.black
                         : AppColors.black.withValues(alpha: 0.4),

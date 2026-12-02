@@ -4,7 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Screens/DashboardScreen.dart';
@@ -351,7 +351,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                                   TextSpan(
                                                     text: l10n
                                                         .alreadyHaveAccountPrefix,
-                                                    style: GoogleFonts.inter(
+                                                    style: AppFonts.style(
                                                       color: AppColors.black
                                                           .withValues(alpha: 0.55),
                                                       fontSize:
@@ -360,7 +360,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                                     children: [
                                                       TextSpan(
                                                         text: l10n.loginLink,
-                                                        style: GoogleFonts.inter(
+                                                        style: AppFonts.style(
                                                           color: AppColors
                                                               .primaryDark,
                                                           fontSize: sizes
@@ -462,7 +462,7 @@ class _SignupHeader extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.signupHeaderTitle,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.primary,
                     fontSize: sizes.titleFontSize,
                     fontWeight: FontWeight.w700,
@@ -584,7 +584,7 @@ class _ImageSourceSheet extends StatelessWidget {
                 Icons.photo_camera_outlined,
                 color: AppColors.primaryDark,
               ),
-              title: Text(l10n.takePhoto, style: GoogleFonts.inter()),
+              title: Text(l10n.takePhoto, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(ImageSource.camera),
             ),
             ListTile(
@@ -592,7 +592,7 @@ class _ImageSourceSheet extends StatelessWidget {
                 Icons.photo_library_outlined,
                 color: AppColors.primaryDark,
               ),
-              title: Text(l10n.chooseFromGallery, style: GoogleFonts.inter()),
+              title: Text(l10n.chooseFromGallery, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(ImageSource.gallery),
             ),
           ],
@@ -692,7 +692,7 @@ class _SignupButton extends StatelessWidget {
           )
               : Text(
             l10n.signupButton,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.white,
               fontSize: sizes.labelFontSize + 2,
               fontWeight: FontWeight.w700,

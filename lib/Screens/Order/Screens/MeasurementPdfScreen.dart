@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:printing/printing.dart';
 
 import '../../../AppColors.dart';
@@ -33,7 +33,7 @@ class MeasurementPdfScreen extends StatelessWidget {
         iconTheme: const IconThemeData(color: AppColors.black),
         title: Text(
           'Measurement Sheet · $orderNumber',
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontWeight: FontWeight.w700,
             fontSize: sizes.labelFontSize + 2,

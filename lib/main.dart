@@ -2,7 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'AppColors.dart';
 import 'Constants/Local/LocaleCubit.dart';
 import 'Core/notifications/notification_service.dart';
@@ -33,7 +33,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final baseTextTheme = GoogleFonts.interTextTheme();
+    final baseTextTheme = AppFonts.textTheme();
 
     return BlocBuilder<LocaleCubit, Locale>(
       builder: (context, locale) {
@@ -75,7 +75,7 @@ class MyApp extends StatelessWidget {
               backgroundColor: AppColors.background,
               foregroundColor: AppColors.black,
               elevation: 0,
-              titleTextStyle: GoogleFonts.inter(
+              titleTextStyle: AppFonts.style(
                 color: AppColors.black,
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
@@ -89,7 +89,7 @@ class MyApp extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.black,
-                textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                textStyle: AppFonts.style(fontWeight: FontWeight.w600),
               ),
             ),
           ),

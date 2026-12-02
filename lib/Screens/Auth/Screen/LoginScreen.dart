@@ -2,7 +2,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/Auth/Bloc/LoginBloc.dart';
 import 'package:tailorproo/Screens/DashboardScreen.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -263,7 +263,7 @@ class _LanguageToggle extends StatelessWidget {
           ),
           child: Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: isSelected ? AppColors.white : Colors.grey.shade700,
@@ -342,7 +342,7 @@ class _HeaderArt extends StatelessWidget {
             ),
             Text(
               l10n.appTitle,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primary,
                 fontSize: sizes.titleFontSize + 4,
                 fontWeight: FontWeight.w700,
@@ -352,7 +352,7 @@ class _HeaderArt extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               l10n.loginSubtitle,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: sizes.labelFontSize,
               ),
@@ -405,7 +405,7 @@ class _LoginForm extends StatelessWidget {
         children: [
           Text(
             l10n.loginWelcomeBack,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black,
               fontSize: sizes.titleFontSize,
               fontWeight: FontWeight.w700,
@@ -414,7 +414,7 @@ class _LoginForm extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             l10n.loginInstruction,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black.withValues(alpha: 0.55),
               fontSize: sizes.labelFontSize,
             ),
@@ -467,14 +467,14 @@ class _LoginForm extends StatelessWidget {
             child: Text.rich(
               TextSpan(
                 text: l10n.agreeToTermsPrefix,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black.withValues(alpha: 0.45),
                   fontSize: sizes.labelFontSize - 2,
                 ),
                 children: [
                   TextSpan(
                     text: l10n.termsAndPrivacy,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.primaryDark,
                       fontSize: sizes.labelFontSize - 2,
                       fontWeight: FontWeight.w600,
@@ -497,14 +497,14 @@ class _LoginForm extends StatelessWidget {
               child: Text.rich(
                 TextSpan(
                   text: l10n.noAccountPrefix,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize,
                   ),
                   children: [
                     TextSpan(
                       text: l10n.signUp,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.primaryDark,
                         fontSize: sizes.labelFontSize,
                         fontWeight: FontWeight.w700,
@@ -563,7 +563,7 @@ class _LoginButton extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             l10n.loginButton,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.white,
               fontSize: sizes.labelFontSize + 2,
               fontWeight: FontWeight.w700,

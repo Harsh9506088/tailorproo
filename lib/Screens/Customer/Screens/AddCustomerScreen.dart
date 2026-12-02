@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/Customer/Bloc/AddCustomerBloc.dart';
 import 'package:tailorproo/Screens/Customer/Data/Repository/CustomerRepository.dart';
@@ -205,22 +205,22 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text(l10n.deleteCustomerTitle, style: GoogleFonts.inter(fontWeight: FontWeight.w700)),
+        title: Text(l10n.deleteCustomerTitle, style: AppFonts.style(fontWeight: FontWeight.w700)),
         content: Text(
           l10n.deleteCustomerConfirm(customer.name),
-          style: GoogleFonts.inter(color: AppColors.black.withValues(alpha: 0.65)),
+          style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.65)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(l10n.cancel,
-                style: GoogleFonts.inter(color: AppColors.black.withValues(alpha: 0.6))),
+                style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.6))),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -488,12 +488,12 @@ class _ImageSourceSheet extends StatelessWidget {
           children: [
             ListTile(
               leading: const Icon(Icons.photo_camera_outlined, color: AppColors.primaryDark),
-              title: Text(l10n.takePhotoOption, style: GoogleFonts.inter()),
+              title: Text(l10n.takePhotoOption, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(_ImageSheetAction.camera),
             ),
             ListTile(
               leading: const Icon(Icons.photo_library_outlined, color: AppColors.primaryDark),
-              title: Text(l10n.chooseFromGalleryOption, style: GoogleFonts.inter()),
+              title: Text(l10n.chooseFromGalleryOption, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(_ImageSheetAction.gallery),
             ),
             if (showRemove)
@@ -501,7 +501,7 @@ class _ImageSourceSheet extends StatelessWidget {
                 leading: Icon(Icons.delete_outline_rounded, color: Colors.red.shade600),
                 title: Text(
                   l10n.removePhoto,
-                  style: GoogleFonts.inter(color: Colors.red.shade600),
+                  style: AppFonts.style(color: Colors.red.shade600),
                 ),
                 onTap: () => Navigator.of(context).pop(_ImageSheetAction.remove),
               ),
@@ -630,7 +630,7 @@ class _SaveButton extends StatelessWidget {
             )
                 : Text(
               label,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.white,
                 fontSize: sizes.labelFontSize + 2,
                 fontWeight: FontWeight.w700,
@@ -678,7 +678,7 @@ class _DeleteButton extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(
                   l10n.deleteCustomerButton,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: Colors.red.shade600,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w700,

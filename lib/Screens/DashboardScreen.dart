@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
@@ -211,7 +211,7 @@ class _NavIcon extends StatelessWidget {
                 padding: const EdgeInsets.only(left: 6),
                 child: Text(
                   item.label,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: color,
                     fontSize: sizes.labelFontSize - 3,
                     fontWeight: FontWeight.w700,

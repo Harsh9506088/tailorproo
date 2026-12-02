@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
@@ -98,7 +98,7 @@ class OrderListTile extends StatelessWidget {
                             customerName.isNotEmpty
                                 ? customerName[0].toUpperCase()
                                 : '?',
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.primaryDark,
                               fontSize: sizes.labelFontSize + 2,
                               fontWeight: FontWeight.w700,
@@ -114,7 +114,7 @@ class OrderListTile extends StatelessWidget {
                           customerName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: AppColors.black,
                             fontSize: sizes.labelFontSize + 2,
                             fontWeight: FontWeight.w700,
@@ -129,7 +129,7 @@ class OrderListTile extends StatelessWidget {
                                 orderNumber,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.inter(
+                                style: AppFonts.style(
                                   color: AppColors.black.withValues(
                                     alpha: 0.45,
                                   ),
@@ -194,7 +194,7 @@ class OrderListTile extends StatelessWidget {
                           garmentSummary,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: AppColors.black.withValues(alpha: 0.6),
                             fontSize: sizes.labelFontSize - 1,
                           ),
@@ -307,7 +307,7 @@ class OrderListTile extends StatelessWidget {
     );
   }
 
-  TextStyle _valueStyle(Color color) => GoogleFonts.inter(
+  TextStyle _valueStyle(Color color) => AppFonts.style(
     color: color,
     fontSize: sizes.labelFontSize + 1,
     fontWeight: FontWeight.w800,
@@ -347,7 +347,7 @@ class OrderListTile extends StatelessWidget {
                 const SizedBox(width: 10),
                 Text(
                   'Edit',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontWeight: FontWeight.w600,
                   ),
@@ -368,7 +368,7 @@ class OrderListTile extends StatelessWidget {
                 const SizedBox(width: 10),
                 Text(
                   'Delete',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: Colors.red.shade600,
                     fontWeight: FontWeight.w600,
                   ),
@@ -403,7 +403,7 @@ class _InfoCell extends StatelessWidget {
           label,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.45),
             fontSize: sizes.labelFontSize - 3,
             fontWeight: FontWeight.w600,
@@ -447,7 +447,7 @@ class _StatusPill extends StatelessWidget {
           const SizedBox(width: 5),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: color,
               fontSize: sizes.labelFontSize - 2,
               fontWeight: FontWeight.w700,

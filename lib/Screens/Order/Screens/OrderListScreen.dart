@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
@@ -273,14 +273,14 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           l10n.deleteOrderTitle,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             fontWeight: FontWeight.w700,
             color: AppColors.black,
           ),
         ),
         content: Text(
           l10n.deleteOrderConfirm(order.orderNumber),
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.6),
           ),
         ),
@@ -289,7 +289,7 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               l10n.cancel,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
               ),
             ),
@@ -298,7 +298,7 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -529,7 +529,7 @@ class _NewOrderFab extends StatelessWidget {
       ),
       label: Text(
         l10n.actionNewOrder,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
@@ -572,13 +572,13 @@ class _SearchBar extends StatelessWidget {
       child: TextField(
         controller: controller,
         onChanged: onChanged,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           fontSize: sizes.labelFontSize + 1,
           color: AppColors.black,
         ),
         decoration: InputDecoration(
           hintText: l10n.searchOrdersHint,
-          hintStyle: GoogleFonts.inter(
+          hintStyle: AppFonts.style(
             fontSize: sizes.labelFontSize,
             color: AppColors.black.withValues(alpha: 0.4),
           ),
@@ -673,7 +673,7 @@ class _FilterChip extends StatelessWidget {
         ),
         child: Text(
           label,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             fontSize: sizes.labelFontSize - 1,
             fontWeight: active ? FontWeight.w700 : FontWeight.w500,
             color: active ? color : AppColors.black.withValues(alpha: 0.55),
@@ -739,7 +739,7 @@ class _DateRangeRow extends StatelessWidget {
               hasRange
                   ? '${_fmt(startDate!)} - ${_fmt(endDate!)}'
                   : l10n.filterByDeliveryDate,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 fontSize: sizes.labelFontSize - 1,
                 fontWeight: FontWeight.w600,
                 color: hasRange
@@ -991,7 +991,7 @@ class _ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
@@ -1001,7 +1001,7 @@ class _ErrorState extends StatelessWidget {
               onPressed: onRetry,
               child: Text(
                 l10n.retry,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1037,7 +1037,7 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: 12),
           Text(
             l10n.noOrdersFound,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: sizes.labelFontSize + 2,
               fontWeight: FontWeight.w700,
               color: AppColors.black.withValues(alpha: 0.6),
@@ -1046,7 +1046,7 @@ class _EmptyState extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             l10n.tryDifferentSearchOrFilter,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: sizes.labelFontSize - 1,
               color: AppColors.black.withValues(alpha: 0.4),
             ),

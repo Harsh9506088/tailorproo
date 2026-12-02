@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/CreateOrderScreen.dart';
 
 import '../../../AppColors.dart';
@@ -124,7 +124,7 @@ class _HomeScreenBody extends StatelessWidget {
                 children: [
                   Text(
                     l10n.homeGreeting,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: Colors.white,
                       fontSize: sizes.labelFontSize + 4,
                       fontWeight: FontWeight.w600,
@@ -132,7 +132,7 @@ class _HomeScreenBody extends StatelessWidget {
                   ),
                   Text(
                     l10n.homeSubtitle,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: Colors.white.withValues(alpha: 0.7),
                       fontSize: sizes.labelFontSize,
                     ),
@@ -197,7 +197,7 @@ class _HomeScreenBody extends StatelessWidget {
                             // Today's Delivery — comes from recentOrders.
                             Text(
                               l10n.todaysDelivery,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.black,
                                 fontSize: sizes.labelFontSize + 3,
                                 fontWeight: FontWeight.w700,
@@ -342,7 +342,7 @@ class _StatCard extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               value,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black,
                 fontSize: sizes.labelFontSize + 10,
                 fontWeight: FontWeight.w800,
@@ -355,7 +355,7 @@ class _StatCard extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black.withValues(alpha: 0.55),
               fontSize: sizes.labelFontSize - 2,
               fontWeight: FontWeight.w500,
@@ -496,7 +496,7 @@ class _ErrorBanner extends StatelessWidget {
               Expanded(
                 child: Text(
                   l10n.dashboardLoadErrorTitle,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     fontWeight: FontWeight.w700,
                     color: AppColors.black,
                   ),
@@ -507,7 +507,7 @@ class _ErrorBanner extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             message,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: 12,
               color: AppColors.black.withValues(alpha: 0.6),
             ),
@@ -546,7 +546,7 @@ class _InlineRetryNotice extends StatelessWidget {
         Expanded(
           child: Text(
             l10n.showingLastKnownNumbers,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: 11,
               color: AppColors.black.withValues(alpha: 0.5),
             ),
@@ -561,7 +561,7 @@ class _InlineRetryNotice extends StatelessWidget {
           ),
           child: Text(
             l10n.retry,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: AppColors.primaryDark,
@@ -670,7 +670,7 @@ class _HomeButton extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.white,
                     fontSize: sizes.labelFontSize - 1,
                     fontWeight: FontWeight.w700,
@@ -784,7 +784,7 @@ class _DeliveryList extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     l10n.noDeliveriesToday,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.5),
                       fontSize: sizes.labelFontSize - 1,
                     ),

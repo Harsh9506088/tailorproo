@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/DashboardScreen.dart';
 
 import '../AppColors.dart';
@@ -266,7 +266,7 @@ class _HeaderArt extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               'Verify OTP',
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primary,
                 fontSize: sizes.titleFontSize + 4,
                 fontWeight: FontWeight.w700,
@@ -276,7 +276,7 @@ class _HeaderArt extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               'We sent you a verification code',
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: sizes.labelFontSize,
               ),
@@ -327,7 +327,7 @@ class _OtpForm extends StatelessWidget {
       children: [
         Text(
           'Enter the code',
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.titleFontSize,
             fontWeight: FontWeight.w700,
@@ -340,14 +340,14 @@ class _OtpForm extends StatelessWidget {
               child: Text.rich(
                 TextSpan(
                   text: 'Code sent to ',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize,
                   ),
                   children: [
                     TextSpan(
                       text: phoneNumber,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.8),
                         fontSize: sizes.labelFontSize,
                         fontWeight: FontWeight.w700,
@@ -365,7 +365,7 @@ class _OtpForm extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 child: Text(
                   'Edit',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.primaryDark,
                     fontSize: sizes.labelFontSize,
                     fontWeight: FontWeight.w700,
@@ -390,7 +390,7 @@ class _OtpForm extends StatelessWidget {
           SizedBox(height: sizes.cardSpacing * 0.8),
           Text(
             errorText!,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: Colors.redAccent,
               fontSize: sizes.labelFontSize - 1,
               fontWeight: FontWeight.w600,
@@ -528,7 +528,7 @@ class _OtpDigitBoxState extends State<_OtpDigitBox> {
           keyboardType: TextInputType.number,
           maxLength: 1,
           inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.titleFontSize,
             fontWeight: FontWeight.w700,
@@ -568,7 +568,7 @@ class _ResendRow extends StatelessWidget {
       children: [
         Text(
           "Didn't get the code? ",
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.55),
             fontSize: sizes.labelFontSize,
           ),
@@ -582,7 +582,7 @@ class _ResendRow extends StatelessWidget {
               canResend
                   ? 'Resend'
                   : 'Resend in 00:${secondsLeft.toString().padLeft(2, '0')}',
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: canResend
                     ? AppColors.primaryDark
                     : AppColors.black.withValues(alpha: 0.35),
@@ -646,7 +646,7 @@ class _VerifyButton extends StatelessWidget {
                 )
               : Text(
                   'Verify & Continue',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.white,
                     fontSize: sizes.labelFontSize + 2,
                     fontWeight: FontWeight.w700,

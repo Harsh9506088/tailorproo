@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:tailorproo/Screens/Customer/Bloc/CustomerListBloc.dart';
@@ -454,7 +454,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                   ),
                   title: Text(
                     l10n.takePhotoOption,
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                    style: AppFonts.style(fontWeight: FontWeight.w600),
                   ),
                   onTap: () =>
                       Navigator.of(sheetContext).pop(ImageSource.camera),
@@ -466,7 +466,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                   ),
                   title: Text(
                     l10n.chooseFromGalleryOption,
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                    style: AppFonts.style(fontWeight: FontWeight.w600),
                   ),
                   onTap: () =>
                       Navigator.of(sheetContext).pop(ImageSource.gallery),
@@ -637,7 +637,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                           SizedBox(height: sizes.cardSpacing),
                           Text(
                             l10n.newCategoryTitle,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.titleFontSize - 2,
                               fontWeight: FontWeight.w700,
@@ -659,7 +659,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                           SizedBox(height: sizes.cardSpacing),
                           Text(
                             l10n.categoryLabel,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.6),
                               fontSize: sizes.labelFontSize - 1,
                               fontWeight: FontWeight.w600,
@@ -680,7 +680,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                   selected: selectedCategoryType == option,
                                   checkmarkColor: AppColors.white,
                                   selectedColor: AppColors.primary,
-                                  labelStyle: GoogleFonts.inter(
+                                  labelStyle: AppFonts.style(
                                     color: selectedCategoryType == option
                                         ? AppColors.white
                                         : AppColors.black.withValues(
@@ -839,7 +839,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                           SizedBox(height: sizes.cardSpacing),
                           Text(
                             l10n.addMeasurementFieldTitle,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.titleFontSize - 2,
                               fontWeight: FontWeight.w700,
@@ -847,7 +847,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                           ),
                           Text(
                             l10n.forGarmentLabel(garment.name),
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.5),
                               fontSize: sizes.labelFontSize - 1,
                             ),
@@ -890,7 +890,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                         Icons.arrow_drop_down_rounded,
                                         color: AppColors.primaryDark,
                                       ),
-                                      style: GoogleFonts.inter(
+                                      style: AppFonts.style(
                                         color: AppColors.black,
                                         fontSize: sizes.labelFontSize,
                                       ),
@@ -1297,7 +1297,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                                       garmentState
                                                               .errorMessage ??
                                                           l10n.failedToLoadCategories,
-                                                      style: GoogleFonts.inter(
+                                                      style: AppFonts.style(
                                                         color: AppColors.black
                                                             .withValues(
                                                               alpha: 0.5,
@@ -1324,7 +1324,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                                       child: Text(
                                                         l10n.retry,
                                                         style:
-                                                            GoogleFonts.inter(
+                                                            AppFonts.style(
                                                               color: AppColors
                                                                   .primaryDark,
                                                               fontWeight:
@@ -1483,7 +1483,7 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                                 checkmarkColor: AppColors.white,
                                                 selectedColor:
                                                     AppColors.primary,
-                                                labelStyle: GoogleFonts.inter(
+                                                labelStyle: AppFonts.style(
                                                   color: _selectedPriority == p
                                                       ? AppColors.white
                                                       : AppColors.black
@@ -1672,7 +1672,7 @@ class SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: GoogleFonts.inter(
+      style: AppFonts.style(
         color: AppColors.black,
         fontSize: sizes.labelFontSize + 2,
         fontWeight: FontWeight.w700,
@@ -1728,7 +1728,7 @@ class OutlinedAddButton extends StatelessWidget {
               const SizedBox(width: 8),
               Text(
                 label,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontSize: sizes.labelFontSize + 1,
                   fontWeight: FontWeight.w700,
@@ -1796,7 +1796,7 @@ class SelectedCustomerCard extends StatelessWidget {
                       customer.name.isNotEmpty
                           ? customer.name[0].toUpperCase()
                           : '?',
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.primaryDark,
                         fontSize: sizes.labelFontSize + 2,
                         fontWeight: FontWeight.w700,
@@ -1814,7 +1814,7 @@ class SelectedCustomerCard extends StatelessWidget {
                   customer.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w700,
@@ -1822,7 +1822,7 @@ class SelectedCustomerCard extends StatelessWidget {
                 ),
                 Text(
                   customer.mobileNumber,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize - 1,
                   ),
@@ -1834,7 +1834,7 @@ class SelectedCustomerCard extends StatelessWidget {
             onPressed: onChange,
             child: Text(
               l10n.changeLabel,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primaryDark,
                 fontWeight: FontWeight.w700,
                 fontSize: sizes.labelFontSize - 1,
@@ -1885,7 +1885,7 @@ class _CustomerPickTile extends StatelessWidget {
                         customer.name.isNotEmpty
                             ? customer.name[0].toUpperCase()
                             : '?',
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.primaryDark,
                           fontWeight: FontWeight.w700,
                         ),
@@ -1899,7 +1899,7 @@ class _CustomerPickTile extends StatelessWidget {
                   children: [
                     Text(
                       customer.name,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black,
                         fontWeight: FontWeight.w700,
                         fontSize: sizes.labelFontSize,
@@ -1907,7 +1907,7 @@ class _CustomerPickTile extends StatelessWidget {
                     ),
                     Text(
                       customer.mobileNumber,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize - 2,
                       ),
@@ -1956,13 +1956,13 @@ class _SheetSearchField extends StatelessWidget {
         controller: controller,
         autofocus: autofocus,
         onChanged: onChanged,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           color: AppColors.black,
           fontSize: sizes.labelFontSize + 1,
         ),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.inter(
+          hintStyle: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.35),
             fontSize: sizes.labelFontSize + 1,
           ),
@@ -2037,7 +2037,7 @@ class _CategoryChips extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   l10n.addChipLabel,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.primaryDark,
                     fontSize: sizes.labelFontSize - 1,
                     fontWeight: FontWeight.w700,
@@ -2095,7 +2095,7 @@ class _CategoryChip extends StatelessWidget {
             const SizedBox(width: 6),
             Text(
               label,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: active ? AppColors.white : GarmentColors.darken(color),
                 fontSize: sizes.labelFontSize - 1,
                 fontWeight: active ? FontWeight.w800 : FontWeight.w600,
@@ -2168,7 +2168,7 @@ class _SelectedItemCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   liveGarment.name,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w700,
@@ -2260,7 +2260,7 @@ class _SmallLabelledField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.55),
             fontSize: sizes.labelFontSize - 2,
             fontWeight: FontWeight.w600,
@@ -2276,13 +2276,13 @@ class _SmallLabelledField extends StatelessWidget {
           child: TextField(
             controller: controller,
             keyboardType: keyboardType,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black,
               fontSize: sizes.labelFontSize,
             ),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: GoogleFonts.inter(
+              hintStyle: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.35),
                 fontSize: sizes.labelFontSize,
               ),
@@ -2344,7 +2344,7 @@ class _QuantityStepper extends StatelessWidget {
             child: Text(
               '$quantity',
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black,
                 fontSize: sizes.labelFontSize + 1,
                 fontWeight: FontWeight.w700,
@@ -2419,7 +2419,7 @@ class _MeasurementFields extends StatelessWidget {
         children: [
           Text(
             '$garmentName sizes',
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: GarmentColors.darken(accentColor),
               fontSize: sizes.labelFontSize - 1,
               fontWeight: FontWeight.w600,
@@ -2437,7 +2437,7 @@ class _MeasurementFields extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   l10n.checkingPreviousMeasurements,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.45),
                     fontSize: sizes.labelFontSize - 3,
                     fontStyle: FontStyle.italic,
@@ -2450,7 +2450,7 @@ class _MeasurementFields extends StatelessWidget {
           if (fields.isEmpty)
             Text(
               l10n.noSizesYet,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.4),
                 fontSize: sizes.labelFontSize - 1,
               ),
@@ -2598,7 +2598,7 @@ class _MeasurementInput extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.7),
                     fontSize: sizes.labelFontSize - 1,
                     fontWeight: FontWeight.w700,
@@ -2613,7 +2613,7 @@ class _MeasurementInput extends StatelessWidget {
                 ),
                 child: Text(
                   unitLabel,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: darkAccent,
                     fontSize: sizes.labelFontSize - 4,
                     fontWeight: FontWeight.w800,
@@ -2630,7 +2630,7 @@ class _MeasurementInput extends StatelessWidget {
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             textInputAction: TextInputAction.next,
             onSubmitted: (_) => onSubmitted?.call(),
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black,
               fontSize: sizes.labelFontSize + 6,
               fontWeight: FontWeight.w800,
@@ -2638,7 +2638,7 @@ class _MeasurementInput extends StatelessWidget {
             decoration: InputDecoration(
               isDense: true,
               hintText: '—',
-              hintStyle: GoogleFonts.inter(
+              hintStyle: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.25),
                 fontSize: sizes.labelFontSize + 6,
               ),
@@ -2713,7 +2713,7 @@ class _ReferencePhotoPicker extends StatelessWidget {
                   SizedBox(height: sizes.cardSpacing * 0.4),
                   Text(
                     l10n.addReferencePhotoHint,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.5),
                       fontSize: sizes.labelFontSize - 1,
                     ),
@@ -2765,7 +2765,7 @@ class _StyleOptionRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.7),
             fontSize: sizes.labelFontSize,
             fontWeight: FontWeight.w600,
@@ -2799,7 +2799,7 @@ class _StyleOptionRow extends StatelessWidget {
                   ),
                   child: Text(
                     option,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: selected == option
                           ? AppColors.white
                           : AppColors.black.withValues(alpha: 0.6),
@@ -2878,14 +2878,14 @@ class DeliveryDatePicker extends StatelessWidget {
                 children: [
                   Text(
                     l10n.deliveryDateLabel,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.5),
                       fontSize: sizes.labelFontSize - 2,
                     ),
                   ),
                   Text(
                     date != null ? _format(date!) : l10n.selectDeliveryDateHint,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black,
                       fontSize: sizes.labelFontSize + 1,
                       fontWeight: FontWeight.w600,
@@ -2946,7 +2946,7 @@ class _PrimaryButton extends StatelessWidget {
                   )
                 : Text(
                     label,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black,
                       fontSize: sizes.labelFontSize + 1,
                       fontWeight: FontWeight.w700,
@@ -3026,7 +3026,7 @@ class BottomBar extends StatelessWidget {
                     child: Center(
                       child: Text(
                         label,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.white,
                           fontSize: sizes.labelFontSize + 2,
                           fontWeight: FontWeight.w700,
@@ -3133,7 +3133,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                     Icons.photo_camera_outlined,
                     color: AppColors.primaryDark,
                   ),
-                  title: Text(l10n.takePhotoOption, style: GoogleFonts.inter()),
+                  title: Text(l10n.takePhotoOption, style: AppFonts.style()),
                   onTap: () =>
                       Navigator.of(sheetContext).pop(ImageSource.camera),
                 ),
@@ -3144,7 +3144,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                   ),
                   title: Text(
                     l10n.chooseFromGalleryOption,
-                    style: GoogleFonts.inter(),
+                    style: AppFonts.style(),
                   ),
                   onTap: () =>
                       Navigator.of(sheetContext).pop(ImageSource.gallery),
@@ -3263,7 +3263,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
         SizedBox(height: sizes.cardSpacing),
         Text(
           l10n.selectCustomerSheetTitle,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.titleFontSize - 2,
             fontWeight: FontWeight.w700,
@@ -3307,7 +3307,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                       Text(
                         state.errorMessage ?? l10n.failedToLoadCustomers,
                         textAlign: TextAlign.center,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.black.withValues(alpha: 0.5),
                           fontSize: sizes.labelFontSize,
                         ),
@@ -3319,7 +3319,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                         ),
                         child: Text(
                           l10n.retry,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: AppColors.primaryDark,
                             fontWeight: FontWeight.w700,
                           ),
@@ -3347,7 +3347,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                       SizedBox(height: sizes.cardSpacing * 0.6),
                       Text(
                         l10n.noMatchingCustomer,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.black.withValues(alpha: 0.5),
                           fontSize: sizes.labelFontSize,
                         ),
@@ -3420,7 +3420,7 @@ class CustomerPickerSheetState extends State<CustomerPickerSheet> {
                     ),
                     Text(
                       l10n.addNewCustomerButton,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black,
                         fontSize: sizes.titleFontSize - 2,
                         fontWeight: FontWeight.w700,

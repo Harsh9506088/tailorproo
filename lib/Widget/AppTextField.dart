@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
@@ -77,7 +77,7 @@ class _AppTextFieldState extends State<AppTextField> {
       children: [
         AnimatedDefaultTextStyle(
           duration: const Duration(milliseconds: 180),
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: _isFocused
                 ? AppColors.primaryDark
                 : AppColors.black.withValues(alpha: 0.75),
@@ -149,14 +149,14 @@ class _AppTextFieldState extends State<AppTextField> {
                     }
                     return result;
                   },
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w500,
                   ),
                   decoration: InputDecoration(
                     hintText: widget.hint,
-                    hintStyle: GoogleFonts.inter(
+                    hintStyle: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.32),
                       fontSize: sizes.labelFontSize + 1,
                     ),
@@ -171,7 +171,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     focusedBorder: InputBorder.none,
                     errorBorder: InputBorder.none,
                     focusedErrorBorder: InputBorder.none,
-                    errorStyle: GoogleFonts.inter(
+                    errorStyle: AppFonts.style(
                       color: Colors.redAccent,
                       fontSize: sizes.labelFontSize - 3,
                     ),

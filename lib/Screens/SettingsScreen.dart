@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
@@ -30,25 +30,25 @@ class SettingsScreen extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           l10n.logoutTitle,
-          style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+          style: AppFonts.style(fontWeight: FontWeight.w700),
         ),
         content: Text(
           l10n.logoutConfirm,
-          style: GoogleFonts.inter(color: AppColors.black.withValues(alpha: 0.65)),
+          style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.65)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               l10n.cancel,
-              style: GoogleFonts.inter(color: AppColors.black.withValues(alpha: 0.6)),
+              style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.6)),
             ),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.logoutTitle,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -180,7 +180,7 @@ class _Header extends StatelessWidget {
             Expanded(
               child: Text(
                 l10n.settingsTitle,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primary,
                   fontSize: sizes.titleFontSize,
                   fontWeight: FontWeight.w700,
@@ -224,7 +224,7 @@ class _LanguageToggle extends StatelessWidget {
           ),
           child: Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: isSelected ? AppColors.white : Colors.grey.shade700,
@@ -330,7 +330,7 @@ class _SettingsTile extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: titleColor,
                         fontSize: sizes.labelFontSize + 2,
                         fontWeight: FontWeight.w700,
@@ -339,7 +339,7 @@ class _SettingsTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize - 1,
                       ),

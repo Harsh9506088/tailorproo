@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
@@ -84,7 +84,7 @@ class AppHeader extends StatelessWidget {
                           title!,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: AppColors.primary,
                             fontSize: sizes.titleFontSize,
                             fontWeight: FontWeight.w700,
@@ -97,7 +97,7 @@ class AppHeader extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             subtitle!,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: Colors.white.withValues(alpha: 0.7),
                               fontSize: sizes.labelFontSize,
                             ),
@@ -207,7 +207,7 @@ class _TrailingAvatar extends StatelessWidget {
           backgroundColor: AppColors.primary.withValues(alpha: 0.15),
           child: Text(
             initial!.isNotEmpty ? initial!.toUpperCase() : '?',
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.white,
               fontSize: sizes.labelFontSize + 2,
               fontWeight: FontWeight.w700,

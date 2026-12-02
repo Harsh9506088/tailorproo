@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
@@ -304,11 +304,11 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           l10n.deleteCustomerTitle,
-          style: GoogleFonts.inter(fontWeight: FontWeight.w700),
+          style: AppFonts.style(fontWeight: FontWeight.w700),
         ),
         content: Text(
           l10n.deleteCustomerConfirm(customer.name),
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.65),
           ),
         ),
@@ -317,7 +317,7 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               l10n.cancel,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
               ),
             ),
@@ -326,7 +326,7 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -377,7 +377,7 @@ class _AddCustomerFab extends StatelessWidget {
       ),
       label: Text(
         l10n.actionAddCustomer,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           fontWeight: FontWeight.w700,
           color: AppColors.white,
         ),
@@ -466,7 +466,7 @@ class _CustomerTile extends StatelessWidget {
                               customer.name.isNotEmpty
                                   ? customer.name[0].toUpperCase()
                                   : '?',
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.primaryDark,
                                 fontSize: sizes.labelFontSize + 3,
                                 fontWeight: FontWeight.w700,
@@ -480,7 +480,7 @@ class _CustomerTile extends StatelessWidget {
                       customer.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black,
                         fontSize: sizes.labelFontSize + 3,
                         fontWeight: FontWeight.w700,
@@ -514,7 +514,7 @@ class _CustomerTile extends StatelessWidget {
                             const SizedBox(width: 10),
                             Text(
                               l10n.editLabel,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
@@ -533,7 +533,7 @@ class _CustomerTile extends StatelessWidget {
                             const SizedBox(width: 10),
                             Text(
                               l10n.delete,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: Colors.red.shade600,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -615,7 +615,7 @@ class _InfoRow extends StatelessWidget {
             text,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black.withValues(alpha: bold ? 0.85 : 0.6),
               fontSize: sizes.labelFontSize,
               fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
@@ -679,7 +679,7 @@ class _ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
@@ -689,7 +689,7 @@ class _ErrorState extends StatelessWidget {
               onPressed: onRetry,
               child: Text(
                 l10n.retry,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontWeight: FontWeight.w700,
                 ),
@@ -739,7 +739,7 @@ class _EmptyState extends StatelessWidget {
                     Text(
                       isSearching ? l10n.noCustomersFound : l10n.noCustomersYet,
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize + 1,
                         fontWeight: FontWeight.w600,
@@ -795,7 +795,7 @@ class _OrderCountBadge extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             '$count',
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.white,
               fontSize: sizes.labelFontSize + 1,
               fontWeight: FontWeight.w800,
@@ -851,14 +851,14 @@ class _SearchBar extends StatelessWidget {
           controller: controller,
           onChanged: onChanged,
           textInputAction: TextInputAction.search,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.labelFontSize + 1,
           ),
           cursorColor: AppColors.primaryDark,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: GoogleFonts.inter(
+            hintStyle: AppFonts.style(
               color: AppColors.black.withValues(alpha: 0.4),
               fontSize: sizes.labelFontSize + 1,
             ),

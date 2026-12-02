@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../AppColors.dart';
 import '../Constants/AppSizeClass.dart';
@@ -117,7 +117,7 @@ class OrderTileWidget extends StatelessWidget {
           order.customerName.isNotEmpty
               ? order.customerName[0].toUpperCase()
               : '?',
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.primaryDark,
             fontSize: sizes.labelFontSize + 2,
             fontWeight: FontWeight.w700,
@@ -132,7 +132,7 @@ class OrderTileWidget extends StatelessWidget {
       children: [
         Text(
           order.customerName,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black,
             fontSize: sizes.labelFontSize + 1,
             fontWeight: FontWeight.w700,
@@ -140,7 +140,7 @@ class OrderTileWidget extends StatelessWidget {
         ),
         Text(
           order.garment,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.55),
             fontSize: sizes.labelFontSize - 1,
           ),
@@ -152,7 +152,7 @@ class OrderTileWidget extends StatelessWidget {
   Widget _buildCompactTrailing(BuildContext context) {
     return Text(
       _formatTime(context),
-      style: GoogleFonts.inter(
+      style: AppFonts.style(
         color: AppColors.primaryDark,
         fontSize: sizes.labelFontSize - 1,
         fontWeight: FontWeight.w600,
@@ -171,7 +171,7 @@ class OrderTileWidget extends StatelessWidget {
                 order.customerName,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black,
                   fontSize: sizes.labelFontSize + 2,
                   fontWeight: FontWeight.w700,
@@ -193,7 +193,7 @@ class OrderTileWidget extends StatelessWidget {
           '${order.garment} · ${order.itemCount} item${order.itemCount > 1 ? 's' : ''} · ${order.id}',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.55),
             fontSize: sizes.labelFontSize - 1,
           ),
@@ -209,7 +209,7 @@ class OrderTileWidget extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               _formatDueDate(),
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 fontSize: sizes.labelFontSize - 2,
                 fontWeight: FontWeight.w600,
                 color: _isOverdue ? Colors.redAccent : AppColors.black.withValues(alpha: 0.55),
@@ -218,7 +218,7 @@ class OrderTileWidget extends StatelessWidget {
             const Spacer(),
             Text(
               '₹${order.amount.toStringAsFixed(0)}',
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 fontSize: sizes.labelFontSize + 1,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primaryDark,
@@ -247,7 +247,7 @@ class _StatusBadge extends StatelessWidget {
       ),
       child: Text(
         status.label,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           fontSize: sizes.labelFontSize - 4,
           fontWeight: FontWeight.w700,
           color: status.color,

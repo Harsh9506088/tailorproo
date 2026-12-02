@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/CreateOrderScreen.dart';
 import 'package:tailorproo/Screens/Customer/Data/Models/CustomerModel.dart';
 
@@ -82,7 +82,7 @@ class _OrderModeSheet extends StatelessWidget {
                 SizedBox(height: sizes.cardSpacing),
                 Text(
                   l10n.orderModeTitle,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.titleFontSize - 2,
                     fontWeight: FontWeight.w700,
@@ -91,7 +91,7 @@ class _OrderModeSheet extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   l10n.orderModeSubtitle,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize - 1,
                   ),
@@ -177,7 +177,7 @@ class _ModeCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             title,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.labelFontSize + 1,
                               fontWeight: FontWeight.w700,
@@ -196,7 +196,7 @@ class _ModeCard extends StatelessWidget {
                             ),
                             child: Text(
                               badge!,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: const Color(0xFF2E7D6B),
                                 fontSize: sizes.labelFontSize - 4,
                                 fontWeight: FontWeight.w800,
@@ -209,7 +209,7 @@ class _ModeCard extends StatelessWidget {
                     const SizedBox(height: 3),
                     Text(
                       description,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.55),
                         fontSize: sizes.labelFontSize - 2,
                       ),

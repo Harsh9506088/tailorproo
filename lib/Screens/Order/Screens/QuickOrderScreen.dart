@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/CreateOrderScreen.dart';
 import 'package:tailorproo/Screens/Customer/Data/Models/CustomerModel.dart';
@@ -237,7 +237,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
                 ),
                 title: Text(
                   l10n.takePhotoOption,
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                  style: AppFonts.style(fontWeight: FontWeight.w600),
                 ),
                 onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
               ),
@@ -248,7 +248,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
                 ),
                 title: Text(
                   l10n.chooseFromGalleryOption,
-                  style: GoogleFonts.inter(fontWeight: FontWeight.w600),
+                  style: AppFonts.style(fontWeight: FontWeight.w600),
                 ),
                 onTap: () =>
                     Navigator.of(sheetContext).pop(ImageSource.gallery),
@@ -476,7 +476,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
                                     SizedBox(height: sizes.cardSpacing * 0.7),
                                     Text(
                                       '${l10n.balanceLabel}: ₹${balance < 0 ? 0 : balance.toStringAsFixed(balance == balance.roundToDouble() ? 0 : 2)}',
-                                      style: GoogleFonts.inter(
+                                      style: AppFonts.style(
                                         color: AppColors.primaryDark,
                                         fontSize: sizes.labelFontSize,
                                         fontWeight: FontWeight.w700,
@@ -596,7 +596,7 @@ class _SlipPhotoPicker extends StatelessWidget {
                   Text(
                     hint,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.5),
                       fontSize: sizes.labelFontSize - 1,
                     ),

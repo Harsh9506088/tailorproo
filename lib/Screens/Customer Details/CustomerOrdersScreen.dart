@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
@@ -165,7 +165,7 @@ class _FilterRow extends StatelessWidget {
               ),
               child: Text(
                 option,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: isSelected
                       ? AppColors.white
                       : AppColors.black.withValues(alpha: 0.6),

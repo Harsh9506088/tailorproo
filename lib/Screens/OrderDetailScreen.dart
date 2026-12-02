@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../Constants/GarmentColors.dart';
@@ -113,7 +113,7 @@ class _OrderDetailScreenBody extends StatelessWidget {
                           Text(
                             state.errorMessage ?? l10n.failedToLoadOrderDetail,
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.6),
                             ),
                           ),
@@ -125,7 +125,7 @@ class _OrderDetailScreenBody extends StatelessWidget {
                                 ),
                             child: Text(
                               l10n.retry,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.primaryDark,
                                 fontWeight: FontWeight.w700,
                               ),
@@ -136,7 +136,7 @@ class _OrderDetailScreenBody extends StatelessWidget {
                             onPressed: () => Navigator.of(context).maybePop(),
                             child: Text(
                               l10n.goBack,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.black.withValues(alpha: 0.5),
                               ),
                             ),
@@ -436,7 +436,7 @@ class _ReferencePhotoCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     l10n.photoUnavailable,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.4),
                       fontSize: sizes.labelFontSize - 2,
                     ),
@@ -506,7 +506,7 @@ class _ShareMeasurementChip extends StatelessWidget {
               const SizedBox(width: 5),
               Text(
                 l10n.shareLabel,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontSize: sizes.labelFontSize - 1,
                   fontWeight: FontWeight.w700,
@@ -672,7 +672,7 @@ class _Header extends StatelessWidget {
                 children: [
                   Text(
                     order.orderNumber,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.primary,
                       fontSize: sizes.titleFontSize,
                       fontWeight: FontWeight.w700,
@@ -692,7 +692,7 @@ class _Header extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(
                         statusLabel(order.status),
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: Colors.white.withValues(alpha: 0.85),
                           fontSize: sizes.labelFontSize,
                           fontWeight: FontWeight.w600,
@@ -710,7 +710,7 @@ class _Header extends StatelessWidget {
                         ),
                         child: Text(
                           order.priority,
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: Colors.white,
                             fontSize: sizes.labelFontSize - 3,
                             fontWeight: FontWeight.w700,
@@ -756,7 +756,7 @@ class _SectionLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: GoogleFonts.inter(
+      style: AppFonts.style(
         color: AppColors.black,
         fontSize: sizes.labelFontSize + 2,
         fontWeight: FontWeight.w700,
@@ -816,7 +816,7 @@ class _StatusOptionTile extends StatelessWidget {
               Expanded(
                 child: Text(
                   statusLabel(status),
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
@@ -894,7 +894,7 @@ Future<void> _showChangeStatusSheet(
               SizedBox(height: sizes.cardSpacing),
               Text(
                 l10n.updateOrderStatusTitle,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black,
                   fontSize: sizes.titleFontSize - 2,
                   fontWeight: FontWeight.w700,
@@ -964,7 +964,7 @@ class _EmptyStateCard extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.45),
                 fontSize: sizes.labelFontSize,
               ),
@@ -1005,7 +1005,7 @@ class _StatusTimeline extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               l10n.orderCancelled,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -1100,7 +1100,7 @@ class _StageDot extends StatelessWidget {
             textAlign: TextAlign.center,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: sizes.labelFontSize - 4,
               fontWeight: isCurrent ? FontWeight.w700 : FontWeight.w500,
               color: isCurrent
@@ -1268,7 +1268,7 @@ class _InfoTile extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: sizes.labelFontSize - 3,
               color: AppColors.black.withValues(alpha: 0.45),
               fontWeight: FontWeight.w600,
@@ -1278,7 +1278,7 @@ class _InfoTile extends StatelessWidget {
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontSize: sizes.labelFontSize + 1,
               color: valueColor ?? AppColors.black,
               fontWeight: FontWeight.w700,
@@ -1331,7 +1331,7 @@ class _CustomerCard extends StatelessWidget {
                     customer!.name.isNotEmpty
                         ? customer!.name[0].toUpperCase()
                         : '?',
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.primaryDark,
                       fontWeight: FontWeight.w700,
                       fontSize: sizes.labelFontSize + 2,
@@ -1345,7 +1345,7 @@ class _CustomerCard extends StatelessWidget {
               children: [
                 Text(
                   customer!.name,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontWeight: FontWeight.w700,
                     fontSize: sizes.labelFontSize + 1,
@@ -1353,7 +1353,7 @@ class _CustomerCard extends StatelessWidget {
                 ),
                 Text(
                   customer!.mobileNumber,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black.withValues(alpha: 0.55),
                     fontSize: sizes.labelFontSize - 1,
                   ),
@@ -1405,7 +1405,7 @@ class _ItemMeasurementCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   item.garmentTypeName ?? 'Item',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 1,
                     fontWeight: FontWeight.w700,
@@ -1423,7 +1423,7 @@ class _ItemMeasurementCard extends StatelessWidget {
                 ),
                 child: Text(
                   'x${item.quantity}',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: darkColor,
                     fontSize: sizes.labelFontSize - 1,
                     fontWeight: FontWeight.w800,
@@ -1440,7 +1440,7 @@ class _ItemMeasurementCard extends StatelessWidget {
                   item.unitPrice.toString(),
                   item.totalPrice.toString(),
                 ),
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black.withValues(alpha: 0.55),
                   fontSize: sizes.labelFontSize - 1,
                 ),
@@ -1451,7 +1451,7 @@ class _ItemMeasurementCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               item.description!,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.45),
                 fontSize: sizes.labelFontSize - 2,
                 fontStyle: FontStyle.italic,
@@ -1488,7 +1488,7 @@ class _ItemMeasurementCard extends StatelessWidget {
                     children: [
                       Text(
                         m.fieldName,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           fontSize: sizes.labelFontSize - 4,
                           color: darkColor.withValues(alpha: 0.85),
                           fontWeight: FontWeight.w600,
@@ -1498,7 +1498,7 @@ class _ItemMeasurementCard extends StatelessWidget {
                         m.fieldValue.isEmpty
                             ? '—'
                             : '${m.fieldValue} ${m.unit}',
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           fontSize: sizes.labelFontSize - 1,
                           color: AppColors.black,
                           fontWeight: FontWeight.w700,
@@ -1547,14 +1547,14 @@ class _AmountCard extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: Colors.white.withValues(alpha: 0.7),
               fontSize: sizes.labelFontSize - 1,
             ),
           ),
           Text(
             '₹$value',
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.primary,
               fontSize: emphasize
                   ? sizes.titleFontSize + 2
@@ -1628,7 +1628,7 @@ class _AssignedUserCard extends StatelessWidget {
           Expanded(
             child: Text(
               user.name,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black,
                 fontWeight: FontWeight.w700,
                 fontSize: sizes.labelFontSize + 1,
@@ -1643,7 +1643,7 @@ class _AssignedUserCard extends StatelessWidget {
             ),
             child: Text(
               user.role,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primaryDark,
                 fontSize: sizes.labelFontSize - 3,
                 fontWeight: FontWeight.w700,
@@ -1680,7 +1680,7 @@ class _NotesCard extends StatelessWidget {
       ),
       child: Text(
         hasNotes ? notes! : l10n.noNotesForOrder,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           color: AppColors.black.withValues(alpha: hasNotes ? 0.75 : 0.45),
           fontSize: sizes.labelFontSize,
         ),
@@ -1761,7 +1761,7 @@ class _StatusBottomBar extends StatelessWidget {
                         const SizedBox(width: 7),
                         Text(
                           statusLabel(status),
-                          style: GoogleFonts.inter(
+                          style: AppFonts.style(
                             color: color,
                             fontSize: sizes.labelFontSize,
                             fontWeight: FontWeight.w700,
@@ -1809,7 +1809,7 @@ class _StatusBottomBar extends StatelessWidget {
                                   l10n.changeStatusLabel,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: GoogleFonts.inter(
+                                  style: AppFonts.style(
                                     color: AppColors.white,
                                     fontSize: sizes.labelFontSize + 1,
                                     fontWeight: FontWeight.w700,
@@ -1939,7 +1939,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
               SizedBox(height: sizes.cardSpacing),
               Text(
                 l10n.deliveryAmountTitle,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black,
                   fontSize: sizes.titleFontSize - 2,
                   fontWeight: FontWeight.w700,
@@ -1948,7 +1948,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
               const SizedBox(height: 4),
               Text(
                 '${l10n.balanceDueLabel2}: ₹${_fmt(widget.balance)}',
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.black.withValues(alpha: 0.55),
                   fontSize: sizes.labelFontSize,
                 ),
@@ -1972,7 +1972,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
                   ),
                   onChanged: (_) => setState(() => _error = null),
                   onSubmitted: (_) => _confirm(),
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: AppColors.black,
                     fontSize: sizes.labelFontSize + 6,
                     fontWeight: FontWeight.w800,
@@ -1995,7 +1995,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
                 const SizedBox(height: 6),
                 Text(
                   _error!,
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: Colors.red.shade600,
                     fontSize: sizes.labelFontSize - 1,
                   ),
@@ -2004,7 +2004,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
                 const SizedBox(height: 6),
                 Text(
                   '${l10n.balanceDueLabel2}: ₹${_fmt(remaining.toDouble())}',
-                  style: GoogleFonts.inter(
+                  style: AppFonts.style(
                     color: Colors.orange.shade700,
                     fontSize: sizes.labelFontSize - 1,
                     fontWeight: FontWeight.w600,
@@ -2028,7 +2028,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
                     child: Center(
                       child: Text(
                         l10n.confirmDeliveredButton,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.white,
                           fontSize: sizes.labelFontSize + 1,
                           fontWeight: FontWeight.w700,

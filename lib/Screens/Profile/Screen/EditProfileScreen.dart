@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/Profile/Data/Repository/ProfileRepository.dart';
 
@@ -237,7 +237,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                               activeColor: AppColors.primary,
                               title: Text(
                                 l10n.changePassword,
-                                style: GoogleFonts.inter(
+                                style: AppFonts.style(
                                   fontWeight: FontWeight.w600,
                                   fontSize: sizes.labelFontSize + 1,
                                 ),
@@ -297,7 +297,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                   )
                                       : Text(
                                     l10n.saveChanges,
-                                    style: GoogleFonts.inter(
+                                    style: AppFonts.style(
                                       color: AppColors.white,
                                       fontSize: sizes.labelFontSize + 2,
                                       fontWeight: FontWeight.w700,
@@ -334,10 +334,10 @@ class _EditProfileViewState extends State<_EditProfileView> {
       obscureText: obscureText,
       maxLines: obscureText ? 1 : maxLines,
       validator: validator,
-      style: GoogleFonts.inter(color: AppColors.black),
+      style: AppFonts.style(color: AppColors.black),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: GoogleFonts.inter(color: AppColors.black.withValues(alpha: 0.4)),
+        hintStyle: AppFonts.style(color: AppColors.black.withValues(alpha: 0.4)),
         filled: true,
         fillColor: AppColors.surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -366,7 +366,7 @@ class _FieldLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 6),
       child: Text(
         text,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           color: AppColors.black.withValues(alpha: 0.6),
           fontSize: sizes.labelFontSize - 1,
           fontWeight: FontWeight.w600,
@@ -426,7 +426,7 @@ class _Header extends StatelessWidget {
             SizedBox(width: sizes.cardSpacing),
             Text(
               l10n.editProfileTitle,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.primary,
                 fontSize: sizes.titleFontSize,
                 fontWeight: FontWeight.w700,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../AppColors.dart';
 import '../../../Constants/AppSizeClass.dart';
@@ -123,14 +123,14 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           l10n.deleteFieldTitle,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             fontWeight: FontWeight.w700,
             color: AppColors.black,
           ),
         ),
         content: Text(
           l10n.deleteFieldConfirm(fieldLabel),
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.6),
           ),
         ),
@@ -139,7 +139,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               l10n.cancel,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
               ),
             ),
@@ -148,7 +148,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -289,7 +289,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
                           SizedBox(height: sizes.cardSpacing),
                           Text(
                             l10n.addMeasurementFieldTitle,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.titleFontSize - 2,
                               fontWeight: FontWeight.w700,
@@ -297,7 +297,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
                           ),
                           Text(
                             l10n.forGarmentLabel(garment.name),
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.5),
                               fontSize: sizes.labelFontSize - 1,
                             ),
@@ -340,7 +340,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
                                         Icons.arrow_drop_down_rounded,
                                         color: AppColors.primaryDark,
                                       ),
-                                      style: GoogleFonts.inter(
+                                      style: AppFonts.style(
                                         color: AppColors.black,
                                         fontSize: sizes.labelFontSize,
                                       ),
@@ -578,7 +578,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
                               isEdit
                                   ? l10n.editCategoryTitle
                                   : l10n.newCategoryTitle,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.black,
                                 fontSize: sizes.titleFontSize - 2,
                                 fontWeight: FontWeight.w700,
@@ -603,7 +603,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
 
                             Text(
                               l10n.categoryLabel,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.black.withValues(alpha: 0.6),
                                 fontSize: sizes.labelFontSize - 1,
                                 fontWeight: FontWeight.w600,
@@ -625,7 +625,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
                                     checkmarkColor: AppColors.white,
                                     selectedColor: AppColors.primary,
 
-                                    labelStyle: GoogleFonts.inter(
+                                    labelStyle: AppFonts.style(
                                       color: selectedCategory == option
                                           ? AppColors.white
                                           : AppColors.black.withValues(
@@ -700,14 +700,14 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
           l10n.deleteCategoryTitle,
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             fontWeight: FontWeight.w700,
             color: AppColors.black,
           ),
         ),
         content: Text(
           l10n.deleteCategoryConfirm(garment.name),
-          style: GoogleFonts.inter(
+          style: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.6),
           ),
         ),
@@ -716,7 +716,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(false),
             child: Text(
               l10n.cancel,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
               ),
             ),
@@ -725,7 +725,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: Colors.red.shade600,
                 fontWeight: FontWeight.w700,
               ),
@@ -872,7 +872,7 @@ class _MeasurementScreenBodyState extends State<_MeasurementScreenBody> {
           ),
           label: Text(
             l10n.addCategoryButton,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               fontWeight: FontWeight.w700,
               color: AppColors.white,
             ),
@@ -1021,7 +1021,7 @@ class _CategoryCard extends StatelessWidget {
                         children: [
                           Text(
                             garment.name,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black,
                               fontSize: sizes.labelFontSize + 2,
                               fontWeight: FontWeight.w700,
@@ -1030,7 +1030,7 @@ class _CategoryCard extends StatelessWidget {
                           const SizedBox(height: 2),
                           Text(
                             garment.category,
-                            style: GoogleFonts.inter(
+                            style: AppFonts.style(
                               color: AppColors.black.withValues(alpha: 0.5),
                               fontSize: sizes.labelFontSize - 1,
                             ),
@@ -1076,7 +1076,7 @@ class _CategoryCard extends StatelessWidget {
                     garment.description.isNotEmpty
                         ? garment.description
                         : l10n.noDescriptionAdded,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black.withValues(alpha: 0.6),
                       fontSize: sizes.labelFontSize - 1,
                     ),
@@ -1086,7 +1086,7 @@ class _CategoryCard extends StatelessWidget {
                   // --- Measurement Fields section (flat, combined row) ---
                   Text(
                     l10n.measurementFieldsLabel,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.black,
                       fontSize: sizes.labelFontSize,
                       fontWeight: FontWeight.w700,
@@ -1099,7 +1099,7 @@ class _CategoryCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Text(
                         l10n.noMeasurementFieldsYet,
-                        style: GoogleFonts.inter(
+                        style: AppFonts.style(
                           color: AppColors.black.withValues(alpha: 0.4),
                           fontSize: sizes.labelFontSize - 1,
                         ),
@@ -1173,7 +1173,7 @@ class _CategoryCard extends StatelessWidget {
                             ),
                             label: Text(
                               l10n.editLabel,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: AppColors.primaryDark,
                                 fontWeight: FontWeight.w600,
                                 fontSize: sizes.labelFontSize - 1,
@@ -1190,7 +1190,7 @@ class _CategoryCard extends StatelessWidget {
                             ),
                             label: Text(
                               l10n.delete,
-                              style: GoogleFonts.inter(
+                              style: AppFonts.style(
                                 color: Colors.red.shade600,
                                 fontWeight: FontWeight.w600,
                                 fontSize: sizes.labelFontSize - 1,
@@ -1256,7 +1256,7 @@ class _OutlinedAddButton extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 label,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontSize: sizes.labelFontSize - 1,
                   fontWeight: FontWeight.w700,
@@ -1299,13 +1299,13 @@ class _SimpleField extends StatelessWidget {
         controller: controller,
         autofocus: autofocus,
         textInputAction: TextInputAction.done,
-        style: GoogleFonts.inter(
+        style: AppFonts.style(
           color: AppColors.black,
           fontSize: sizes.labelFontSize + 1,
         ),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.inter(
+          hintStyle: AppFonts.style(
             color: AppColors.black.withValues(alpha: 0.35),
             fontSize: sizes.labelFontSize + 1,
           ),
@@ -1366,7 +1366,7 @@ class _PrimaryButton extends StatelessWidget {
                   )
                 : Text(
                     label,
-                    style: GoogleFonts.inter(
+                    style: AppFonts.style(
                       color: AppColors.white,
                       fontSize: sizes.labelFontSize + 1,
                       fontWeight: FontWeight.w700,
@@ -1406,7 +1406,7 @@ class _FieldChip extends StatelessWidget {
         children: [
           Text(
             label,
-            style: GoogleFonts.inter(
+            style: AppFonts.style(
               color: AppColors.black,
               fontSize: sizes.labelFontSize - 1,
               fontWeight: FontWeight.w600,
@@ -1467,7 +1467,7 @@ class _ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
+              style: AppFonts.style(
                 color: AppColors.black.withValues(alpha: 0.6),
                 fontSize: 14,
               ),
@@ -1477,7 +1477,7 @@ class _ErrorState extends StatelessWidget {
               onPressed: onRetry,
               child: Text(
                 l10n.retry,
-                style: GoogleFonts.inter(
+                style: AppFonts.style(
                   color: AppColors.primaryDark,
                   fontWeight: FontWeight.w700,
                 ),
@@ -1523,7 +1523,7 @@ class _EmptyState extends StatelessWidget {
                     SizedBox(height: sizes.cardSpacing),
                     Text(
                       l10n.noCategoriesYet,
-                      style: GoogleFonts.inter(
+                      style: AppFonts.style(
                         color: AppColors.black.withValues(alpha: 0.5),
                         fontSize: sizes.labelFontSize + 1,
                         fontWeight: FontWeight.w600,
