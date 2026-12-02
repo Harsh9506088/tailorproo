@@ -47,12 +47,18 @@ void _returnToLogin() {
     MaterialPageRoute(builder: (_) => const LoginScreen()),
     (_) => false,
   );
-  final context = navigator.context;
-  final l10n = AppLocalizations.of(context);
-  if (l10n == null) return;
-  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-    SnackBar(content: Text(l10n.sessionExpired)),
-  );
+  // Screens that were loading also fail with the server's raw (English)
+  // error; give them a moment, clear theirs, and say it once in plain words.
+  Future.delayed(const Duration(milliseconds: 400), () {
+    final context = _navigatorKey.currentContext;
+    if (context == null || !context.mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    if (l10n == null || messenger == null) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(content: Text(l10n.sessionExpired)));
+  });
 }
 
 class MyApp extends StatelessWidget {
