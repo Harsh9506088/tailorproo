@@ -30,6 +30,7 @@ class OrderSummaryTile extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onDelete;
   final bool isBusy;
+  final Widget? action;
 
   const OrderSummaryTile({
     super.key,
@@ -48,6 +49,7 @@ class OrderSummaryTile extends StatelessWidget {
     this.onEdit,
     this.onDelete,
     this.isBusy = false,
+    this.action,
   });
 
   String _dateLabel(AppLocalizations l10n) {
@@ -82,6 +84,7 @@ class OrderSummaryTile extends StatelessWidget {
       onEdit: onEdit,
       onDelete: onDelete,
       isBusy: isBusy,
+      action: action,
     );
   }
 }

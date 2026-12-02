@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../order_status.dart';
+import '../Widget/next_step_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -938,6 +939,29 @@ class _OrderTile extends StatelessWidget {
                 },
           onEdit: () => onEdit(order),
           onDelete: () => onDelete(order),
+          action: OrderStatusWords.next(order.status) == null || isDeleting
+              ? null
+              : NextStepButton(
+                  compact: true,
+                  order: OrderStep(
+                    id: order.id,
+                    number: order.orderNumber,
+                    status: order.status,
+                    balance: double.tryParse(order.balanceAmount) ?? 0,
+                    customerName: order.customer?.name ?? '',
+                    customerMobile: order.customer?.mobileNumber ?? '',
+                  ),
+                  onChanged: () {
+                    final current = context.read<OrderListBloc>().state;
+                    context.read<OrderListBloc>().add(
+                      OrderListRequested(
+                        status: current.statusFilter,
+                        startDate: current.startDate,
+                        endDate: current.endDate,
+                      ),
+                    );
+                  },
+                ),
         );
       },
     );

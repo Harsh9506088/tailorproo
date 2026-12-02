@@ -25,6 +25,9 @@ class OrderListTile extends StatelessWidget {
   final VoidCallback? onDelete;
   final bool isBusy;
 
+  /// Shown under the details, e.g. the order's one-tap next step.
+  final Widget? action;
+
   const OrderListTile({
     super.key,
     required this.customerName,
@@ -38,6 +41,7 @@ class OrderListTile extends StatelessWidget {
     required this.totalAmount,
     required this.dueDateLabel,
     required this.sizes,
+    this.action,
     this.onTap,
     this.onEdit,
     this.onDelete,
@@ -300,6 +304,10 @@ class OrderListTile extends StatelessWidget {
                   ],
                 ),
               ),
+              if (action != null) ...[
+                const SizedBox(height: 12),
+                SizedBox(width: double.infinity, child: action!),
+              ],
             ],
           ),
         ),
@@ -346,7 +354,7 @@ class OrderListTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Edit',
+                  AppLocalizations.of(context)!.editLabel,
                   style: AppFonts.style(
                     color: AppColors.black,
                     fontWeight: FontWeight.w600,
@@ -367,7 +375,7 @@ class OrderListTile extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  'Delete',
+                  AppLocalizations.of(context)!.delete,
                   style: AppFonts.style(
                     color: Colors.red.shade600,
                     fontWeight: FontWeight.w600,
