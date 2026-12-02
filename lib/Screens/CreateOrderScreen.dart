@@ -1481,7 +1481,12 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
                                               'URGENT',
                                             ])
                                               ChoiceChip(
-                                                label: Text(p),
+                                                label: Text(switch (p) {
+                                                  'LOW' => l10n.priorityLow,
+                                                  'HIGH' => l10n.priorityHigh,
+                                                  'URGENT' => l10n.priorityUrgent,
+                                                  _ => l10n.priorityNormal,
+                                                }),
                                                 selected:
                                                     _selectedPriority == p,
                                                 checkmarkColor: AppColors.white,
