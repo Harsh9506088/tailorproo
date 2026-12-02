@@ -52,7 +52,8 @@ class OrderRepository {
 
     return FormData.fromMap({
       'customerId': r.customerId.toString(),
-      'templateId': r.templateId.toString(),
+      // 0 = the garment has no measurement template; the server takes none.
+      if (r.templateId > 0) 'templateId': r.templateId.toString(),
       'priority': r.priority,
       'deliveryDate': r.deliveryDate.toIso8601String(),
       'promisedDate':
@@ -221,14 +222,14 @@ class OrderRepository {
 
   Future<MeasurementHistoryResponse> getMeasurementHistory({
     required int customerId,
-    required int templateId,
+    int? templateId,
     int limit = 20,
   }) async {
     final response = await _apiClient.get(
       '${ApiEndpoints.orders}/measurements/history',
       query: {
         'customerId': customerId,
-        'templateId': templateId,
+        if (templateId != null) 'templateId': templateId,
         'limit': limit,
       },
     );
