@@ -15,7 +15,7 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     required this.onSessionResolved,
-    this.displayDuration = const Duration(milliseconds: 2400),
+    this.displayDuration = const Duration(milliseconds: 300),
   });
 
   /// Called once the splash animation + minimum display time are done.

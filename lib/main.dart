@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -17,7 +19,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
-  await NotificationService().initialize();
+  // Not awaited: the background handler registers straight away (before
+  // runApp), while the permission prompt and FCM token fetch carry on behind
+  // the first frame instead of holding the app on a blank screen.
+  unawaited(NotificationService().initialize());
 
   final savedLocale = await LocaleCubit.getSavedLocale();
 
