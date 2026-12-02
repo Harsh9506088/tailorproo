@@ -1,17 +1,36 @@
 import 'package:flutter/material.dart';
-import '../Order/order_status.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 
-import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
+import '../../Core/Theme/tokens.dart';
+import '../../Core/UI/garment_glyph.dart';
+import '../../Core/whatsapp.dart';
 import '../../l10n/app_localizations.dart';
-import '../Customer/Screens/CustomerListScreen.dart';
+import '../Customer/Screens/CustomerListScreen.dart' show CustomerAvatar;
+import '../Order/NewOrder/garment_words.dart';
+import '../Order/Widget/OrderSummaryTile.dart';
+import '../OrderDetailScreen.dart';
 
-// ---------------------------------------------------------------------------
-// Models
-// TODO: replace dummy generators below with real API / BLoC data.
-// ---------------------------------------------------------------------------
+/// Who the customer is, carried to the "all orders" and "all measurements"
+/// screens for their titles.
+class Customer {
+  final String name;
+  final String number;
+  final int orderCount;
+  final String? imagePath;
+  final String? address;
 
+  const Customer({
+    required this.name,
+    required this.number,
+    required this.orderCount,
+    this.imagePath,
+    this.address,
+  });
+}
+
+/// One of a customer's orders, as the customer screens show it.
 class CustomerOrder {
   final int? orderId;
   final String id;
@@ -19,6 +38,11 @@ class CustomerOrder {
   final DateTime orderDate;
   final String status;
   final String? notes;
+  final String priority;
+  final DateTime? deliveryDate;
+  final String totalAmount;
+  final double balanceAmount;
+  final List<({String name, int quantity})> garments;
 
   const CustomerOrder({
     this.orderId,
@@ -27,9 +51,15 @@ class CustomerOrder {
     required this.orderDate,
     required this.status,
     this.notes,
+    this.priority = 'NORMAL',
+    this.deliveryDate,
+    this.totalAmount = '0',
+    this.balanceAmount = 0,
+    this.garments = const [],
   });
 }
 
+/// One garment's measurements from one order, and when they were taken.
 class CustomerMeasurement {
   final String id;
   final String garmentType;
@@ -44,399 +74,186 @@ class CustomerMeasurement {
   });
 }
 
-List<CustomerOrder> generateDummyOrders(Customer customer) {
-  if (customer.orderCount == 0) return [];
-  final now = DateTime.now();
-  const items = ['Shirt', 'Pant', 'Kurta', 'Blazer', 'Blouse'];
-  const statuses = ['Pending', 'Ready', 'Delivered'];
-  final list = List.generate(customer.orderCount.clamp(0, 8), (i) {
-    return CustomerOrder(
-      id: '${1000 + i}',
-      itemName: items[i % items.length],
-      orderDate: now.subtract(Duration(days: i * 9 + 2)),
-      status: statuses[i % statuses.length],
-      notes: i.isEven ? 'Regular fit, extra sleeve length.' : null,
-    );
-  });
-  list.sort((a, b) => b.orderDate.compareTo(a.orderDate));
-  return list;
-}
+String formatOrderDate(DateTime date, [String? locale]) => DateFormat.yMMMd(locale).format(date);
 
-List<CustomerMeasurement> generateDummyMeasurements(Customer customer) {
-  if (customer.orderCount == 0) return [];
-  final now = DateTime.now();
-  const garments = ['Shirt', 'Pant', 'Kurta'];
-  final count = (customer.orderCount / 3).ceil().clamp(0, 4);
-  final list = List.generate(count, (i) {
-    return CustomerMeasurement(
-      id: 'MSR${100 + i}',
-      garmentType: garments[i % garments.length],
-      takenOn: now.subtract(Duration(days: i * 20 + 5)),
-      values: const {
-        'Chest': '40 in',
-        'Waist': '34 in',
-        'Shoulder': '18 in',
-        'Sleeve': '24 in',
-        'Length': '29 in',
-      },
-    );
-  });
-  list.sort((a, b) => b.takenOn.compareTo(a.takenOn));
-  return list;
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-String formatOrderDate(DateTime date) {
-  const months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-  return '${date.day} ${months[date.month - 1]} ${date.year}';
-}
-
-Color orderStatusColor(String status) => OrderStatusWords.color(status);
-
-// ---------------------------------------------------------------------------
-// ExpandableCard — tap header to expand/collapse details. Used by both
-// OrderCard and MeasurementCard so the interaction feels consistent.
-// ---------------------------------------------------------------------------
-class ExpandableCard extends StatefulWidget {
-  final Widget header;
-  final Widget details;
-  final bool initiallyExpanded;
-
-  const ExpandableCard({
+/// The top of a customer's page: a solid green pass with their initial,
+/// name and number, where they live, and the two ways to reach them.
+class CustomerPass extends StatelessWidget {
+  const CustomerPass({
     super.key,
-    required this.header,
-    required this.details,
-    this.initiallyExpanded = false,
+    required this.name,
+    required this.mobile,
+    this.image,
+    this.address,
+    this.onEdit,
   });
 
-  @override
-  State<ExpandableCard> createState() => _ExpandableCardState();
-}
-
-class _ExpandableCardState extends State<ExpandableCard> {
-  late bool _expanded = widget.initiallyExpanded;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Material(
-            color: Colors.transparent,
-            borderRadius: BorderRadius.circular(18),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(18),
-              onTap: () => setState(() => _expanded = !_expanded),
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  children: [
-                    Expanded(child: widget.header),
-                    const SizedBox(width: 6),
-                    AnimatedRotation(
-                      turns: _expanded ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 200),
-                      child: Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: AppColors.black.withValues(alpha: 0.4),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 200),
-            curve: Curves.easeInOut,
-            child: _expanded
-                ? Padding(
-                    padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-                    child: widget.details,
-                  )
-                : const SizedBox(width: double.infinity, height: 0),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// OrderCard
-// ---------------------------------------------------------------------------
-class OrderCard extends StatelessWidget {
-  final CustomerOrder order;
-  final AppSizes sizes;
-  final bool initiallyExpanded;
-
-  const OrderCard({
-    super.key,
-    required this.order,
-    required this.sizes,
-    this.initiallyExpanded = false,
-    void Function()? onComplete,
-  });
+  final String name;
+  final String mobile;
+  final String? image;
+  final String? address;
+  final VoidCallback? onEdit;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = orderStatusColor(order.status);
-    return ExpandableCard(
-      initiallyExpanded: initiallyExpanded,
-      header: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              Icons.checkroom_rounded,
-              color: AppColors.primaryDark,
-              size: sizes.iconSize * 0.45,
-            ),
-          ),
-          SizedBox(width: sizes.cardSpacing * 0.7),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+    final place = (address ?? '').trim();
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Container(
+        color: TpColors.brandDeep,
+        padding: EdgeInsets.fromLTRB(TpSpace.xs, MediaQuery.paddingOf(context).top + TpSpace.xs, TpSpace.xs, TpSpace.l),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Text(
-                  order.itemName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppFonts.style(
-                    color: AppColors.black,
-                    fontWeight: FontWeight.w700,
-                    fontSize: sizes.labelFontSize + 1,
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  color: TpColors.onBrand,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+                const Spacer(),
+                if (onEdit != null)
+                  IconButton(
+                    tooltip: l10n.editLabel,
+                    onPressed: onEdit,
+                    color: TpColors.onBrand,
+                    icon: const Icon(Icons.edit_outlined),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today_rounded,
-                      size: sizes.labelFontSize - 2,
-                      color: AppColors.black.withValues(alpha: 0.4),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      formatOrderDate(order.orderDate),
-                      style: AppFonts.style(
-                        color: AppColors.black.withValues(alpha: 0.5),
-                        fontSize: sizes.labelFontSize - 2,
-                      ),
-                    ),
-                  ],
-                ),
               ],
             ),
-          ),
-          SizedBox(width: sizes.cardSpacing * 0.5),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: statusColor.withValues(alpha: 0.12),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              OrderStatusWords.label(context, order.status),
-              style: AppFonts.style(
-                color: statusColor,
-                fontWeight: FontWeight.w700,
-                fontSize: sizes.labelFontSize - 2,
-              ),
-            ),
-          ),
-        ],
-      ),
-      details: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(height: 1, color: AppColors.black.withValues(alpha: 0.06)),
-          SizedBox(height: sizes.cardSpacing * 0.7),
-          Text(
-            l10n.orderIdLabel,
-            style: AppFonts.style(
-              color: AppColors.black.withValues(alpha: 0.45),
-              fontSize: sizes.labelFontSize - 2,
-            ),
-          ),
-          Text(
-            order.id,
-            style: AppFonts.style(
-              color: AppColors.black,
-              fontWeight: FontWeight.w600,
-              fontSize: sizes.labelFontSize,
-            ),
-          ),
-          if (order.notes != null) ...[
-            SizedBox(height: sizes.cardSpacing * 0.6),
-            Text(
-              l10n.sectionNotes,
-              style: AppFonts.style(
-                color: AppColors.black.withValues(alpha: 0.45),
-                fontSize: sizes.labelFontSize - 2,
-              ),
-            ),
-            Text(
-              order.notes!,
-              style: AppFonts.style(
-                color: AppColors.black,
-                fontSize: sizes.labelFontSize,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: TpSpace.s),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: TpSpace.xs),
+                  Row(
+                    children: [
+                      CustomerAvatar(name: name, image: image, size: 56, onDark: true),
+                      const SizedBox(width: TpSpace.m),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TpText.title(color: TpColors.onBrand),
+                            ),
+                            Text(
+                              mobile,
+                              style: TpText.figure(size: 16, weight: FontWeight.w500, color: TpColors.onBrandMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (place.isNotEmpty) ...[
+                    const SizedBox(height: TpSpace.s),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Padding(
+                          padding: EdgeInsets.only(top: 2),
+                          child: Icon(Icons.place_outlined, size: 18, color: TpColors.onBrandMuted),
+                        ),
+                        const SizedBox(width: 6),
+                        Expanded(child: Text(place, style: TpText.body(color: TpColors.onBrand))),
+                      ],
+                    ),
+                  ],
+                  const SizedBox(height: TpSpace.l),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _PassButton(
+                          icon: Icons.call_outlined,
+                          label: l10n.callAction,
+                          onTap: () => callNumber(mobile),
+                        ),
+                      ),
+                      const SizedBox(width: TpSpace.s),
+                      Expanded(
+                        child: _PassButton(
+                          icon: Icons.chat_outlined,
+                          label: l10n.whatsappAction,
+                          onTap: () => openWhatsApp(context, mobile, ''),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
-        ],
+        ),
       ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// MeasurementCard
-// ---------------------------------------------------------------------------
-class MeasurementCard extends StatelessWidget {
-  final CustomerMeasurement measurement;
-  final AppSizes sizes;
-  final bool initiallyExpanded;
+class _PassButton extends StatelessWidget {
+  const _PassButton({required this.icon, required this.label, required this.onTap});
 
-  const MeasurementCard({
-    super.key,
-    required this.measurement,
-    required this.sizes,
-    this.initiallyExpanded = false,
-  });
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return ExpandableCard(
-      initiallyExpanded: initiallyExpanded,
-      header: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              Icons.straighten_rounded,
-              color: AppColors.primaryDark,
-              size: sizes.iconSize * 0.45,
-            ),
-          ),
-          SizedBox(width: sizes.cardSpacing * 0.7),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  measurement.garmentType,
-                  style: AppFonts.style(
-                    color: AppColors.black,
-                    fontWeight: FontWeight.w700,
-                    fontSize: sizes.labelFontSize + 1,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_today_rounded,
-                      size: sizes.labelFontSize - 2,
-                      color: AppColors.black.withValues(alpha: 0.4),
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      formatOrderDate(measurement.takenOn),
-                      style: AppFonts.style(
-                        color: AppColors.black.withValues(alpha: 0.5),
-                        fontSize: sizes.labelFontSize - 2,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ],
+    return OutlinedButton.icon(
+      onPressed: onTap,
+      icon: Icon(icon, size: 22),
+      label: Text(label),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: TpColors.onBrand,
+        side: const BorderSide(color: Color(0x55FFFFFF)),
+        minimumSize: const Size.fromHeight(52),
       ),
-      details: Column(
+    );
+  }
+}
+
+/// A light title bar for the customer's "all orders" and "all
+/// measurements" screens: back, the title, and how many there are.
+class SubHeader extends StatelessWidget {
+  final AppSizes sizes;
+  final String title;
+  final int count;
+
+  const SubHeader({super.key, required this.sizes, required this.title, required this.count});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(TpSpace.xxs, MediaQuery.paddingOf(context).top + TpSpace.xxs, TpSpace.gutter, TpSpace.xs),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(height: 1, color: AppColors.black.withValues(alpha: 0.06)),
-          SizedBox(height: sizes.cardSpacing * 0.8),
-          Wrap(
-            spacing: sizes.cardSpacing * 0.6,
-            runSpacing: sizes.cardSpacing * 0.6,
-            children: measurement.values.entries.map((e) {
-              return Container(
-                width: 92,
-                padding: const EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.background,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: AppColors.black.withValues(alpha: 0.06),
-                  ),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      e.key,
-                      style: AppFonts.style(
-                        color: AppColors.black.withValues(alpha: 0.45),
-                        fontSize: sizes.captionFontSize,
-                      ),
-                    ),
-                    Text(
-                      e.value,
-                      style: AppFonts.style(
-                        color: AppColors.black,
-                        fontWeight: FontWeight.w700,
-                        fontSize: sizes.labelFontSize,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }).toList(),
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => Navigator.of(context).maybePop(),
+            icon: const Icon(Icons.arrow_back_rounded),
+          ),
+          const SizedBox(width: TpSpace.xxs),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TpText.heading()),
+                  Text(l10n.totalCountSuffix(count), style: TpText.caption(color: TpColors.inkMuted)),
+                ],
+              ),
+            ),
           ),
         ],
       ),
@@ -444,280 +261,219 @@ class MeasurementCard extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// SectionHeader — title + count badge + optional "View All" action.
-// ---------------------------------------------------------------------------
+/// A section heading with its count and, when there's more than shown,
+/// a way to see them all.
 class SectionHeader extends StatelessWidget {
   final String title;
   final int count;
   final AppSizes sizes;
   final VoidCallback? onViewAll;
 
-  const SectionHeader({
-    super.key,
-    required this.title,
-    required this.count,
-    required this.sizes,
-    this.onViewAll,
-  });
+  const SectionHeader({super.key, required this.title, required this.count, required this.sizes, this.onViewAll});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Row(
-      children: [
-        Text(
-          title,
-          style: AppFonts.style(
-            color: AppColors.black,
-            fontSize: sizes.labelFontSize + 3,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(width: 8),
-        if (count > 0)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              '$count',
-              style: AppFonts.style(
-                color: AppColors.primaryDark,
-                fontWeight: FontWeight.w700,
-                fontSize: sizes.labelFontSize - 2,
-              ),
-            ),
-          ),
-        const Spacer(),
-        if (onViewAll != null)
-          InkWell(
-            onTap: onViewAll,
-            borderRadius: BorderRadius.circular(10),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    l10n.viewAllLabel,
-                    style: AppFonts.style(
-                      color: AppColors.primaryDark,
-                      fontWeight: FontWeight.w700,
-                      fontSize: sizes.labelFontSize - 1,
-                    ),
-                  ),
-                  Icon(
-                    Icons.chevron_right_rounded,
-                    color: AppColors.primaryDark,
-                    size: sizes.iconSize * 0.45,
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(TpSpace.gutter, TpSpace.l, TpSpace.xs, TpSpace.xxs),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.baseline,
+        textBaseline: TextBaseline.alphabetic,
+        children: [
+          Text(title, style: TpText.heading()),
+          if (count > 0) ...[
+            const SizedBox(width: TpSpace.xs),
+            Text('$count', style: TpText.figure(size: 17, weight: FontWeight.w600, color: TpColors.inkFaint)),
+          ],
+          const Spacer(),
+          if (onViewAll != null) TextButton(onPressed: onViewAll, child: Text(l10n.viewAllLabel)),
+        ],
+      ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// EmptySectionCard
-// ---------------------------------------------------------------------------
+/// One line saying a section is empty.
 class EmptySectionCard extends StatelessWidget {
   final IconData icon;
   final String text;
   final AppSizes sizes;
 
-  const EmptySectionCard({
-    super.key,
-    required this.icon,
-    required this.text,
-    required this.sizes,
-  });
+  const EmptySectionCard({super.key, required this.icon, required this.text, required this.sizes});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.symmetric(vertical: sizes.cardSpacing * 1.6),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            icon,
-            color: AppColors.black.withValues(alpha: 0.2),
-            size: sizes.iconSize * 1.2,
-          ),
-          SizedBox(height: sizes.cardSpacing * 0.6),
-          Text(
-            text,
-            style: AppFonts.style(
-              color: AppColors.black.withValues(alpha: 0.45),
-              fontWeight: FontWeight.w600,
-              fontSize: sizes.labelFontSize,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// StatCard — small metric card (used on the detail screen's stats row).
-// ---------------------------------------------------------------------------
-class StatCard extends StatelessWidget {
-  final IconData icon;
-  final String value;
-  final String label;
-  final AppSizes sizes;
-
-  const StatCard({
-    super.key,
-    required this.icon,
-    required this.value,
-    required this.label,
-    required this.sizes,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: TpSpace.gutter, vertical: TpSpace.s),
       child: Row(
         children: [
-          Icon(icon, color: AppColors.primaryDark, size: sizes.iconSize * 0.55),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  value,
-                  style: AppFonts.style(
-                    color: AppColors.black,
-                    fontSize: sizes.labelFontSize + 4,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  label,
-                  style: AppFonts.style(
-                    color: AppColors.black.withValues(alpha: 0.55),
-                    fontSize: sizes.labelFontSize - 2,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          Icon(icon, color: TpColors.inkFaint, size: 22),
+          const SizedBox(width: TpSpace.xs),
+          Expanded(child: Text(text, style: TpText.body(color: TpColors.inkMuted))),
         ],
       ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// SubHeader — gradient header used by the "View All" list screens.
-// ---------------------------------------------------------------------------
-class SubHeader extends StatelessWidget {
-  final AppSizes sizes;
-  final String title;
-  final int count;
+/// One of the customer's orders as a ruled row; tapping it opens the order.
+class CustomerOrderRow extends StatelessWidget {
+  const CustomerOrderRow({super.key, required this.order, required this.sizes, this.onChanged});
 
-  const SubHeader({
-    super.key,
-    required this.sizes,
-    required this.title,
-    required this.count,
-  });
+  final CustomerOrder order;
+  final AppSizes sizes;
+  final VoidCallback? onChanged;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final topInset = MediaQuery.of(context).padding.top;
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    return OrderSummaryTile(
+      orderId: order.orderId ?? 0,
+      customerName: formatOrderDate(order.orderDate, locale),
+      orderNumber: order.id,
+      status: order.status,
+      priority: order.priority,
+      totalAmount: order.totalAmount,
+      deliveryDate: order.deliveryDate,
+      garments: order.garments,
+      balanceAmount: order.balanceAmount,
+      sizes: sizes,
+      onTap: order.orderId == null
+          ? null
+          : () async {
+              final changed = await Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => OrderDetailScreen(orderId: order.orderId!)),
+              );
+              if (changed == true) onChanged?.call();
+            },
+    );
+  }
+}
+
+/// One garment's measurements from one visit: its drawing, name and date,
+/// and the numbers beneath, name over value. Tap to fold it away.
+class MeasurementCard extends StatefulWidget {
+  final CustomerMeasurement measurement;
+  final AppSizes sizes;
+  final bool initiallyExpanded;
+
+  const MeasurementCard({super.key, required this.measurement, required this.sizes, this.initiallyExpanded = false});
+
+  @override
+  State<MeasurementCard> createState() => _MeasurementCardState();
+}
+
+class _MeasurementCardState extends State<MeasurementCard> {
+  late bool _open = widget.initiallyExpanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = widget.measurement;
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    final columns = widget.sizes.sizeClass == AppSizeClass.small ? 3 : 4;
+
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: TpSpace.m),
+      decoration: BoxDecoration(
+        color: TpColors.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: TpColors.line),
       ),
-      child: Container(
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          topInset + 16,
-          sizes.horizontalPadding,
-          22,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: Row(
-          children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(30),
-              onTap: () => Navigator.of(context).maybePop(),
-              child: Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.arrow_back_rounded,
-                  color: Colors.white,
-                  size: sizes.iconSize * 0.55,
-                ),
-              ),
-            ),
-            SizedBox(width: sizes.cardSpacing),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          InkWell(
+            onTap: () => setState(() => _open = !_open),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(TpSpace.m, TpSpace.s, TpSpace.s, TpSpace.s),
+              child: Row(
                 children: [
-                  Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppFonts.style(
-                      color: AppColors.primary,
-                      fontSize: sizes.titleFontSize,
-                      fontWeight: FontWeight.w700,
+                  GarmentGlyph(m.garmentType, size: 30, color: TpColors.ink),
+                  const SizedBox(width: TpSpace.s),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(GarmentWords.garment(context, m.garmentType), style: TpText.bodyStrong()),
+                        Text(formatOrderDate(m.takenOn, locale), style: TpText.caption(color: TpColors.inkMuted)),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.totalCountSuffix(count),
-                    style: AppFonts.style(
-                      color: Colors.white.withValues(alpha: 0.7),
-                      fontSize: sizes.labelFontSize,
-                    ),
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: const Icon(Icons.keyboard_arrow_down_rounded, color: TpColors.inkFaint),
                   ),
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: !_open
+                ? const SizedBox(width: double.infinity)
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Divider(height: 1),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(TpSpace.m, TpSpace.s, TpSpace.m, TpSpace.m),
+                        child: LayoutBuilder(
+                          builder: (context, c) {
+                            final w = (c.maxWidth - (columns - 1) * TpSpace.s) / columns;
+                            return Wrap(
+                              spacing: TpSpace.s,
+                              runSpacing: TpSpace.s,
+                              children: [
+                                for (final e in m.values.entries)
+                                  SizedBox(
+                                    width: w,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          GarmentWords.field(context, e.key),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TpText.caption(color: TpColors.inkMuted),
+                                        ),
+                                        _Reading(e.value),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "28½ inch" with the number in bold figures and the unit quiet beside it.
+class _Reading extends StatelessWidget {
+  const _Reading(this.value);
+
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final cut = value.indexOf(' ');
+    final number = cut < 0 ? value : value.substring(0, cut);
+    final unit = cut < 0 ? '' : value.substring(cut);
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: number, style: TpText.figure(size: 20, weight: FontWeight.w700)),
+          if (unit.isNotEmpty) TextSpan(text: unit, style: TpText.caption(color: TpColors.inkFaint)),
+        ],
       ),
     );
   }

@@ -3,10 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
-import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
+import '../../../Core/UI/tp_widgets.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppHeader.dart';
 import '../../../Core/Network/api_client.dart';
@@ -23,22 +22,6 @@ import '../Data/Repository/CustomerRepository.dart';
 import 'AddCustomerScreen.dart';
 import '../../Customer Details/CustomerDetailScreen.dart';
 
-class Customer {
-  final String name;
-  final String number;
-  final int orderCount;
-  final String? imagePath;
-  final String? address;
-
-  const Customer({
-    required this.name,
-    required this.number,
-    required this.orderCount,
-    this.imagePath,
-    this.address,
-  });
-}
-
 class CustomerListScreen extends StatelessWidget {
   final bool showBackButton;
 
@@ -51,20 +34,14 @@ class CustomerListScreen extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) =>
-              CustomerListBloc(CustomerRepository(ApiClient()))
-                ..add(const CustomerListRequested()),
+          create: (_) => CustomerListBloc(CustomerRepository(ApiClient()))..add(const CustomerListRequested()),
         ),
-        BlocProvider(
-          create: (_) => DeleteCustomerBloc(CustomerRepository(ApiClient())),
-        ),
+        BlocProvider(create: (_) => DeleteCustomerBloc(CustomerRepository(ApiClient()))),
       ],
       child: Builder(
         builder: (innerContext) => DashboardTabRefresher(
           tabIndex: tabIndex,
-          onTabSelected: () => innerContext.read<CustomerListBloc>().add(
-            const CustomerListRequested(),
-          ),
+          onTabSelected: () => innerContext.read<CustomerListBloc>().add(const CustomerListRequested()),
           child: _CustomerListScreenBody(showBackButton: showBackButton),
         ),
       ),
@@ -78,8 +55,7 @@ class _CustomerListScreenBody extends StatefulWidget {
   const _CustomerListScreenBody({required this.showBackButton});
 
   @override
-  State<_CustomerListScreenBody> createState() =>
-      _CustomerListScreenBodyState();
+  State<_CustomerListScreenBody> createState() => _CustomerListScreenBodyState();
 }
 
 class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
@@ -108,9 +84,7 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     if (!_scrollController.hasClients) return;
     final threshold = _scrollController.position.maxScrollExtent - 200;
     if (_scrollController.position.pixels >= threshold) {
-      context.read<CustomerListBloc>().add(
-        const CustomerListLoadMoreRequested(),
-      );
+      context.read<CustomerListBloc>().add(const CustomerListLoadMoreRequested());
     }
   }
 
@@ -135,9 +109,8 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     final sizes = AppSizes.of(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: MultiBlocListener(
           listeners: [
             BlocListener<DeleteCustomerBloc, DeleteCustomerState>(
@@ -150,16 +123,12 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
                       behavior: SnackBarBehavior.floating,
                     ),
                   );
-                  context.read<CustomerListBloc>().add(
-                    const CustomerListRequested(),
-                  );
+                  context.read<CustomerListBloc>().add(const CustomerListRequested());
                 }
                 if (state.status == DeleteCustomerStatus.failure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text(
-                        state.errorMessage ?? l10n.failedToDeleteCustomer,
-                      ),
+                      content: Text(state.errorMessage ?? l10n.failedToDeleteCustomer),
                       backgroundColor: Colors.red.shade600,
                       behavior: SnackBarBehavior.floating,
                     ),
@@ -170,8 +139,7 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
           ],
           child: BlocConsumer<CustomerListBloc, CustomerListState>(
             listener: (context, state) {
-              if (state.status == CustomerListStatus.failure &&
-                  state.errorMessage != null) {
+              if (state.status == CustomerListStatus.failure && state.errorMessage != null) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(state.errorMessage!),
@@ -184,12 +152,7 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
             builder: (context, state) {
               return Column(
                 children: [
-                  AppHeader(
-                    sizes: sizes,
-                    showBackButton: widget.showBackButton,
-                    title: l10n.customersTitle,
-                    trailingIcon: Icons.people_alt_rounded,
-                  ),
+                  AppHeader(sizes: sizes, showBackButton: widget.showBackButton, title: l10n.customersTitle),
                   _SearchBar(
                     controller: _searchController,
                     hint: l10n.searchCustomersHint,
@@ -197,22 +160,11 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
                     onChanged: _onSearchChanged,
                     onClear: _clearSearch,
                   ),
-                  if (state.status == CustomerListStatus.loadingMore &&
-                      state.searchQuery.isNotEmpty)
-                    const LinearProgressIndicator(
-                      minHeight: 2,
-                      color: AppColors.primary,
-                      backgroundColor: Colors.transparent,
-                    )
+                  if (state.status == CustomerListStatus.loadingMore && state.searchQuery.isNotEmpty)
+                    const LinearProgressIndicator(minHeight: 2, backgroundColor: Colors.transparent)
                   else
                     const SizedBox(height: 2),
-                  Expanded(
-                    child: SafeArea(
-                      top: false,
-                      bottom: false,
-                      child: _buildBody(context, state, sizes),
-                    ),
-                  ),
+                  Expanded(child: SafeArea(top: false, bottom: false, child: _buildBody(context, state, sizes))),
                 ],
               );
             },
@@ -224,20 +176,18 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     );
   }
 
-  Widget _buildBody(
-    BuildContext context,
-    CustomerListState state,
-    AppSizes sizes,
-  ) {
+  Widget _buildBody(BuildContext context, CustomerListState state, AppSizes sizes) {
     if (state.status == CustomerListStatus.loading && state.customers.isEmpty) {
-      return const _LoadingState();
+      return const SingleChildScrollView(child: RowsSkeleton(rows: 7));
     }
 
     if (state.status == CustomerListStatus.failure && state.customers.isEmpty) {
-      return _ErrorState(
-        message: state.errorMessage ?? l10n.failedToLoadCustomers,
-        onRetry: () =>
-            context.read<CustomerListBloc>().add(const CustomerListRequested()),
+      return Center(
+        child: ErrorNote(
+          message: state.errorMessage ?? l10n.failedToLoadCustomers,
+          retryLabel: l10n.retry,
+          onRetry: () => context.read<CustomerListBloc>().add(const CustomerListRequested()),
+        ),
       );
     }
 
@@ -246,25 +196,27 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     final isFetchingMore = state.status == CustomerListStatus.loadingMore;
 
     if (customers.isEmpty) {
-      if (isSearching && isFetchingMore) return const _LoadingState();
-      return _EmptyState(sizes: sizes, isSearching: isSearching);
+      if (isSearching && isFetchingMore) return const SingleChildScrollView(child: RowsSkeleton(rows: 3));
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          EmptyNote(
+            icon: isSearching ? Icons.search_off_rounded : Icons.people_outline_rounded,
+            title: isSearching ? l10n.noCustomersFound : l10n.noCustomersYet,
+          ),
+        ],
+      );
     }
 
     return RefreshIndicator(
-      color: AppColors.primary,
       onRefresh: _onRefresh,
       child: ListView.separated(
         controller: _scrollController,
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          sizes.cardSpacing * 0.6,
-          sizes.horizontalPadding,
-          sizes.cardSpacing * 6,
-        ),
+        padding: const EdgeInsets.only(top: TpSpace.xs, bottom: 96),
         itemCount: customers.length + (isFetchingMore && !isSearching ? 1 : 0),
-        separatorBuilder: (_, _) => SizedBox(height: sizes.cardSpacing * 0.7),
+        separatorBuilder: (_, _) => const Divider(indent: 76),
         itemBuilder: (context, index) {
           if (index >= customers.length) {
             return const _LoadMoreIndicator();
@@ -274,17 +226,12 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
             customer: customer,
             sizes: sizes,
             onEdit: () async {
-              final result = await Navigator.of(context).push<dynamic>(
-                MaterialPageRoute(
-                  builder: (context) =>
-                      AddCustomerScreen(existingCustomer: customer),
-                ),
-              );
+              final result = await Navigator.of(
+                context,
+              ).push<dynamic>(MaterialPageRoute(builder: (context) => AddCustomerScreen(existingCustomer: customer)));
               if (!context.mounted) return;
               if (result != null) {
-                context.read<CustomerListBloc>().add(
-                  const CustomerListRequested(),
-                );
+                context.read<CustomerListBloc>().add(const CustomerListRequested());
               }
             },
             onDelete: () => _confirmDelete(context, customer),
@@ -294,43 +241,18 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     );
   }
 
-  Future<void> _confirmDelete(
-    BuildContext context,
-    CustomerModel customer,
-  ) async {
+  Future<void> _confirmDelete(BuildContext context, CustomerModel customer) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-        title: Text(
-          l10n.deleteCustomerTitle,
-          style: AppFonts.style(fontWeight: FontWeight.w700),
-        ),
-        content: Text(
-          l10n.deleteCustomerConfirm(customer.name),
-          style: AppFonts.style(
-            color: AppColors.black.withValues(alpha: 0.65),
-          ),
-        ),
+        title: Text(l10n.deleteCustomerTitle),
+        content: Text(l10n.deleteCustomerConfirm(customer.name)),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(
-              l10n.cancel,
-              style: AppFonts.style(
-                color: AppColors.black.withValues(alpha: 0.6),
-              ),
-            ),
-          ),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.cancel)),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(
-              l10n.delete,
-              style: AppFonts.style(
-                color: Colors.red.shade600,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            style: TextButton.styleFrom(foregroundColor: TpColors.late),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -339,15 +261,10 @@ class _CustomerListScreenBodyState extends State<_CustomerListScreenBody> {
     if (confirmed != true) return;
     if (!context.mounted) return;
 
-    context.read<DeleteCustomerBloc>().add(
-      DeleteCustomerRequested(customer.id),
-    );
+    context.read<DeleteCustomerBloc>().add(DeleteCustomerRequested(customer.id));
   }
 }
 
-// ---------------------------------------------------------------------------
-// Gold "+" FAB — the clear, single way to add a new customer.
-// ---------------------------------------------------------------------------
 class _AddCustomerFab extends StatelessWidget {
   final AppSizes sizes;
 
@@ -357,343 +274,125 @@ class _AddCustomerFab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return FloatingActionButton.extended(
-      backgroundColor: AppColors.primary,
-      foregroundColor: AppColors.black,
       heroTag: null,
-      elevation: 4,
       onPressed: () async {
-        final result = await Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const AddCustomerScreen()),
-        );
-        // If a customer was added, refresh the list to show it.
+        final result = await Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (context) => const AddCustomerScreen()));
         if (result != null && context.mounted) {
           context.read<CustomerListBloc>().add(const CustomerListRequested());
         }
       },
-      icon: Icon(
-        Icons.add_rounded,
-        size: sizes.iconSize * 0.55,
-        color: AppColors.white,
-      ),
-      label: Text(
-        l10n.actionAddCustomer,
-        style: AppFonts.style(
-          fontWeight: FontWeight.w700,
-          color: AppColors.white,
-        ),
-      ),
+      icon: const Icon(Icons.person_add_alt_rounded),
+      label: Text(l10n.actionAddCustomer),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// One row in the list — ring avatar, name + number, divider, chevron.
-// Now driven by CustomerModel (real API data) instead of a local mock class.
-// ---------------------------------------------------------------------------
+/// A customer's initial (or photo) in a soft green circle.
+class CustomerAvatar extends StatelessWidget {
+  const CustomerAvatar({super.key, required this.name, this.image, this.size = 44, this.onDark = false});
+
+  final String name;
+  final String? image;
+  final double size;
+  final bool onDark;
+
+  @override
+  Widget build(BuildContext context) {
+    final hasImage = image != null && image!.isNotEmpty;
+    final initial = name.trim().isEmpty ? '?' : name.trim().characters.first.toUpperCase();
+    return CircleAvatar(
+      radius: size / 2,
+      backgroundColor: onDark ? TpColors.brand : TpColors.brandTint,
+      backgroundImage: hasImage ? NetworkImage(image!) : null,
+      child: hasImage
+          ? null
+          : Text(
+              initial,
+              style: TpText.figure(
+                size: size * 0.42,
+                weight: FontWeight.w700,
+                color: onDark ? TpColors.onBrand : TpColors.brandDeep,
+              ),
+            ),
+    );
+  }
+}
+
+/// One customer as a ruled row: who, their number, where they live.
 class _CustomerTile extends StatelessWidget {
   final CustomerModel customer;
   final AppSizes sizes;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
-  const _CustomerTile({
-    required this.customer,
-    required this.sizes,
-    required this.onEdit,
-    required this.onDelete,
-  });
+  const _CustomerTile({required this.customer, required this.sizes, required this.onEdit, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final hasImage = customer.image != null && customer.image!.isNotEmpty;
-    final address = (customer.address ?? '').trim();
+    final address = customer.address.trim();
 
-    return Material(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: () {
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => CustomerDetailScreen(customerId: customer.id),
-            ),
-          );
-        },
-        splashColor: AppColors.primary.withValues(alpha: 0.12),
-        highlightColor: AppColors.primary.withValues(alpha: 0.06),
-        child: Ink(
-          padding: const EdgeInsets.fromLTRB(14, 14, 6, 12),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: AppColors.black.withValues(alpha: 0.06)),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.black.withValues(alpha: 0.06),
-                blurRadius: 14,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // ───── Header ─────
-              Row(
+    return InkWell(
+      onTap: () {
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => CustomerDetailScreen(customerId: customer.id)));
+      },
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(TpSpace.gutter, TpSpace.s, TpSpace.xxs, TpSpace.s),
+        child: Row(
+          children: [
+            CustomerAvatar(name: customer.name, image: customer.image),
+            const SizedBox(width: TpSpace.s),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    padding: const EdgeInsets.all(2.5),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.5),
-                        width: 1.6,
-                      ),
-                    ),
-                    child: CircleAvatar(
-                      radius: sizes.iconSize * 0.5,
-                      backgroundColor: AppColors.primary.withValues(
-                        alpha: 0.15,
-                      ),
-                      backgroundImage: hasImage
-                          ? NetworkImage(customer.image!)
-                          : null,
-                      child: hasImage
-                          ? null
-                          : Text(
-                              customer.name.isNotEmpty
-                                  ? customer.name[0].toUpperCase()
-                                  : '?',
-                              style: AppFonts.style(
-                                color: AppColors.primaryDark,
-                                fontSize: sizes.labelFontSize + 3,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      customer.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: AppFonts.style(
-                        color: AppColors.black,
-                        fontSize: sizes.labelFontSize + 3,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  PopupMenuButton<String>(
-                    icon: Icon(
-                      Icons.more_vert_rounded,
-                      color: AppColors.black.withValues(alpha: 0.4),
-                    ),
-                    padding: EdgeInsets.zero,
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    onSelected: (v) {
-                      if (v == 'edit') onEdit();
-                      if (v == 'delete') onDelete();
-                    },
-                    itemBuilder: (_) => [
-                      PopupMenuItem(
-                        value: 'edit',
-                        child: Row(
-                          children: [
-                            const Icon(
-                              Icons.edit_outlined,
-                              size: 18,
-                              color: AppColors.primaryDark,
-                            ),
-                            const SizedBox(width: 10),
-                            Text(
-                              l10n.editLabel,
-                              style: AppFonts.style(
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
+                  Text(customer.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TpText.bodyStrong()),
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: customer.mobileNumber,
+                          style: TpText.figure(size: 15, weight: FontWeight.w500, color: TpColors.inkMuted),
                         ),
-                      ),
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.delete_outline_rounded,
-                              size: 18,
-                              color: Colors.red.shade600,
-                            ),
-                            const SizedBox(width: 10),
-                            Text(
-                              l10n.delete,
-                              style: AppFonts.style(
-                                color: Colors.red.shade600,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                        if (address.isNotEmpty)
+                          TextSpan(
+                            text: '  ·  $address',
+                            style: TpText.caption(color: TpColors.inkFaint),
+                          ),
+                      ],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
-
-              const SizedBox(height: 12),
-
-              // ───── Info strip ─────
-              Container(
-                width: double.infinity,
-                margin: const EdgeInsets.only(right: 8),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.05),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: AppColors.primary.withValues(alpha: 0.10),
+            ),
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert_rounded, color: TpColors.inkFaint),
+              onSelected: (v) {
+                if (v == 'edit') onEdit();
+                if (v == 'delete') onDelete();
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'edit',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.edit_outlined),
+                    title: Text(l10n.editLabel),
                   ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _InfoRow(
-                      icon: Icons.call_rounded,
-                      text: customer.mobileNumber,
-                      sizes: sizes,
-                      bold: true,
-                    ),
-                    if (address.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      _InfoRow(
-                        icon: Icons.location_on_rounded,
-                        text: address,
-                        sizes: sizes,
-                      ),
-                    ],
-                  ],
+                PopupMenuItem(
+                  value: 'delete',
+                  child: ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.delete_outline_rounded, color: TpColors.late),
+                    title: Text(l10n.delete, style: const TextStyle(color: TpColors.late)),
+                  ),
                 ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InfoRow extends StatelessWidget {
-  final IconData icon;
-  final String text;
-  final AppSizes sizes;
-  final bool bold;
-
-  const _InfoRow({
-    required this.icon,
-    required this.text,
-    required this.sizes,
-    this.bold = false,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, size: sizes.labelFontSize + 3, color: AppColors.primaryDark),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            text,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppFonts.style(
-              color: AppColors.black.withValues(alpha: bold ? 0.85 : 0.6),
-              fontSize: sizes.labelFontSize,
-              fontWeight: bold ? FontWeight.w700 : FontWeight.w500,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _LoadingState extends StatelessWidget {
-  const _LoadingState();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(child: SpinKitWave(color: AppColors.primary, size: 36));
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Small footer spinner shown at the bottom of the list while the next
-// page is being fetched.
-// ---------------------------------------------------------------------------
-class _LoadMoreIndicator extends StatelessWidget {
-  const _LoadMoreIndicator();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 20),
-      child: Center(child: SpinKitWave(color: AppColors.primary, size: 24)),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Error state — shown when the first page fails to load, with a retry.
-// ---------------------------------------------------------------------------
-class _ErrorState extends StatelessWidget {
-  final String message;
-  final VoidCallback onRetry;
-
-  const _ErrorState({required this.message, required this.onRetry});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.wifi_off_rounded,
-              size: 48,
-              color: AppColors.black.withValues(alpha: 0.25),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: AppFonts.style(
-                color: AppColors.black.withValues(alpha: 0.6),
-                fontSize: 14,
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextButton(
-              onPressed: onRetry,
-              child: Text(
-                l10n.retry,
-                style: AppFonts.style(
-                  color: AppColors.primaryDark,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
+              ],
             ),
           ],
         ),
@@ -702,114 +401,19 @@ class _ErrorState extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Empty state — shown if there are no customers yet.
-// ---------------------------------------------------------------------------
-class _EmptyState extends StatelessWidget {
-  final AppSizes sizes;
-  final bool isSearching;
-
-  const _EmptyState({required this.sizes, this.isSearching = false});
+class _LoadMoreIndicator extends StatelessWidget {
+  const _LoadMoreIndicator();
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: constraints.maxHeight),
-            child: Center(
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: sizes.horizontalPadding,
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      isSearching
-                          ? Icons.search_off_rounded
-                          : Icons.people_outline_rounded,
-                      size: sizes.iconSize * 2,
-                      color: AppColors.black.withValues(alpha: 0.2),
-                    ),
-                    SizedBox(height: sizes.cardSpacing),
-                    Text(
-                      isSearching ? l10n.noCustomersFound : l10n.noCustomersYet,
-                      textAlign: TextAlign.center,
-                      style: AppFonts.style(
-                        color: AppColors.black.withValues(alpha: 0.5),
-                        fontSize: sizes.labelFontSize + 1,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: TpSpace.l),
+      child: Center(child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// Small pill showing total order count — now icon-led for quicker scanning.
-// ---------------------------------------------------------------------------
-class _OrderCountBadge extends StatelessWidget {
-  final int count;
-  final AppSizes sizes;
-
-  const _OrderCountBadge({required this.count, required this.sizes});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.primaryLight, AppColors.primary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.3),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.shopping_bag_rounded,
-            color: AppColors.white,
-            size: sizes.labelFontSize + 2,
-          ),
-          const SizedBox(width: 4),
-          Text(
-            '$count',
-            style: AppFonts.style(
-              color: AppColors.white,
-              fontSize: sizes.labelFontSize + 1,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Search bar — name ya mobile number se customer dhundo.
-// ---------------------------------------------------------------------------
+/// Find a customer by name or mobile number.
 class _SearchBar extends StatelessWidget {
   final TextEditingController controller;
   final String hint;
@@ -828,56 +432,17 @@ class _SearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        sizes.horizontalPadding,
-        sizes.cardSpacing,
-        sizes.horizontalPadding,
-        sizes.cardSpacing * 0.4,
-      ),
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: AppColors.black.withValues(alpha: 0.06)),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.black.withValues(alpha: 0.05),
-              blurRadius: 12,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: TextField(
-          controller: controller,
-          onChanged: onChanged,
-          textInputAction: TextInputAction.search,
-          style: AppFonts.style(
-            color: AppColors.black,
-            fontSize: sizes.labelFontSize + 1,
-          ),
-          cursorColor: AppColors.primaryDark,
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: AppFonts.style(
-              color: AppColors.black.withValues(alpha: 0.4),
-              fontSize: sizes.labelFontSize + 1,
-            ),
-            prefixIcon: Icon(
-              Icons.search_rounded,
-              color: AppColors.black.withValues(alpha: 0.45),
-            ),
-            suffixIcon: controller.text.isEmpty
-                ? null
-                : IconButton(
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: AppColors.black.withValues(alpha: 0.5),
-                    ),
-                    onPressed: onClear,
-                  ),
-            border: InputBorder.none,
-            contentPadding: const EdgeInsets.symmetric(vertical: 14),
-          ),
+      padding: const EdgeInsets.fromLTRB(TpSpace.gutter, TpSpace.xs, TpSpace.gutter, TpSpace.xs),
+      child: TextField(
+        controller: controller,
+        onChanged: onChanged,
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+          hintText: hint,
+          prefixIcon: const Icon(Icons.search_rounded),
+          suffixIcon: controller.text.isEmpty
+              ? null
+              : IconButton(icon: const Icon(Icons.close_rounded), onPressed: onClear),
         ),
       ),
     );

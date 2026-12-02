@@ -1,52 +1,38 @@
 import 'package:flutter/material.dart';
-import '../Order/order_status.dart';
 import 'package:flutter/services.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
-import '../../AppColors.dart';
 import '../../Constants/AppSizeClass.dart';
+import '../../Core/Theme/tokens.dart';
+import '../../Core/UI/tp_widgets.dart';
 import '../../l10n/app_localizations.dart';
-import '../Customer/Screens/CustomerListScreen.dart';
-import '../OrderDetailScreen.dart';
+import '../Order/order_status.dart';
 import 'Customerdetailsharead.dart';
 
-// ---------------------------------------------------------------------------
-// CustomerOrdersScreen — full list of a customer's orders, with a quick
-// status filter row. Reached via "View All" on the detail screen.
-//
-// The chips filter on the API's status (PENDING, READY…) and show it in
-// the app's language, so filtering works in Hindi too.
-// ---------------------------------------------------------------------------
+/// All of one customer's orders, with the stage named across the top to
+/// narrow them down. Reached from "View All" on the customer's page.
 class CustomerOrdersScreen extends StatefulWidget {
   final Customer customer;
   final List<CustomerOrder> orders;
 
-  const CustomerOrdersScreen({
-    super.key,
-    required this.customer,
-    required this.orders,
-  });
+  const CustomerOrdersScreen({super.key, required this.customer, required this.orders});
 
   @override
   State<CustomerOrdersScreen> createState() => _CustomerOrdersScreenState();
 }
 
 class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
+  static const _options = ['All', 'PENDING', 'IN_PROGRESS', 'READY', 'DELIVERED'];
   String _filter = 'All';
-  bool _changed = false;
 
   @override
   Widget build(BuildContext context) {
     final sizes = AppSizes.of(context);
     final l10n = AppLocalizations.of(context)!;
-    final filtered = _filter == 'All'
-        ? widget.orders
-        : widget.orders.where((o) => o.status == _filter).toList();
+    final filtered = _filter == 'All' ? widget.orders : widget.orders.where((o) => o.status == _filter).toList();
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light,
+      value: SystemUiOverlayStyle.dark,
       child: Scaffold(
-        backgroundColor: AppColors.background,
         body: Column(
           children: [
             SubHeader(
@@ -54,67 +40,34 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
               title: l10n.customerOrdersTitle(widget.customer.name),
               count: widget.orders.length,
             ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(
-                sizes.horizontalPadding,
-                sizes.cardSpacing,
-                sizes.horizontalPadding,
-                0,
-              ),
-              child: _FilterRow(
-                sizes: sizes,
-                selected: _filter,
-                options: const ['All', 'PENDING', 'IN_PROGRESS', 'READY', 'DELIVERED'],
-                onSelected: (value) => setState(() => _filter = value),
+            SizedBox(
+              height: 48,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: TpSpace.s),
+                children: [
+                  for (final option in _options)
+                    _TextTab(
+                      label: option == 'All' ? l10n.allFilter : OrderStatusWords.label(context, option),
+                      selected: option == _filter,
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => _filter = option);
+                      },
+                    ),
+                ],
               ),
             ),
+            const Divider(height: 1),
             Expanded(
-              child: SafeArea(
-                top: false,
-                bottom: false,
-                child: filtered.isEmpty
-                    ? EmptySectionCard(
-                        icon: Icons.receipt_long_rounded,
-                        text: l10n.noOrdersInStatus,
-                        sizes: sizes,
-                      )
-                    : Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 720),
-                          child: ListView.separated(
-                            padding: EdgeInsets.fromLTRB(
-                              sizes.horizontalPadding,
-                              sizes.cardSpacing * 1.2,
-                              sizes.horizontalPadding,
-                              sizes.cardSpacing * 3,
-                            ),
-                            itemCount: filtered.length,
-                            separatorBuilder: (_, _) =>
-                                SizedBox(height: sizes.cardSpacing * 0.7),
-                            itemBuilder: (context, index) {
-                              final order = filtered[index];
-                              return Material(
-                                color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(20),
-                                child: InkWell(
-                                  borderRadius: BorderRadius.circular(20),
-                                  onTap: () async {
-                                    final result = await Navigator.of(context)
-                                        .push(
-                                          MaterialPageRoute(
-                                            builder: (_) => OrderDetailScreen(orderId: order.orderId!)
-                                          ),
-                                        );
-                                    if (result == true) _changed = true;
-                                  },
-                                  child: OrderCard(order: order, sizes: sizes),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-              ),
+              child: filtered.isEmpty
+                  ? EmptyNote(icon: Icons.receipt_long_outlined, title: l10n.noOrdersInStatus)
+                  : ListView.separated(
+                      padding: const EdgeInsets.only(top: TpSpace.xs, bottom: TpSpace.xxl),
+                      itemCount: filtered.length,
+                      separatorBuilder: (_, _) => const Divider(indent: 76),
+                      itemBuilder: (context, index) => CustomerOrderRow(order: filtered[index], sizes: sizes),
+                    ),
             ),
           ],
         ),
@@ -123,59 +76,30 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
   }
 }
 
-class _FilterRow extends StatelessWidget {
-  final AppSizes sizes;
-  final String selected;
-  final List<String> options;
-  final ValueChanged<String> onSelected;
+class _TextTab extends StatelessWidget {
+  const _TextTab({required this.label, required this.selected, required this.onTap});
 
-  const _FilterRow({
-    required this.sizes,
-    required this.selected,
-    required this.options,
-    required this.onSelected,
-  });
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 38,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: options.length,
-        separatorBuilder: (_, _) => SizedBox(width: sizes.cardSpacing * 0.5),
-        itemBuilder: (context, index) {
-          final option = options[index];
-          final isSelected = option == selected;
-          return InkWell(
-            borderRadius: BorderRadius.circular(20),
-            onTap: () => onSelected(option),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              decoration: BoxDecoration(
-                color: isSelected ? AppColors.primary : AppColors.surface,
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(
-                  color: isSelected
-                      ? AppColors.primary
-                      : AppColors.black.withValues(alpha: 0.08),
-                ),
-              ),
-              child: Text(
-                option == 'All'
-                    ? AppLocalizations.of(context)!.allFilter
-                    : OrderStatusWords.label(context, option),
-                style: AppFonts.style(
-                  color: isSelected
-                      ? AppColors.white
-                      : AppColors.black.withValues(alpha: 0.6),
-                  fontWeight: FontWeight.w700,
-                  fontSize: sizes.labelFontSize - 1,
-                ),
-              ),
-            ),
-          );
-        },
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: TpSpace.s),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: selected ? TpColors.brand : Colors.transparent, width: 2.5),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TpText.label(color: selected ? TpColors.ink : TpColors.inkMuted)
+              .copyWith(fontWeight: selected ? FontWeight.w700 : FontWeight.w500),
+        ),
       ),
     );
   }
