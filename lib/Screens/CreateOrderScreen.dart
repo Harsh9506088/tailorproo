@@ -197,7 +197,6 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
   @override
   void initState() {
     super.initState();
-    _initSpeech();
 
     final order = widget.existingOrder;
 
@@ -333,6 +332,11 @@ class _CreateOrderScreenBodyState extends State<_CreateOrderScreenBody> {
   }
 
   void _toggleListening() async {
+    // Start the recogniser on the first tap, not when the screen opens:
+    // initialising it binds Android's speech service and asks for the mic,
+    // which froze the order screens on open.
+    if (!_speechEnabled) await _initSpeech();
+    if (!mounted) return;
     if (!_speechEnabled) {
       ScaffoldMessenger.of(
         context,
