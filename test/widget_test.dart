@@ -1,30 +1,36 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tailorproo/Core/Theme/tp_theme.dart';
+import 'package:tailorproo/Core/UI/garment_glyph.dart';
+import 'package:tailorproo/Core/UI/tp_widgets.dart';
 
-import 'package:tailorproo/main.dart';
+Widget _host(Widget child) => MaterialApp(theme: TpTheme.light(), home: Scaffold(body: child));
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('an order token shows its number', (tester) async {
+    await tester.pumpWidget(_host(const Center(child: OrderToken(42))));
+    expect(find.text('42'), findsOneWidget);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  testWidgets('grouped facts show each label and value', (tester) async {
+    await tester.pumpWidget(_host(const GroupedRows(children: [
+      FactRow(label: 'Delivery', value: '9 Dec'),
+      FactRow(label: 'Priority', value: 'Urgent'),
+    ])));
+    expect(find.text('Delivery'), findsOneWidget);
+    expect(find.text('Urgent'), findsOneWidget);
+    expect(find.byType(Divider), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  test('garment names map to their drawings', () {
+    expect(garmentShapeFor('Shirt'), GarmentShape.shirt);
+    expect(garmentShapeFor('kurta'), GarmentShape.kurta);
+    expect(garmentShapeFor('Pant'), GarmentShape.trouser);
+    expect(garmentShapeFor('Sherwani-ish thing'), isA<GarmentShape>());
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('a garment glyph paints at the size asked for', (tester) async {
+    await tester.pumpWidget(_host(const Center(child: GarmentGlyph('Shirt', size: 32))));
+    expect(tester.getSize(find.byType(GarmentGlyph)), const Size(32, 32));
   });
 }
