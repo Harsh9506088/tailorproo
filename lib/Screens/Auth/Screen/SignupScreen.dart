@@ -6,10 +6,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Screens/DashboardScreen.dart';
 
 import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
+import '../../../Widget/AppHeader.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppTextField.dart';
 import '../../../Core/Network/api_client.dart';
@@ -30,10 +31,7 @@ class SignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => RegisterBloc(AuthRepository(ApiClient())),
-      child: const _SignupScreenBody(),
-    );
+    return BlocProvider(create: (_) => RegisterBloc(AuthRepository(ApiClient())), child: const _SignupScreenBody());
   }
 }
 
@@ -109,11 +107,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
 
     if (source == null) return;
 
-    final picked = await picker.pickImage(
-      source: source,
-      maxWidth: 1080,
-      imageQuality: 85,
-    );
+    final picked = await picker.pickImage(source: source, maxWidth: 1080, imageQuality: 85);
 
     if (picked != null) {
       setState(() => _shopImage = File(picked.path));
@@ -161,10 +155,9 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
     return BlocConsumer<RegisterBloc, RegisterState>(
       listener: (context, state) {
         if (state.status == RegisterStatus.success) {
-          Navigator.of(context).pushAndRemoveUntil(
-            MaterialPageRoute(builder: (context) => const DashboardScreen()),
-                (route) => false,
-          );
+          Navigator.of(
+            context,
+          ).pushAndRemoveUntil(MaterialPageRoute(builder: (context) => const DashboardScreen()), (route) => false);
         }
         if (state.status == RegisterStatus.failure) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -180,9 +173,8 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
         final isLoading = state.status == RegisterStatus.loading;
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light,
+          value: SystemUiOverlayStyle.dark,
           child: Scaffold(
-            backgroundColor: AppColors.background,
             resizeToAvoidBottomInset: true,
             body: Stack(
               children: [
@@ -190,9 +182,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                   builder: (context, constraints) {
                     return SingleChildScrollView(
                       child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                        ),
+                        constraints: BoxConstraints(minHeight: constraints.maxHeight),
                         child: IntrinsicHeight(
                           child: Column(
                             children: [
@@ -200,9 +190,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                               Expanded(
                                 child: Center(
                                   child: ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      maxWidth: maxContentWidth,
-                                    ),
+                                    constraints: BoxConstraints(maxWidth: maxContentWidth),
                                     child: Padding(
                                       padding: EdgeInsets.fromLTRB(
                                         sizes.horizontalPadding,
@@ -213,21 +201,16 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                       child: Form(
                                         key: _formKey,
                                         child: Column(
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Center(
                                               child: _ShopImagePicker(
                                                 sizes: sizes,
                                                 image: _shopImage,
-                                                onTap: isLoading
-                                                    ? () {}
-                                                    : _pickImage,
+                                                onTap: isLoading ? () {} : _pickImage,
                                               ),
                                             ),
-                                            SizedBox(
-                                              height: sizes.cardSpacing * 2,
-                                            ),
+                                            SizedBox(height: sizes.cardSpacing * 2),
 
                                             // Shop Name + Owner Name
                                             _FieldGroup(
@@ -235,35 +218,22 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                               spacing: sizes.cardSpacing * 1.5,
                                               children: [
                                                 AppTextField(
-                                                  controller:
-                                                  _shopNameController,
+                                                  controller: _shopNameController,
                                                   label: l10n.shopNameLabel,
                                                   hint: l10n.shopNameHint,
-                                                  icon:
-                                                  Icons.storefront_outlined,
-                                                  validator: (v) =>
-                                                      _validateRequired(
-                                                        v,
-                                                        l10n.shopNameLabel,
-                                                      ),
+                                                  icon: Icons.storefront_outlined,
+                                                  validator: (v) => _validateRequired(v, l10n.shopNameLabel),
                                                 ),
                                                 AppTextField(
                                                   controller: _nameController,
                                                   label: l10n.ownerNameLabel,
                                                   hint: l10n.ownerNameHint,
-                                                  icon: Icons
-                                                      .person_outline_rounded,
-                                                  validator: (v) =>
-                                                      _validateRequired(
-                                                        v,
-                                                        l10n.ownerNameLabel,
-                                                      ),
+                                                  icon: Icons.person_outline_rounded,
+                                                  validator: (v) => _validateRequired(v, l10n.ownerNameLabel),
                                                 ),
                                               ],
                                             ),
-                                            SizedBox(
-                                              height: sizes.cardSpacing * 1.5,
-                                            ),
+                                            SizedBox(height: sizes.cardSpacing * 1.5),
 
                                             // Mobile Number + Password
                                             _FieldGroup(
@@ -274,44 +244,32 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                                   controller: _numberController,
                                                   label: l10n.mobileNumberLabel,
                                                   hint: l10n.mobileNumberHint,
-                                                  icon: Icons
-                                                      .phone_android_rounded,
-                                                  keyboardType:
-                                                  TextInputType.phone,
+                                                  icon: Icons.phone_android_rounded,
+                                                  keyboardType: TextInputType.phone,
                                                   validator: _validateNumber,
                                                 ),
                                                 AppTextField(
-                                                  controller:
-                                                  _passwordController,
+                                                  controller: _passwordController,
                                                   label: l10n.passwordLabel,
                                                   hint: l10n.createPasswordHint,
-                                                  icon: Icons
-                                                      .lock_outline_rounded,
-                                                  keyboardType: TextInputType
-                                                      .visiblePassword,
+                                                  icon: Icons.lock_outline_rounded,
+                                                  keyboardType: TextInputType.visiblePassword,
                                                   obscureText: _obscurePassword,
                                                   validator: _validatePassword,
                                                   suffixIcon: IconButton(
                                                     icon: Icon(
                                                       _obscurePassword
-                                                          ? Icons
-                                                          .visibility_off_outlined
-                                                          : Icons
-                                                          .visibility_outlined,
-                                                      color: AppColors.black
-                                                          .withValues(alpha: 0.45),
+                                                          ? Icons.visibility_off_outlined
+                                                          : Icons.visibility_outlined,
+                                                      color: AppColors.black.withValues(alpha: 0.45),
                                                     ),
-                                                    onPressed: () => setState(
-                                                          () => _obscurePassword =
-                                                      !_obscurePassword,
-                                                    ),
+                                                    onPressed: () =>
+                                                        setState(() => _obscurePassword = !_obscurePassword),
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                            SizedBox(
-                                              height: sizes.cardSpacing * 1.5,
-                                            ),
+                                            SizedBox(height: sizes.cardSpacing * 1.5),
 
                                             // Address
                                             AppTextField(
@@ -320,15 +278,9 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                               hint: l10n.addressHint,
                                               icon: Icons.location_on_outlined,
                                               maxLines: 3,
-                                              validator: (v) =>
-                                                  _validateRequired(
-                                                    v,
-                                                    l10n.addressLabel,
-                                                  ),
+                                              validator: (v) => _validateRequired(v, l10n.addressLabel),
                                             ),
-                                            SizedBox(
-                                              height: sizes.cardSpacing * 2.5,
-                                            ),
+                                            SizedBox(height: sizes.cardSpacing * 2.5),
 
                                             _SignupButton(
                                               sizes: sizes,
@@ -336,37 +288,25 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                                               isLoading: isLoading,
                                               onTap: _handleSignup,
                                             ),
-                                            SizedBox(
-                                              height: sizes.cardSpacing * 1.5,
-                                            ),
+                                            SizedBox(height: sizes.cardSpacing * 1.5),
 
                                             Center(
                                               child: TextButton(
-                                                onPressed: isLoading
-                                                    ? null
-                                                    : () => Navigator.of(
-                                                  context,
-                                                ).pop(),
+                                                onPressed: isLoading ? null : () => Navigator.of(context).pop(),
                                                 child: Text.rich(
                                                   TextSpan(
-                                                    text: l10n
-                                                        .alreadyHaveAccountPrefix,
+                                                    text: l10n.alreadyHaveAccountPrefix,
                                                     style: AppFonts.style(
-                                                      color: AppColors.black
-                                                          .withValues(alpha: 0.55),
-                                                      fontSize:
-                                                      sizes.labelFontSize,
+                                                      color: AppColors.black.withValues(alpha: 0.55),
+                                                      fontSize: sizes.labelFontSize,
                                                     ),
                                                     children: [
                                                       TextSpan(
                                                         text: l10n.loginLink,
                                                         style: AppFonts.style(
-                                                          color: AppColors
-                                                              .primaryDark,
-                                                          fontSize: sizes
-                                                              .labelFontSize,
-                                                          fontWeight:
-                                                          FontWeight.w700,
+                                                          color: AppColors.primaryDark,
+                                                          fontSize: sizes.labelFontSize,
+                                                          fontWeight: FontWeight.w700,
                                                         ),
                                                       ),
                                                     ],
@@ -388,13 +328,6 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
                     );
                   },
                 ),
-                if (isLoading)
-                  Container(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    child: const Center(
-                      child: SpinKitWave(color: AppColors.primary, size: 36),
-                    ),
-                  ),
               ],
             ),
           ),
@@ -404,10 +337,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Compact gradient header for the signup screen — includes a back button
-// since this screen is pushed on top of LoginScreen.
-// ---------------------------------------------------------------------------
+/// Back, and the page's name on paper.
 class _SignupHeader extends StatelessWidget {
   final AppSizes sizes;
   final AppLocalizations l10n;
@@ -416,143 +346,27 @@ class _SignupHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isSmall = sizes.sizeClass == AppSizeClass.small;
-
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          isSmall ? 20 : 24,
-          sizes.horizontalPadding,
-          isSmall ? 28 : 24,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-        ),
-        child: SafeArea(
-          bottom: false,
-          child: Row(
-            children: [
-              InkWell(
-                borderRadius: BorderRadius.circular(20),
-                onTap: () => Navigator.of(context).pop(),
-                child: Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.12),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Icons.arrow_back_rounded,
-                    color: AppColors.white,
-                    size: sizes.iconSize * 0.5,
-                  ),
-                ),
-              ),
-              SizedBox(width: sizes.cardSpacing),
-              Expanded(
-                child: Text(
-                  l10n.signupHeaderTitle,
-                  style: AppFonts.style(
-                    color: AppColors.primary,
-                    fontSize: sizes.titleFontSize,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.2,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
+    return AppHeader(sizes: sizes, title: l10n.signupHeaderTitle);
   }
 }
 
-// ---------------------------------------------------------------------------
-// Circular shop-image picker with an edit badge. Size scales with the
-// current AppSizeClass.
-// ---------------------------------------------------------------------------
+/// The shop's photo, or an empty circle with a camera beside it.
 class _ShopImagePicker extends StatelessWidget {
   final AppSizes sizes;
   final File? image;
   final VoidCallback onTap;
 
-  const _ShopImagePicker({
-    required this.sizes,
-    required this.image,
-    required this.onTap,
-  });
+  const _ShopImagePicker({required this.sizes, required this.image, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final diameter = switch (sizes.sizeClass) {
-      AppSizeClass.small => 96.0,
-      AppSizeClass.medium => 112.0,
-      AppSizeClass.large => 120.0,
-    };
-
     return GestureDetector(
       onTap: onTap,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Container(
-            width: diameter,
-            height: diameter,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.surface,
-              border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                width: 1.6,
-              ),
-              image: image != null
-                  ? DecorationImage(image: FileImage(image!), fit: BoxFit.cover)
-                  : null,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.shadow,
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: image == null
-                ? Icon(
-              Icons.storefront_outlined,
-              color: AppColors.black.withValues(alpha: 0.3),
-              size: diameter * 0.4,
-            )
-                : null,
-          ),
-          Positioned(
-            bottom: 0,
-            right: 0,
-            child: Container(
-              padding: const EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                color: AppColors.primary,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.background, width: 2),
-              ),
-              child: const Icon(
-                Icons.camera_alt_rounded,
-                color: AppColors.white,
-                size: 16,
-              ),
-            ),
-          ),
-        ],
+      child: CircleAvatar(
+        radius: 44,
+        backgroundColor: TpColors.sunk,
+        backgroundImage: image != null ? FileImage(image!) : null,
+        child: image == null ? const Icon(Icons.add_a_photo_outlined, color: TpColors.inkMuted, size: 30) : null,
       ),
     );
   }
@@ -572,26 +386,17 @@ class _ImageSourceSheet extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: TpColors.surface, borderRadius: BorderRadius.circular(20)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading: const Icon(
-                Icons.photo_camera_outlined,
-                color: AppColors.primaryDark,
-              ),
+              leading: const Icon(Icons.photo_camera_outlined, color: AppColors.primaryDark),
               title: Text(l10n.takePhoto, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(ImageSource.camera),
             ),
             ListTile(
-              leading: const Icon(
-                Icons.photo_library_outlined,
-                color: AppColors.primaryDark,
-              ),
+              leading: const Icon(Icons.photo_library_outlined, color: AppColors.primaryDark),
               title: Text(l10n.chooseFromGallery, style: AppFonts.style()),
               onTap: () => Navigator.of(context).pop(ImageSource.gallery),
             ),
@@ -610,11 +415,7 @@ class _FieldGroup extends StatelessWidget {
   final double spacing;
   final List<Widget> children;
 
-  const _FieldGroup({
-    required this.isCompact,
-    required this.spacing,
-    required this.children,
-  });
+  const _FieldGroup({required this.isCompact, required this.spacing, required this.children});
 
   @override
   Widget build(BuildContext context) {
@@ -622,10 +423,7 @@ class _FieldGroup extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (int i = 0; i < children.length; i++) ...[
-            if (i > 0) SizedBox(height: spacing),
-            children[i],
-          ],
+          for (int i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: spacing), children[i]],
         ],
       );
     }
@@ -651,56 +449,20 @@ class _SignupButton extends StatelessWidget {
   final bool isLoading;
   final VoidCallback onTap;
 
-  const _SignupButton({
-    required this.sizes,
-    required this.l10n,
-    required this.isLoading,
-    required this.onTap,
-  });
+  const _SignupButton({required this.sizes, required this.l10n, required this.isLoading, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: isLoading ? null : onTap,
-        child: Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          alignment: Alignment.center,
-          child: isLoading
-              ? SizedBox(
-            height: sizes.iconSize * 0.5,
-            width: sizes.iconSize * 0.5,
-            child: const CircularProgressIndicator(
-              strokeWidth: 2.4,
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.white),
-            ),
-          )
-              : Text(
-            l10n.signupButton,
-            style: AppFonts.style(
-              color: AppColors.white,
-              fontSize: sizes.labelFontSize + 2,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
-            ),
-          ),
-        ),
-      ),
+    return FilledButton(
+      onPressed: isLoading ? null : onTap,
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+      child: isLoading
+          ? const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2.4, color: TpColors.onBrand),
+            )
+          : Text(l10n.signupButton),
     );
   }
 }

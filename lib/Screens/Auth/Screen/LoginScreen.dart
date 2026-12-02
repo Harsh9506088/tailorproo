@@ -2,11 +2,9 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:tailorproo/Screens/Auth/Bloc/LoginBloc.dart';
 import 'package:tailorproo/Screens/DashboardScreen.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
 
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Constants/Local/LocaleCubit.dart';
@@ -30,10 +28,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => LoginBloc(AuthRepository(ApiClient())),
-      child: const _LoginScreenBody(),
-    );
+    return BlocProvider(create: (_) => LoginBloc(AuthRepository(ApiClient())), child: const _LoginScreenBody());
   }
 }
 
@@ -134,9 +129,7 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
     return BlocConsumer<LoginBloc, LoginState>(
       listener: (context, state) {
         if (state.status == LoginStatus.success) {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (context) => const DashboardScreen()),
-          );
+          Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (context) => const DashboardScreen()));
         }
         if (state.status == LoginStatus.failure) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -152,9 +145,8 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
         final isLoading = state.status == LoginStatus.loading;
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.light,
+          value: SystemUiOverlayStyle.dark,
           child: Scaffold(
-            backgroundColor: AppColors.background,
             resizeToAvoidBottomInset: true,
             body: Stack(
               children: [
@@ -162,9 +154,7 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
                   builder: (context, constraints) {
                     return SingleChildScrollView(
                       child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          minHeight: constraints.maxHeight,
-                        ),
+                        constraints: BoxConstraints(minHeight: constraints.maxHeight),
                         child: IntrinsicHeight(
                           child: Column(
                             children: [
@@ -172,9 +162,7 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
                               Expanded(
                                 child: Center(
                                   child: ConstrainedBox(
-                                    constraints: BoxConstraints(
-                                      maxWidth: maxContentWidth,
-                                    ),
+                                    constraints: BoxConstraints(maxWidth: maxContentWidth),
                                     child: Padding(
                                       padding: EdgeInsets.fromLTRB(
                                         sizes.horizontalPadding,
@@ -192,10 +180,7 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
                                         passwordValidator: _validatePassword,
                                         obscurePassword: _obscurePassword,
                                         onToggleObscure: () {
-                                          setState(
-                                            () => _obscurePassword =
-                                                !_obscurePassword,
-                                          );
+                                          setState(() => _obscurePassword = !_obscurePassword);
                                         },
                                         isLoading: isLoading,
                                         onLogin: _handleLogin,
@@ -214,18 +199,10 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
 
                 // Language toggle pinned top-right, same as Moyo pattern
                 Positioned(
-                  top: MediaQuery.of(context).padding.top + 12,
-                  right: 16,
+                  top: MediaQuery.of(context).padding.top + TpSpace.xs,
+                  right: TpSpace.xs,
                   child: const _LanguageToggle(),
                 ),
-
-                if (isLoading)
-                  Container(
-                    color: Colors.black.withValues(alpha: 0.35),
-                    child: const Center(
-                      child: SpinKitWave(color: AppColors.primary, size: 36),
-                    ),
-                  ),
               ],
             ),
           ),
@@ -235,10 +212,7 @@ class _LoginScreenBodyState extends State<_LoginScreenBody> {
   }
 }
 
-// ---------------------------------------------------------------------------
-// EN / HI pill toggle — reads + writes LocaleCubit, exactly like Moyo's
-// _buildLanguageToggle but pulled out as its own widget for reuse.
-// ---------------------------------------------------------------------------
+/// English or Hindi, as two words; the one in use is in green and bold.
 class _LanguageToggle extends StatelessWidget {
   const _LanguageToggle();
 
@@ -246,62 +220,33 @@ class _LanguageToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final currentCode = context.watch<LocaleCubit>().state.languageCode;
 
-    Widget pill(String code, String label) {
-      final isSelected = currentCode == code;
-      return GestureDetector(
-        onTap: () => context.read<LocaleCubit>().changeLocale(code),
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-          decoration: BoxDecoration(
-            color: isSelected ? AppColors.primary : Colors.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: isSelected ? AppColors.primary : Colors.grey.shade300,
-              width: 1,
-            ),
-          ),
-          child: Text(
-            label,
-            style: AppFonts.style(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: isSelected ? AppColors.white : Colors.grey.shade700,
-            ),
-          ),
+    Widget word(String code, String label) {
+      final on = currentCode == code;
+      return TextButton(
+        onPressed: on ? null : () => context.read<LocaleCubit>().changeLocale(code),
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 40),
+          padding: const EdgeInsets.symmetric(horizontal: TpSpace.s),
+          disabledForegroundColor: TpColors.brand,
+          foregroundColor: TpColors.inkMuted,
+          textStyle: TpText.label().copyWith(fontWeight: on ? FontWeight.w700 : FontWeight.w500),
         ),
+        child: Text(label),
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 6,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          pill('en', 'English'),
-          const SizedBox(width: 4),
-          pill('hi', 'हिन्दी'),
-        ],
-      ),
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        word('hi', 'हिन्दी'),
+        Container(width: 1, height: 16, color: TpColors.lineStrong),
+        word('en', 'English'),
+      ],
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// Gradient top section — logo mark + welcome copy. Height scales down a
-// touch on tablet/desktop since there's more room for the form below.
-// ---------------------------------------------------------------------------
+/// The shop's mark and name at the top of the page, on paper.
 class _HeaderArt extends StatelessWidget {
   final AppSizes sizes;
   final AppLocalizations l10n;
@@ -310,65 +255,31 @@ class _HeaderArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isSmall = sizes.sizeClass == AppSizeClass.small;
-
-    return ClipRRect(
-      borderRadius: const BorderRadius.only(
-        bottomLeft: Radius.circular(32),
-        bottomRight: Radius.circular(32),
-      ),
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.fromLTRB(
-          sizes.horizontalPadding,
-          isSmall ? 48 : 40,
-          sizes.horizontalPadding,
-          isSmall ? 36 : 28,
-        ),
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.headerGradient,
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+    return Padding(
+      padding: EdgeInsets.fromLTRB(TpSpace.gutter, MediaQuery.paddingOf(context).top + 72, TpSpace.gutter, 0),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: Image.asset('assets/appicon/appicon.png', width: 56, height: 56),
           ),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Image.asset(
-              'assets/appicon/appicon.png',
-              width: sizes.logoSize * (isSmall ? 1.0 : 0.9),
-              height: sizes.logoSize * (isSmall ? 1.0 : 0.9),
+          const SizedBox(width: TpSpace.s),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.appTitle, style: TpText.heading()),
+                Text(l10n.loginSubtitle, style: TpText.caption(color: TpColors.inkMuted)),
+              ],
             ),
-            Text(
-              l10n.appTitle,
-              style: AppFonts.style(
-                color: AppColors.white,
-                fontSize: sizes.titleFontSize + 4,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.3,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              l10n.loginSubtitle,
-              style: AppFonts.style(
-                color: Colors.white.withValues(alpha: 0.7),
-                fontSize: sizes.labelFontSize,
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// The actual form — Mobile Number field + password field + login button.
-// Kept as its own widget so it's easy to re-use inside the width-capped
-// ConstrainedBox above.
-// ---------------------------------------------------------------------------
+/// Mobile number, password, and the button that signs in.
 class _LoginForm extends StatelessWidget {
   final AppSizes sizes;
   final AppLocalizations l10n;
@@ -403,174 +314,83 @@ class _LoginForm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.loginWelcomeBack,
-            style: AppFonts.style(
-              color: AppColors.black,
-              fontSize: sizes.titleFontSize,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.loginInstruction,
-            style: AppFonts.style(
-              color: AppColors.black.withValues(alpha: 0.55),
-              fontSize: sizes.labelFontSize,
-            ),
-          ),
-          SizedBox(height: sizes.cardSpacing * 2),
-
+          Text(l10n.loginWelcomeBack, style: TpText.title()),
+          const SizedBox(height: TpSpace.xxs),
+          Text(l10n.loginInstruction, style: TpText.body(color: TpColors.inkMuted)),
+          const SizedBox(height: TpSpace.l),
           AppTextField(
             controller: numberController,
             label: l10n.mobileNumberLabel,
             hint: l10n.mobileNumberHint,
             icon: Icons.phone_android_rounded,
             keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.next,
             validator: numberValidator,
-            inputFormatters: [
-              FilteringTextInputFormatter.digitsOnly,
-              LengthLimitingTextInputFormatter(10),
-            ],
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(10)],
           ),
-          SizedBox(height: sizes.cardSpacing * 1.5),
-
+          const SizedBox(height: TpSpace.m),
           AppTextField(
             controller: passwordController,
             label: l10n.passwordLabel,
             hint: l10n.passwordHint,
             icon: Icons.lock_outline_rounded,
             keyboardType: TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
             obscureText: obscurePassword,
             validator: passwordValidator,
             suffixIcon: IconButton(
-              icon: Icon(
-                obscurePassword
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
-                color: AppColors.black.withValues(alpha: 0.45),
-              ),
+              icon: Icon(obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined),
               onPressed: onToggleObscure,
             ),
           ),
-          SizedBox(height: sizes.cardSpacing * 2.5),
-
-          _LoginButton(
-            sizes: sizes,
-            l10n: l10n,
-            isLoading: isLoading,
-            onTap: onLogin,
+          const SizedBox(height: TpSpace.l),
+          FilledButton(
+            onPressed: isLoading ? null : onLogin,
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            child: isLoading
+                ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(strokeWidth: 2.4, color: TpColors.onBrand),
+                  )
+                : Text(l10n.loginButton),
           ),
-          SizedBox(height: sizes.cardSpacing * 1.5),
-
-          Center(
-            child: Text.rich(
-              TextSpan(
-                text: l10n.agreeToTermsPrefix,
-                style: AppFonts.style(
-                  color: AppColors.black.withValues(alpha: 0.45),
-                  fontSize: sizes.labelFontSize - 2,
-                ),
-                children: [
-                  TextSpan(
-                    text: l10n.termsAndPrivacy,
-                    style: AppFonts.style(
-                      color: AppColors.primaryDark,
-                      fontSize: sizes.labelFontSize - 2,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const TextSpan(text: '.'),
-                ],
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          SizedBox(height: sizes.cardSpacing * 1.5),
+          const SizedBox(height: TpSpace.m),
           Center(
             child: TextButton(
               onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(builder: (context) => const SignupScreen()),
-                );
+                Navigator.of(context).push(MaterialPageRoute(builder: (context) => const SignupScreen()));
               },
               child: Text.rich(
                 TextSpan(
                   text: l10n.noAccountPrefix,
-                  style: AppFonts.style(
-                    color: AppColors.black.withValues(alpha: 0.55),
-                    fontSize: sizes.labelFontSize,
-                  ),
+                  style: TpText.body(color: TpColors.inkMuted),
                   children: [
                     TextSpan(
                       text: l10n.signUp,
-                      style: AppFonts.style(
-                        color: AppColors.primaryDark,
-                        fontSize: sizes.labelFontSize,
-                        fontWeight: FontWeight.w700,
-                      ),
+                      style: TpText.bodyStrong(color: TpColors.brand),
                     ),
                   ],
                 ),
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Solid gold button, matching the _HomeButton fill style from HomeScreen.
-// Shows a small spinner in place of the label while "logging in".
-// ---------------------------------------------------------------------------
-class _LoginButton extends StatelessWidget {
-  final AppSizes sizes;
-  final AppLocalizations l10n;
-  final bool isLoading;
-  final VoidCallback onTap;
-
-  const _LoginButton({
-    required this.sizes,
-    required this.l10n,
-    required this.isLoading,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: isLoading ? null : onTap,
-        child: Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          alignment: Alignment.center,
-          child: Text(
-            l10n.loginButton,
-            style: AppFonts.style(
-              color: AppColors.white,
-              fontSize: sizes.labelFontSize + 2,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.3,
+          const SizedBox(height: TpSpace.xs),
+          Text.rich(
+            TextSpan(
+              text: l10n.agreeToTermsPrefix,
+              style: TpText.caption(color: TpColors.inkFaint),
+              children: [
+                TextSpan(
+                  text: l10n.termsAndPrivacy,
+                  style: TpText.caption(color: TpColors.inkMuted),
+                ),
+                const TextSpan(text: '.'),
+              ],
             ),
+            textAlign: TextAlign.center,
           ),
-        ),
+        ],
       ),
     );
   }

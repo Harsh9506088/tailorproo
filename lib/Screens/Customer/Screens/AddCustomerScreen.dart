@@ -2,13 +2,13 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:tailorproo/Screens/Customer/Bloc/AddCustomerBloc.dart';
 import 'package:tailorproo/Screens/Customer/Data/Repository/CustomerRepository.dart';
 
 import '../../../AppColors.dart';
+import '../../../Core/Theme/tokens.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppHeader.dart';
 import '../../../Widget/AppTextField.dart';
@@ -120,9 +120,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
 
   bool get _hasAnyImage =>
       _pickedImage != null ||
-          (widget.existingCustomer?.image != null &&
-              widget.existingCustomer!.image!.isNotEmpty &&
-              !_existingImageRemoved);
+      (widget.existingCustomer?.image != null && widget.existingCustomer!.image!.isNotEmpty && !_existingImageRemoved);
 
   Future<void> _pickImage() async {
     final picker = ImagePicker();
@@ -143,14 +141,9 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
       return;
     }
 
-    final source =
-    action == _ImageSheetAction.camera ? ImageSource.camera : ImageSource.gallery;
+    final source = action == _ImageSheetAction.camera ? ImageSource.camera : ImageSource.gallery;
 
-    final picked = await picker.pickImage(
-      source: source,
-      maxWidth: 1080,
-      imageQuality: 85,
-    );
+    final picked = await picker.pickImage(source: source, maxWidth: 1080, imageQuality: 85);
 
     if (picked != null) {
       setState(() {
@@ -213,17 +206,13 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(l10n.cancel,
-                style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.6))),
+            child: Text(l10n.cancel, style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.6))),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.delete,
-              style: AppFonts.style(
-                color: Colors.red.shade600,
-                fontWeight: FontWeight.w700,
-              ),
+              style: AppFonts.style(color: Colors.red.shade600, fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -242,27 +231,17 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
     final title = widget.isEditMode ? l10n.editCustomerTitle : l10n.addCustomerTitle;
     final buttonLabel = widget.isEditMode ? l10n.saveChanges : l10n.saveCustomerButton;
 
-    Widget bodyFor({
-      required bool isSaving,
-      required bool isDeleting,
-      required VoidCallback onSaveTap,
-    }) {
+    Widget bodyFor({required bool isSaving, required bool isDeleting, required VoidCallback onSaveTap}) {
       final isBusy = isSaving || isDeleting;
 
       return AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light,
+        value: SystemUiOverlayStyle.dark,
         child: Scaffold(
-          backgroundColor: AppColors.background,
           body: Stack(
             children: [
               Column(
                 children: [
-                  AppHeader(
-                    sizes: sizes,
-                    title: title,
-                    trailingIcon: widget.isEditMode ? Icons.delete_outline_rounded : null,
-                    onTrailingTap: widget.isEditMode && !isBusy ? _confirmDelete : null,
-                  ),
+                  AppHeader(sizes: sizes, title: title),
                   Expanded(
                     child: SafeArea(
                       top: false,
@@ -282,9 +261,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
                               _ImagePicker(
                                 sizes: sizes,
                                 imageFile: _pickedImage,
-                                existingImageUrl: _existingImageRemoved
-                                    ? null
-                                    : widget.existingCustomer?.image,
+                                existingImageUrl: _existingImageRemoved ? null : widget.existingCustomer?.image,
                                 onTap: isBusy ? () {} : _pickImage,
                               ),
                               SizedBox(height: sizes.cardSpacing * 2),
@@ -322,20 +299,11 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
                               ),
                               SizedBox(height: sizes.cardSpacing * 2.5),
 
-                              _SaveButton(
-                                sizes: sizes,
-                                isLoading: isBusy,
-                                label: buttonLabel,
-                                onTap: onSaveTap,
-                              ),
+                              _SaveButton(sizes: sizes, isLoading: isBusy, label: buttonLabel, onTap: onSaveTap),
 
                               if (widget.isEditMode) ...[
                                 SizedBox(height: sizes.cardSpacing),
-                                _DeleteButton(
-                                  sizes: sizes,
-                                  isLoading: isBusy,
-                                  onTap: isBusy ? () {} : _confirmDelete,
-                                ),
+                                _DeleteButton(sizes: sizes, isLoading: isBusy, onTap: isBusy ? () {} : _confirmDelete),
                               ],
                             ],
                           ),
@@ -345,13 +313,6 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
                   ),
                 ],
               ),
-              if (isBusy)
-                Container(
-                  color: Colors.black.withValues(alpha: 0.35),
-                  child: const Center(
-                    child: SpinKitWave(color: AppColors.primary, size: 36),
-                  ),
-                ),
             ],
           ),
         ),
@@ -366,11 +327,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
               if (state.status == EditCustomerStatus.success) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(
-                      l10n.customerUpdatedSuccess(
-                        state.customer?.name ?? l10n.customerLabel,
-                      ),
-                    ),
+                    content: Text(l10n.customerUpdatedSuccess(state.customer?.name ?? l10n.customerLabel)),
                     backgroundColor: Colors.green.shade600,
                     behavior: SnackBarBehavior.floating,
                   ),
@@ -434,9 +391,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
         if (state.status == AddCustomerStatus.success) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(
-                l10n.customerAddedSuccess(state.customer?.name ?? l10n.customerLabel),
-              ),
+              content: Text(l10n.customerAddedSuccess(state.customer?.name ?? l10n.customerLabel)),
               backgroundColor: Colors.green.shade600,
               behavior: SnackBarBehavior.floating,
             ),
@@ -455,11 +410,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
       },
       builder: (context, state) {
         final isLoading = state.status == AddCustomerStatus.loading;
-        return bodyFor(
-          isSaving: isLoading,
-          isDeleting: false,
-          onSaveTap: isLoading ? () {} : _save,
-        );
+        return bodyFor(isSaving: isLoading, isDeleting: false, onSaveTap: isLoading ? () {} : _save);
       },
     );
   }
@@ -479,10 +430,7 @@ class _ImageSourceSheet extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.all(12),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: BorderRadius.circular(20),
-        ),
+        decoration: BoxDecoration(color: AppColors.background, borderRadius: BorderRadius.circular(20)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -499,10 +447,7 @@ class _ImageSourceSheet extends StatelessWidget {
             if (showRemove)
               ListTile(
                 leading: Icon(Icons.delete_outline_rounded, color: Colors.red.shade600),
-                title: Text(
-                  l10n.removePhoto,
-                  style: AppFonts.style(color: Colors.red.shade600),
-                ),
+                title: Text(l10n.removePhoto, style: AppFonts.style(color: Colors.red.shade600)),
                 onTap: () => Navigator.of(context).pop(_ImageSheetAction.remove),
               ),
           ],
@@ -527,62 +472,28 @@ class _ImagePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final avatarSize = sizes.iconSize * 2.6;
     final hasNetworkImage = existingImageUrl != null && existingImageUrl!.isNotEmpty;
+    final ImageProvider? image = imageFile != null
+        ? FileImage(imageFile!)
+        : hasNetworkImage
+        ? NetworkImage(existingImageUrl!)
+        : null;
 
-    return Center(
-      child: GestureDetector(
-        onTap: onTap,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Container(
-              width: avatarSize,
-              height: avatarSize,
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3), width: 1.5),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.shadow,
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-                image: imageFile != null
-                    ? DecorationImage(image: FileImage(imageFile!), fit: BoxFit.cover)
-                    : hasNetworkImage
-                    ? DecorationImage(
-                  image: NetworkImage(existingImageUrl!),
-                  fit: BoxFit.cover,
-                )
-                    : null,
-              ),
-              child: (imageFile == null && !hasNetworkImage)
-                  ? Icon(
-                Icons.person_rounded,
-                color: AppColors.primary.withValues(alpha: 0.6),
-                size: avatarSize * 0.5,
-              )
-                  : null,
-            ),
-            Positioned(
-              bottom: 0,
-              right: 0,
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.background, width: 2),
-                ),
-                child: Icon(Icons.camera_alt_rounded, color: AppColors.white, size: sizes.iconSize * 0.45),
-              ),
-            ),
-          ],
+    return Row(
+      children: [
+        CircleAvatar(
+          radius: 36,
+          backgroundColor: TpColors.sunk,
+          backgroundImage: image,
+          child: image == null ? const Icon(Icons.person_outline_rounded, color: TpColors.inkFaint, size: 34) : null,
         ),
-      ),
+        const SizedBox(width: TpSpace.m),
+        TextButton.icon(
+          onPressed: onTap,
+          icon: const Icon(Icons.photo_camera_outlined),
+          label: Text(AppLocalizations.of(context)!.photoLabel),
+        ),
+      ],
     );
   }
 }
@@ -593,52 +504,20 @@ class _SaveButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
 
-  const _SaveButton({
-    required this.sizes,
-    required this.isLoading,
-    required this.label,
-    required this.onTap,
-  });
+  const _SaveButton({required this.sizes, required this.isLoading, required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: isLoading ? null : onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.35),
-                blurRadius: 12,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Center(
-            child: isLoading
-                ? const SizedBox(
-              height: 20,
-              width: 20,
-              child: SpinKitWave(color: AppColors.white, size: 18),
+    return FilledButton(
+      onPressed: isLoading ? null : onTap,
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+      child: isLoading
+          ? const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(strokeWidth: 2.4, color: TpColors.onBrand),
             )
-                : Text(
-              label,
-              style: AppFonts.style(
-                color: AppColors.white,
-                fontSize: sizes.labelFontSize + 2,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ),
-      ),
+          : Text(label),
     );
   }
 }
@@ -648,47 +527,15 @@ class _DeleteButton extends StatelessWidget {
   final bool isLoading;
   final VoidCallback onTap;
 
-  const _DeleteButton({
-    required this.sizes,
-    required this.isLoading,
-    required this.onTap,
-  });
+  const _DeleteButton({required this.sizes, required this.isLoading, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(18),
-        onTap: isLoading ? null : onTap,
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          decoration: BoxDecoration(
-            color: Colors.red.shade50,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.red.shade200, width: 1.2),
-          ),
-          child: Center(
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.delete_outline_rounded, color: Colors.red.shade600, size: sizes.iconSize * 0.5),
-                const SizedBox(width: 8),
-                Text(
-                  l10n.deleteCustomerButton,
-                  style: AppFonts.style(
-                    color: Colors.red.shade600,
-                    fontSize: sizes.labelFontSize + 1,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+    return TextButton.icon(
+      onPressed: isLoading ? null : onTap,
+      style: TextButton.styleFrom(foregroundColor: TpColors.late, minimumSize: const Size.fromHeight(52)),
+      icon: const Icon(Icons.delete_outline_rounded),
+      label: Text(AppLocalizations.of(context)!.deleteCustomerButton),
     );
   }
 }
