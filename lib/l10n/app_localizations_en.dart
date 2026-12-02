@@ -887,4 +887,190 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errAmountMoreThanBalance =>
       'Amount cannot be more than the balance';
+
+  @override
+  String wizStepOf(String step, String total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get wizStepCustomer => 'Who is it for?';
+
+  @override
+  String get wizStepGarment => 'What to stitch?';
+
+  @override
+  String get wizStepMeasure => 'Measurements';
+
+  @override
+  String get wizStepDesign => 'Design';
+
+  @override
+  String get wizStepDelivery => 'When to deliver?';
+
+  @override
+  String get wizStepMoney => 'Money';
+
+  @override
+  String get wizStepReview => 'Check and confirm';
+
+  @override
+  String get wizNext => 'Next';
+
+  @override
+  String get wizBack => 'Back';
+
+  @override
+  String get wizSkip => 'Skip';
+
+  @override
+  String get wizSearchCustomer => 'Type name or phone number';
+
+  @override
+  String get wizNewCustomer => 'New customer';
+
+  @override
+  String get wizChange => 'Change';
+
+  @override
+  String get wizNoCustomersMatch => 'No one found. Add them as a new customer.';
+
+  @override
+  String get wizSaveAndContinue => 'Save and continue';
+
+  @override
+  String get wizPickGarments =>
+      'Tap what to stitch. Use + and − for more pieces.';
+
+  @override
+  String get wizNoGarments => 'No garments yet';
+
+  @override
+  String get wizAddStarterGarments => 'Add common garments';
+
+  @override
+  String wizSameAsLastTime(String date) {
+    return 'Same as last time ($date)';
+  }
+
+  @override
+  String get wizNoMeasureFields =>
+      'No measurements are set up for this garment. You can go ahead.';
+
+  @override
+  String get wizTapToMeasure => 'Tap a measurement, then type it';
+
+  @override
+  String get wizAddPhoto => 'Add design photo';
+
+  @override
+  String get wizChangePhoto => 'Change photo';
+
+  @override
+  String get wizCamera => 'Camera';
+
+  @override
+  String get wizGallery => 'Gallery';
+
+  @override
+  String get wizNotesHint => 'Anything special? Tap the mic to speak.';
+
+  @override
+  String wizInDays(String count) {
+    return '$count days';
+  }
+
+  @override
+  String get wizOneWeek => '1 week';
+
+  @override
+  String wizInWeeks(String count) {
+    return '$count weeks';
+  }
+
+  @override
+  String get wizPickDate => 'Pick a date';
+
+  @override
+  String get wizUrgent => 'Urgent';
+
+  @override
+  String get wizUrgentHint => 'Shows first and reminds you every day';
+
+  @override
+  String get wizPricePerPiece => 'Price per piece';
+
+  @override
+  String get wizAdvance => 'Advance received';
+
+  @override
+  String get wizTotal => 'Total';
+
+  @override
+  String get wizBalance => 'Balance';
+
+  @override
+  String get wizEnterPrices => 'Enter a price for each garment';
+
+  @override
+  String get wizAdvanceTooHigh => 'Advance can\'t be more than the total';
+
+  @override
+  String get wizConfirmOrder => 'Confirm order';
+
+  @override
+  String get wizOrderSaved => 'Order saved';
+
+  @override
+  String get wizSendWhatsapp => 'Send on WhatsApp';
+
+  @override
+  String get wizDone => 'Done';
+
+  @override
+  String wizWhatsappMessage(
+    String name,
+    String number,
+    String date,
+    String total,
+    String advance,
+    String balance,
+  ) {
+    return 'Hello $name, your order $number is booked. Delivery on $date. Total ₹$total, advance ₹$advance, balance ₹$balance.';
+  }
+
+  @override
+  String get wizWhatsappMissing => 'WhatsApp isn\'t installed on this phone';
+
+  @override
+  String wizDeliveryOn(String date) {
+    return 'Delivery: $date';
+  }
+
+  @override
+  String get wizLeaveTitle => 'Leave this order?';
+
+  @override
+  String get wizLeaveBody => 'What you entered will be lost.';
+
+  @override
+  String get wizLeave => 'Leave';
+
+  @override
+  String get wizStay => 'Stay';
+
+  @override
+  String get wizNoPhoto => 'No photo';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityNormal => 'Normal';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityUrgent => 'Urgent';
 }

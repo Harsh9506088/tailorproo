@@ -884,4 +884,190 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get errAmountMoreThanBalance => 'राशि शेष बैलेंस से अधिक नहीं हो सकती';
+
+  @override
+  String wizStepOf(String step, String total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String get wizStepCustomer => 'किसका ऑर्डर है?';
+
+  @override
+  String get wizStepGarment => 'क्या सिलना है?';
+
+  @override
+  String get wizStepMeasure => 'नाप';
+
+  @override
+  String get wizStepDesign => 'डिज़ाइन';
+
+  @override
+  String get wizStepDelivery => 'कब देना है?';
+
+  @override
+  String get wizStepMoney => 'पैसे';
+
+  @override
+  String get wizStepReview => 'जाँचें और पक्का करें';
+
+  @override
+  String get wizNext => 'आगे';
+
+  @override
+  String get wizBack => 'पीछे';
+
+  @override
+  String get wizSkip => 'छोड़ें';
+
+  @override
+  String get wizSearchCustomer => 'नाम या फ़ोन नंबर लिखें';
+
+  @override
+  String get wizNewCustomer => 'नया ग्राहक';
+
+  @override
+  String get wizChange => 'बदलें';
+
+  @override
+  String get wizNoCustomersMatch => 'कोई नहीं मिला। नया ग्राहक जोड़ें।';
+
+  @override
+  String get wizSaveAndContinue => 'सेव करके आगे बढ़ें';
+
+  @override
+  String get wizPickGarments =>
+      'जो सिलना है उस पर दबाएँ। ज़्यादा पीस के लिए + और − दबाएँ।';
+
+  @override
+  String get wizNoGarments => 'अभी कोई कपड़ा नहीं है';
+
+  @override
+  String get wizAddStarterGarments => 'आम कपड़े जोड़ें';
+
+  @override
+  String wizSameAsLastTime(String date) {
+    return 'पिछली बार जैसा ($date)';
+  }
+
+  @override
+  String get wizNoMeasureFields =>
+      'इस कपड़े का नाप तय नहीं है। आप आगे बढ़ सकते हैं।';
+
+  @override
+  String get wizTapToMeasure => 'नाप पर दबाएँ, फिर लिखें';
+
+  @override
+  String get wizAddPhoto => 'डिज़ाइन की फोटो जोड़ें';
+
+  @override
+  String get wizChangePhoto => 'फोटो बदलें';
+
+  @override
+  String get wizCamera => 'कैमरा';
+
+  @override
+  String get wizGallery => 'गैलरी';
+
+  @override
+  String get wizNotesHint => 'कुछ खास? बोलने के लिए माइक दबाएँ।';
+
+  @override
+  String wizInDays(String count) {
+    return '$count दिन';
+  }
+
+  @override
+  String get wizOneWeek => '1 हफ़्ता';
+
+  @override
+  String wizInWeeks(String count) {
+    return '$count हफ़्ते';
+  }
+
+  @override
+  String get wizPickDate => 'तारीख चुनें';
+
+  @override
+  String get wizUrgent => 'जल्दी चाहिए';
+
+  @override
+  String get wizUrgentHint => 'सबसे ऊपर दिखेगा और रोज़ याद दिलाएगा';
+
+  @override
+  String get wizPricePerPiece => 'एक पीस का दाम';
+
+  @override
+  String get wizAdvance => 'एडवांस मिला';
+
+  @override
+  String get wizTotal => 'कुल';
+
+  @override
+  String get wizBalance => 'बाकी';
+
+  @override
+  String get wizEnterPrices => 'हर कपड़े का दाम डालें';
+
+  @override
+  String get wizAdvanceTooHigh => 'एडवांस कुल से ज़्यादा नहीं हो सकता';
+
+  @override
+  String get wizConfirmOrder => 'ऑर्डर पक्का करें';
+
+  @override
+  String get wizOrderSaved => 'ऑर्डर सेव हो गया';
+
+  @override
+  String get wizSendWhatsapp => 'WhatsApp पर भेजें';
+
+  @override
+  String get wizDone => 'हो गया';
+
+  @override
+  String wizWhatsappMessage(
+    String name,
+    String number,
+    String date,
+    String total,
+    String advance,
+    String balance,
+  ) {
+    return 'नमस्ते $name, आपका ऑर्डर $number बुक हो गया है। डिलीवरी $date को। कुल ₹$total, एडवांस ₹$advance, बाकी ₹$balance।';
+  }
+
+  @override
+  String get wizWhatsappMissing => 'इस फ़ोन में WhatsApp नहीं है';
+
+  @override
+  String wizDeliveryOn(String date) {
+    return 'डिलीवरी: $date';
+  }
+
+  @override
+  String get wizLeaveTitle => 'यह ऑर्डर छोड़ दें?';
+
+  @override
+  String get wizLeaveBody => 'आपने जो भरा है वह मिट जाएगा।';
+
+  @override
+  String get wizLeave => 'छोड़ दें';
+
+  @override
+  String get wizStay => 'रुकें';
+
+  @override
+  String get wizNoPhoto => 'कोई फोटो नहीं';
+
+  @override
+  String get priorityLow => 'कम';
+
+  @override
+  String get priorityNormal => 'सामान्य';
+
+  @override
+  String get priorityHigh => 'ज़्यादा';
+
+  @override
+  String get priorityUrgent => 'बहुत जल्दी';
 }

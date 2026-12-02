@@ -1723,6 +1723,343 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount cannot be more than the balance'**
   String get errAmountMoreThanBalance;
+
+  /// No description provided for @wizStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String wizStepOf(String step, String total);
+
+  /// No description provided for @wizStepCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is it for?'**
+  String get wizStepCustomer;
+
+  /// No description provided for @wizStepGarment.
+  ///
+  /// In en, this message translates to:
+  /// **'What to stitch?'**
+  String get wizStepGarment;
+
+  /// No description provided for @wizStepMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get wizStepMeasure;
+
+  /// No description provided for @wizStepDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get wizStepDesign;
+
+  /// No description provided for @wizStepDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'When to deliver?'**
+  String get wizStepDelivery;
+
+  /// No description provided for @wizStepMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get wizStepMoney;
+
+  /// No description provided for @wizStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and confirm'**
+  String get wizStepReview;
+
+  /// No description provided for @wizNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wizNext;
+
+  /// No description provided for @wizBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get wizBack;
+
+  /// No description provided for @wizSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get wizSkip;
+
+  /// No description provided for @wizSearchCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Type name or phone number'**
+  String get wizSearchCustomer;
+
+  /// No description provided for @wizNewCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'New customer'**
+  String get wizNewCustomer;
+
+  /// No description provided for @wizChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get wizChange;
+
+  /// No description provided for @wizNoCustomersMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No one found. Add them as a new customer.'**
+  String get wizNoCustomersMatch;
+
+  /// No description provided for @wizSaveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and continue'**
+  String get wizSaveAndContinue;
+
+  /// No description provided for @wizPickGarments.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap what to stitch. Use + and − for more pieces.'**
+  String get wizPickGarments;
+
+  /// No description provided for @wizNoGarments.
+  ///
+  /// In en, this message translates to:
+  /// **'No garments yet'**
+  String get wizNoGarments;
+
+  /// No description provided for @wizAddStarterGarments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add common garments'**
+  String get wizAddStarterGarments;
+
+  /// No description provided for @wizSameAsLastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as last time ({date})'**
+  String wizSameAsLastTime(String date);
+
+  /// No description provided for @wizNoMeasureFields.
+  ///
+  /// In en, this message translates to:
+  /// **'No measurements are set up for this garment. You can go ahead.'**
+  String get wizNoMeasureFields;
+
+  /// No description provided for @wizTapToMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a measurement, then type it'**
+  String get wizTapToMeasure;
+
+  /// No description provided for @wizAddPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add design photo'**
+  String get wizAddPhoto;
+
+  /// No description provided for @wizChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get wizChangePhoto;
+
+  /// No description provided for @wizCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get wizCamera;
+
+  /// No description provided for @wizGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get wizGallery;
+
+  /// No description provided for @wizNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything special? Tap the mic to speak.'**
+  String get wizNotesHint;
+
+  /// No description provided for @wizInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String wizInDays(String count);
+
+  /// No description provided for @wizOneWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get wizOneWeek;
+
+  /// No description provided for @wizInWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} weeks'**
+  String wizInWeeks(String count);
+
+  /// No description provided for @wizPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get wizPickDate;
+
+  /// No description provided for @wizUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get wizUrgent;
+
+  /// No description provided for @wizUrgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows first and reminds you every day'**
+  String get wizUrgentHint;
+
+  /// No description provided for @wizPricePerPiece.
+  ///
+  /// In en, this message translates to:
+  /// **'Price per piece'**
+  String get wizPricePerPiece;
+
+  /// No description provided for @wizAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance received'**
+  String get wizAdvance;
+
+  /// No description provided for @wizTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get wizTotal;
+
+  /// No description provided for @wizBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get wizBalance;
+
+  /// No description provided for @wizEnterPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price for each garment'**
+  String get wizEnterPrices;
+
+  /// No description provided for @wizAdvanceTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Advance can\'t be more than the total'**
+  String get wizAdvanceTooHigh;
+
+  /// No description provided for @wizConfirmOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm order'**
+  String get wizConfirmOrder;
+
+  /// No description provided for @wizOrderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Order saved'**
+  String get wizOrderSaved;
+
+  /// No description provided for @wizSendWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send on WhatsApp'**
+  String get wizSendWhatsapp;
+
+  /// No description provided for @wizDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wizDone;
+
+  /// No description provided for @wizWhatsappMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}, your order {number} is booked. Delivery on {date}. Total ₹{total}, advance ₹{advance}, balance ₹{balance}.'**
+  String wizWhatsappMessage(
+    String name,
+    String number,
+    String date,
+    String total,
+    String advance,
+    String balance,
+  );
+
+  /// No description provided for @wizWhatsappMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp isn\'t installed on this phone'**
+  String get wizWhatsappMissing;
+
+  /// No description provided for @wizDeliveryOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery: {date}'**
+  String wizDeliveryOn(String date);
+
+  /// No description provided for @wizLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this order?'**
+  String get wizLeaveTitle;
+
+  /// No description provided for @wizLeaveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'What you entered will be lost.'**
+  String get wizLeaveBody;
+
+  /// No description provided for @wizLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get wizLeave;
+
+  /// No description provided for @wizStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get wizStay;
+
+  /// No description provided for @wizNoPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'No photo'**
+  String get wizNoPhoto;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityNormal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get priorityNormal;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get priorityUrgent;
 }
 
 class _AppLocalizationsDelegate
