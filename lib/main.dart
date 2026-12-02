@@ -1,0 +1,115 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'AppColors.dart';
+import 'Constants/Local/LocaleCubit.dart';
+import 'Core/notifications/notification_service.dart';
+import 'Screens/DashboardScreen.dart';
+import 'Screens/Auth/Screen/LoginScreen.dart';
+import 'Screens/SplashScreen.dart';
+import 'firebase_options.dart';
+import 'l10n/app_localizations.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  await NotificationService().initialize();
+
+  final savedLocale = await LocaleCubit.getSavedLocale();
+
+  runApp(
+    BlocProvider(
+      create: (_) => LocaleCubit()..changeLocale(savedLocale.languageCode),
+      child: const MyApp(),
+    ),
+  );
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final baseTextTheme = GoogleFonts.interTextTheme();
+
+    return BlocBuilder<LocaleCubit, Locale>(
+      builder: (context, locale) {
+        return MaterialApp(
+          title: 'TailorPro',
+          debugShowCheckedModeBanner: false,
+          locale: locale,
+          supportedLocales: const [Locale('en'), Locale('hi')],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+
+          builder: (context, child) {
+            return SafeArea(top: false, child: child!);
+          },
+
+          theme: ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            scaffoldBackgroundColor: AppColors.background,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: AppColors.primary,
+              brightness: Brightness.light,
+              primary: AppColors.primary,
+              onPrimary: AppColors.black,
+              secondary: AppColors.black,
+              onSecondary: AppColors.background,
+              surface: AppColors.surface,
+              onSurface: AppColors.black,
+            ),
+            textTheme: baseTextTheme.apply(
+              bodyColor: AppColors.black,
+              displayColor: AppColors.black,
+            ),
+            appBarTheme: AppBarTheme(
+              backgroundColor: AppColors.background,
+              foregroundColor: AppColors.black,
+              elevation: 0,
+              titleTextStyle: GoogleFonts.inter(
+                color: AppColors.black,
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            floatingActionButtonTheme: const FloatingActionButtonThemeData(
+              backgroundColor: AppColors.primary,
+              foregroundColor: AppColors.black,
+            ),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: AppColors.black,
+                textStyle: GoogleFonts.inter(fontWeight: FontWeight.w600),
+              ),
+            ),
+          ),
+          home: Builder(
+            builder: (context) {
+              return SplashScreen(
+                onSessionResolved: (isLoggedIn) {
+                  Navigator.of(context).pushReplacement(
+                    MaterialPageRoute(
+                      builder: (context) => isLoggedIn
+                          ? const DashboardScreen()
+                          : const LoginScreen(),
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+}
