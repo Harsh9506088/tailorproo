@@ -8,6 +8,7 @@ import 'Constants/Local/LocaleCubit.dart';
 import 'Core/notifications/notification_service.dart';
 import 'Screens/DashboardScreen.dart';
 import 'Screens/Auth/Screen/LoginScreen.dart';
+import 'Screens/LanguagePickScreen.dart';
 import 'Screens/SplashScreen.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
@@ -22,7 +23,7 @@ void main() async {
 
   runApp(
     BlocProvider(
-      create: (_) => LocaleCubit()..changeLocale(savedLocale.languageCode),
+      create: (_) => LocaleCubit(savedLocale),
       child: const MyApp(),
     ),
   );
@@ -97,12 +98,22 @@ class MyApp extends StatelessWidget {
           home: Builder(
             builder: (context) {
               return SplashScreen(
-                onSessionResolved: (isLoggedIn) {
-                  Navigator.of(context).pushReplacement(
+                onSessionResolved: (isLoggedIn) async {
+                  final navigator = Navigator.of(context);
+                  final next = MaterialPageRoute(
+                    builder: (context) => isLoggedIn
+                        ? const DashboardScreen()
+                        : const LoginScreen(),
+                  );
+                  if (await LocaleCubit.hasChosenLocale()) {
+                    navigator.pushReplacement(next);
+                    return;
+                  }
+                  navigator.pushReplacement(
                     MaterialPageRoute(
-                      builder: (context) => isLoggedIn
-                          ? const DashboardScreen()
-                          : const LoginScreen(),
+                      builder: (context) => LanguagePickScreen(
+                        onPicked: () => navigator.pushReplacement(next),
+                      ),
                     ),
                   );
                 },

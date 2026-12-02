@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const String _kLocaleKey = 'selected_locale';
 
 class LocaleCubit extends Cubit<Locale> {
-  LocaleCubit() : super(const Locale('en')) {
+  LocaleCubit([super.initial = const Locale('en')]) {
     _loadSavedLocale();
   }
 
@@ -20,6 +20,12 @@ class LocaleCubit extends Cubit<Locale> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kLocaleKey, languageCode);
     emit(Locale(languageCode));
+  }
+
+  /// False until the person has picked a language on first launch.
+  static Future<bool> hasChosenLocale() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.containsKey(_kLocaleKey);
   }
 
   static Future<Locale> getSavedLocale() async {
