@@ -74,6 +74,7 @@ class _CustomerStepState extends State<CustomerStep> {
     final typed = _search.text.trim();
     final isNumber = RegExp(r'^\d+$').hasMatch(typed);
     final created = await showModalBottomSheet<CustomerModel>(
+      showDragHandle: false,
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

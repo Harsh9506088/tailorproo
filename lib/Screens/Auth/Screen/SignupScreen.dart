@@ -100,6 +100,7 @@ class _SignupScreenBodyState extends State<_SignupScreenBody> {
     final picker = ImagePicker();
 
     final source = await showModalBottomSheet<ImageSource>(
+      showDragHandle: false,
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => _ImageSourceSheet(l10n: l10n),

@@ -6,6 +6,7 @@ import 'package:speech_to_text/speech_to_text.dart' as stt;
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../../AppColors.dart';
+import '../../../../Core/Theme/tokens.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../new_order_draft.dart';
 
@@ -116,7 +117,7 @@ class _DesignStepState extends State<DesignStep> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Image.file(File(photo), height: 260, width: double.infinity, fit: BoxFit.cover),
+                    child: photo.startsWith('http') ? Image.network(photo, height: 260, width: double.infinity, fit: BoxFit.cover, errorBuilder: (_, _, _) => Container(height: 120, color: TpColors.sunk, child: const Icon(Icons.broken_image_outlined, color: TpColors.inkFaint))) : Image.file(File(photo), height: 260, width: double.infinity, fit: BoxFit.cover),
                   ),
                   Positioned(
                     top: 8,

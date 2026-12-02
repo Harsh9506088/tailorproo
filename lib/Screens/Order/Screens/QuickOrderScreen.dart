@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:tailorproo/Screens/CreateOrderScreen.dart';
+import '../Widget/order_form_parts.dart';
 import 'package:tailorproo/Screens/Customer/Data/Models/CustomerModel.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 import '../../../AppColors.dart';
@@ -189,6 +189,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
     final searchController = TextEditingController();
 
     return showModalBottomSheet<CustomerModel>(
+      showDragHandle: false,
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -220,6 +221,7 @@ class _QuickOrderBodyState extends State<_QuickOrderBody> {
 
   Future<void> _pickSlip() async {
     final source = await showModalBottomSheet<ImageSource>(
+      showDragHandle: false,
       context: context,
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => Container(

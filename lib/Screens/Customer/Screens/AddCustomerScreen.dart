@@ -126,6 +126,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
     final picker = ImagePicker();
 
     final action = await showModalBottomSheet<_ImageSheetAction>(
+      showDragHandle: false,
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) => _ImageSourceSheet(showRemove: _hasAnyImage),

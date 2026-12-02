@@ -17,6 +17,9 @@ class DraftItem {
   /// Price of one piece, digits only ("450").
   String price = '';
 
+  /// A line about this garment kept from an order being edited.
+  String? description;
+
   /// Every measurement this garment's templates ask for, in their order.
   List<String> get fieldNames {
     final seen = <String>{};
@@ -49,12 +52,86 @@ class NewOrderDraft extends ChangeNotifier {
   /// Advance received, digits only.
   String advance = '';
 
+  /// Discount given; kept from an order being edited, zero for new ones.
+  double discount = 0;
+
+  /// Builds a draft holding an existing order, so the same steps that take
+  /// a new order can change this one. [garments] are the shop's garments;
+  /// an item whose garment has since been deleted is left out.
+  factory NewOrderDraft.fromOrder(OrderDetailModel order, List<GarmentModel> garments) {
+    String plain(String v) {
+      final n = double.tryParse(v) ?? 0;
+      return n == n.roundToDouble() ? n.toStringAsFixed(0) : n.toString();
+    }
+
+    final draft = NewOrderDraft();
+    final c = order.customer;
+    if (c != null) {
+      draft.customer = CustomerModel(
+        id: c.id,
+        shopId: 0,
+        name: c.name,
+        mobileNumber: c.mobileNumber,
+        email: null,
+        address: '',
+        city: null,
+        state: null,
+        pincode: null,
+        notes: null,
+        image: null,
+        createdAt: '',
+        updatedAt: '',
+      );
+    }
+    for (final detail in order.items) {
+      final garment = garments.where((g) => g.id == detail.garmentTypeId).firstOrNull;
+      if (garment == null) continue;
+      final item = DraftItem(garment)
+        ..quantity = detail.quantity < 1 ? 1 : detail.quantity
+        ..price = plain(detail.unitPrice)
+        ..description = detail.description;
+      for (final m in detail.measurements) {
+        if (m.fieldValue.trim().isNotEmpty) item.measurements[m.fieldName] = m.fieldValue.trim();
+      }
+      draft.items.add(item);
+    }
+    // Only a stored web link can be shown again; anything else (an old
+    // phone path) is left out, and the server keeps whatever it has.
+    final photo = order.referenceImagePath ?? '';
+    draft.photoPath = photo.startsWith('http') ? photo : null;
+    draft.notes = order.notes ?? '';
+    draft.deliveryDate = DateTime.tryParse(order.deliveryDate)?.toLocal();
+    if (draft.deliveryDate != null) {
+      final d = draft.deliveryDate!;
+      draft.deliveryDate = DateTime(d.year, d.month, d.day);
+    }
+    draft.urgent = order.priority.toUpperCase() == 'URGENT';
+    draft.advance = plain(order.advanceAmount);
+    if (draft.advance == '0') draft.advance = '';
+    draft.discount = double.tryParse(order.discountAmount) ?? 0;
+    return draft;
+  }
+
+  NewOrderDraft();
+
+  /// A short fingerprint of everything that would be sent, to tell whether
+  /// an edit changed anything.
+  String get signature => [
+        customer?.id,
+        for (final i in items) '${i.garment.id}x${i.quantity}@${i.price}:${i.measurements}',
+        photoPath,
+        notes.trim(),
+        deliveryDate?.toIso8601String(),
+        urgent,
+        advance,
+      ].join('|');
+
   bool get isEmpty =>
       customer == null && items.isEmpty && photoPath == null && notes.isEmpty;
 
   double get total => items.fold(0, (sum, i) => sum + i.lineTotal);
   double get advanceValue => double.tryParse(advance) ?? 0;
-  double get balance => total - advanceValue;
+  double get balance => total - advanceValue - discount;
   bool get allPriced => items.isNotEmpty && items.every((i) => i.priceValue > 0);
 
   int quantityOf(GarmentModel garment) =>
@@ -141,7 +218,7 @@ class NewOrderDraft extends ChangeNotifier {
       promisedDate: deliveryDate,
       totalAmount: total,
       advanceAmount: advanceValue,
-      discountAmount: 0,
+      discountAmount: discount,
       notes: notes.trim().isEmpty ? null : notes.trim(),
       referenceImagePath: photoPath,
       items: [
@@ -150,6 +227,7 @@ class NewOrderDraft extends ChangeNotifier {
             garmentTypeId: item.garment.id,
             quantity: item.quantity,
             unitPrice: item.priceValue,
+            description: (item.description ?? '').trim().isEmpty ? null : item.description!.trim(),
             measurements: [
               for (final field in item.fieldNames)
                 if ((item.measurements[field] ?? '').isNotEmpty)

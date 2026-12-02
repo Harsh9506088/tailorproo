@@ -30,7 +30,7 @@ import 'Order/Screens/OrderListScreen.dart';
 // ---------------------------------------------------------------------------
 // Order Detail Screen — backed by GET /orders/{id}. Shows status, full
 // order info, every item with its measurements, amount breakdown, notes,
-// and assigned staff. "Edit" in the header opens CreateOrderScreen
+// and assigned staff. "Edit" in the header opens EditOrderScreen
 // pre-filled for this order.
 // ---------------------------------------------------------------------------
 
@@ -336,6 +336,7 @@ Future<void> _showChangeStatusSheet(BuildContext context, OrderDetailModel order
   final currentStatus = order.status.toUpperCase();
 
   await showModalBottomSheet<void>(
+    showDragHandle: false,
     context: context,
     backgroundColor: Colors.transparent,
     builder: (sheetContext) {
@@ -951,6 +952,7 @@ Future<void> _shareMeasurementPdf(BuildContext context, OrderDetailModel order) 
 
 Future<double?> _askDeliveryAmount(BuildContext context, OrderDetailModel order) {
   return showModalBottomSheet<double>(
+    showDragHandle: false,
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,

@@ -195,7 +195,7 @@ class ReviewStep extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 12),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(12),
-                        child: Image.file(File(draft.photoPath!), width: 72, height: 72, fit: BoxFit.cover),
+                        child: draft.photoPath!.startsWith('http') ? Image.network(draft.photoPath!, width: 72, height: 72, fit: BoxFit.cover, errorBuilder: (_, _, _) => Container(width: 72, height: 72, color: TpColors.sunk)) : Image.file(File(draft.photoPath!), width: 72, height: 72, fit: BoxFit.cover),
                       ),
                     ),
                   Expanded(

@@ -51,6 +51,7 @@ Future<bool> moveOrderOn(BuildContext context, OrderStep order, {required VoidCa
   double? amount;
   if (next == 'DELIVERED' && order.balance > 0) {
     amount = await showModalBottomSheet<double>(
+      showDragHandle: false,
       context: context,
       isScrollControlled: true,
       useSafeArea: true,

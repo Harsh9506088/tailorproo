@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
-import 'package:tailorproo/Screens/CreateOrderScreen.dart';
+import 'package:tailorproo/Screens/Order/NewOrder/edit_order_screen.dart';
 import 'package:tailorproo/Screens/Customer/Data/Models/CustomerModel.dart';
 
 import '../../../AppColors.dart';
@@ -20,6 +20,7 @@ Future<dynamic> startNewOrderFlow(
       CustomerModel? customer,
     }) async {
   final mode = await showModalBottomSheet<OrderCreateMode>(
+    showDragHandle: false,
     context: context,
     backgroundColor: Colors.transparent,
     isScrollControlled: true,
@@ -234,6 +235,6 @@ Future<dynamic> openOrderEditor(
     ) {
   final Widget screen = order.isQuickOrder
       ? QuickOrderScreen(existingOrder: order)
-      : CreateOrderScreen(existingOrder: order);
+      : EditOrderScreen(order: order);
   return Navigator.of(context).push(MaterialPageRoute(builder: (_) => screen));
 }
