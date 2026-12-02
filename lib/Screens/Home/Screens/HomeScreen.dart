@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import '../Widgets/today_section.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
-import 'package:tailorproo/Screens/CreateOrderScreen.dart';
 
 import '../../../AppColors.dart';
 
@@ -15,15 +15,11 @@ import '../../Customer/Screens/CustomerListScreen.dart';
 import '../../Dashboard/DashboardTabRefresher.dart';
 import '../../Garment/Screen/MeasurementScreen.dart';
 import '../../Order/OrderModeDialog/OrderModeDialog.dart';
-import '../../Order/Screens/OrderListScreen.dart';
-import '../../Order/Widget/OrderListTile.dart';
-import '../../Order/Widget/OrderSummaryTile.dart';
 import '../Bloc/HomeBloc.dart';
 import '../Bloc/HomeEvent.dart';
 import '../Bloc/HomeState.dart';
 import '../Data/Models/HomeModel.dart';
 import '../Repository/HomeRepository.dart';
-import '../../OrderDetailScreen.dart';
 
 // ---------------------------------------------------------------------------
 // TailorPro Home Screen — modern look, but still simple for basic users.
@@ -58,6 +54,13 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
+/// The latest numbers on screen: loaded, or kept from before a failed refresh.
+HomeStats? _statsOf(HomeState state) => switch (state) {
+      HomeLoaded(:final stats) => stats,
+      HomeError(:final previousStats) => previousStats,
+      _ => null,
+    };
+
 class _HomeScreenBody extends StatelessWidget {
   const _HomeScreenBody();
 
@@ -66,17 +69,14 @@ class _HomeScreenBody extends StatelessWidget {
     final sizes = AppSizes.of(context);
     final l10n = AppLocalizations.of(context)!;
 
+    Future<void> newOrder() async {
+      await startNewOrderFlow(context);
+      if (context.mounted) {
+        context.read<HomeBloc>().add(const RefreshHomeStats());
+      }
+    }
+
     final items = <_HomeItem>[
-      _HomeItem(
-        icon: Icons.add_box_rounded,
-        label: l10n.actionNewOrder,
-        onTap: () async {
-          await startNewOrderFlow(context);
-          if (context.mounted) {
-            context.read<HomeBloc>().add(const RefreshHomeStats());
-          }
-        },
-      ),
       _HomeItem(
         icon: Icons.person_add_alt_1_rounded,
         label: l10n.actionAddCustomer,
@@ -174,7 +174,11 @@ class _HomeScreenBody extends StatelessWidget {
                                 ),
                               )
                             else ...[
-                              _StatsRow(sizes: sizes, state: state),
+                              TodayTiles(
+                                today: _statsOf(state)?.today ?? TodayWork.empty,
+                                loading: _statsOf(state) == null,
+                                onNewOrder: newOrder,
+                              ),
                               if (state is HomeError)
                                 Padding(
                                   padding: EdgeInsets.only(
@@ -190,21 +194,27 @@ class _HomeScreenBody extends StatelessWidget {
                             ],
                             SizedBox(height: sizes.cardSpacing * 1.5),
 
-                            // Four main actions, 2 per row, solid color fill.
-                            _HomeButtonGrid(items: items, sizes: sizes),
+                            // The other shortcuts, smaller, one row.
+                            _HomeButtonGrid(items: items, sizes: sizes, columns: 3),
                             SizedBox(height: sizes.cardSpacing * 2),
 
-                            // Today's Delivery — comes from recentOrders.
+                            // What to hand over today: late first, each with its next step.
                             Text(
-                              l10n.todaysDelivery,
+                              l10n.homeTodayList,
                               style: AppFonts.style(
                                 color: AppColors.black,
-                                fontSize: sizes.labelFontSize + 3,
+                                fontSize: sizes.labelFontSize + 4,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             SizedBox(height: sizes.cardSpacing),
-                            _DeliveryList(sizes: sizes, state: state),
+                            if (_statsOf(state) == null)
+                              _DeliveryTileSkeleton(sizes: sizes)
+                            else
+                              TodayList(
+                                orders: _statsOf(state)!.today.orders,
+                                onChanged: () => context.read<HomeBloc>().add(const RefreshHomeStats()),
+                              ),
                           ],
                         ),
                       ),
@@ -220,201 +230,8 @@ class _HomeScreenBody extends StatelessWidget {
   }
 }
 
-// ---------------------------------------------------------------------------
-// Stats row — redesigned: icon badge on top, big number, label below,
-// color-coded accent per card. mainAxisSize.min throughout so it can never
-// overflow a tight parent height again.
-// ---------------------------------------------------------------------------
-class _StatsRow extends StatelessWidget {
-  final AppSizes sizes;
-  final HomeState state;
 
-  const _StatsRow({required this.sizes, required this.state});
 
-  HomeStats? get _stats {
-    if (state is HomeLoaded) return (state as HomeLoaded).stats;
-    if (state is HomeError) return (state as HomeError).previousStats;
-    return null;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final stats = _stats;
-    final isLoading = state is HomeLoading || stats == null;
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
-      child: isLoading
-          ? Row(
-              key: const ValueKey('stats-skeleton'),
-              children: [
-                Expanded(child: _StatCardSkeleton(sizes: sizes)),
-                SizedBox(width: sizes.cardSpacing),
-                Expanded(child: _StatCardSkeleton(sizes: sizes)),
-              ],
-            )
-          : Row(
-              key: const ValueKey('stats-loaded'),
-              children: [
-                Expanded(
-                  child: _StatCard(
-                    icon: Icons.receipt_long_rounded,
-                    value: '${stats.orders.totalOrders}',
-                    label: l10n.statTotalOrders,
-                    color: AppColors.primary,
-                    sizes: sizes,
-                  ),
-                ),
-                SizedBox(width: sizes.cardSpacing),
-                Expanded(
-                  child: _StatCard(
-                    icon: Icons.people_alt_rounded,
-                    value: '${stats.customers.total}',
-                    label: l10n.statTotalCustomers,
-                    color: const Color(0xFF2E7D6B),
-                    // teal accent
-                    sizes: sizes,
-                  ),
-                ),
-              ],
-            ),
-    );
-  }
-}
-
-class _StatCard extends StatelessWidget {
-  final IconData icon;
-  final String value;
-  final String label;
-  final Color color;
-  final AppSizes sizes;
-
-  const _StatCard({
-    required this.icon,
-    required this.value,
-    required this.label,
-    required this.color,
-    required this.sizes,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withValues(alpha: 0.12)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(icon, color: color, size: sizes.iconSize * 0.5),
-              ),
-              Icon(
-                Icons.trending_up_rounded,
-                color: color.withValues(alpha: 0.4),
-                size: sizes.iconSize * 0.35,
-              ),
-            ],
-          ),
-          SizedBox(height: sizes.cardSpacing * 0.6),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(
-              value,
-              style: AppFonts.style(
-                color: AppColors.black,
-                fontSize: sizes.labelFontSize + 10,
-                fontWeight: FontWeight.w800,
-                height: 1.0,
-              ),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppFonts.style(
-              color: AppColors.black.withValues(alpha: 0.55),
-              fontSize: sizes.labelFontSize - 2,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatCardSkeleton extends StatelessWidget {
-  final AppSizes sizes;
-
-  const _StatCardSkeleton({required this.sizes});
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _ShimmerBlock(
-                width: sizes.iconSize * 0.5 + 16,
-                height: sizes.iconSize * 0.5 + 16,
-                radius: 12,
-              ),
-              _ShimmerBlock(
-                width: sizes.iconSize * 0.35,
-                height: sizes.iconSize * 0.35,
-                radius: 8,
-              ),
-            ],
-          ),
-          SizedBox(height: sizes.cardSpacing * 0.6),
-          _ShimmerBlock(width: 48, height: sizes.labelFontSize + 10, radius: 6),
-          const SizedBox(height: 6),
-          _ShimmerBlock(width: 90, height: sizes.labelFontSize - 2, radius: 6),
-        ],
-      ),
-    );
-  }
-}
 
 /// Small pulsing placeholder block used by the skeleton states — cheap,
 /// dependency-free stand-in for a shimmer package.
@@ -591,12 +408,12 @@ class _HomeItem {
 class _HomeButtonGrid extends StatelessWidget {
   final List<_HomeItem> items;
   final AppSizes sizes;
+  final int columns;
 
-  const _HomeButtonGrid({required this.items, required this.sizes});
+  const _HomeButtonGrid({required this.items, required this.sizes, this.columns = 2});
 
   @override
   Widget build(BuildContext context) {
-    const int columns = 2;
     final rows = <Widget>[];
 
     for (int i = 0; i < items.length; i += columns) {
@@ -691,145 +508,6 @@ class _HomeButton extends StatelessWidget {
 // no deliveries, real tiles once data arrives.
 // ---------------------------------------------------------------------------
 
-class _DeliveryList extends StatelessWidget {
-  final AppSizes sizes;
-  final HomeState state;
-
-  const _DeliveryList({required this.sizes, required this.state});
-
-  HomeStats? get _stats {
-    if (state is HomeLoaded) return (state as HomeLoaded).stats;
-    if (state is HomeError) return (state as HomeError).previousStats;
-    return null;
-  }
-
-  String _fmtShortDate(DateTime d) {
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    return '${d.day} ${months[d.month - 1]}';
-  }
-
-  // Prefer real deliveryDate when the API sends one; otherwise fall back
-  // to orderDate with a different label so it's clear this isn't a due
-  // date — some recentOrders payloads omit deliveryDate entirely.
-  String _dateLabel(AppLocalizations l10n, RecentOrder order) {
-    if (order.deliveryDate != null) {
-      return l10n.dueDateLabel(_fmtShortDate(order.deliveryDate!));
-    }
-    if (order.orderDate != null) {
-      return l10n.orderedDateLabel(_fmtShortDate(order.orderDate!));
-    }
-    return '—';
-  }
-
-  // Prefer the garment/template name when present; when the API sends
-  // template: null (as it now sometimes does), fall back to a balance
-  // summary instead of a flat "No items" that hides real info.
-  String _summaryLabel(AppLocalizations l10n, RecentOrder order) {
-    if (order.template != null && order.template!.name.isNotEmpty) {
-      return order.template!.name;
-    }
-    if (order.balanceAmount > 0) {
-      return l10n.balanceDueLabel(order.balanceAmount.toString());
-    }
-    return l10n.fullyPaid;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final stats = _stats;
-    final isLoading = state is HomeLoading || stats == null;
-
-    return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 250),
-      child: isLoading
-          ? Column(
-              key: const ValueKey('delivery-skeleton'),
-              children: [
-                for (int i = 0; i < 3; i++) ...[
-                  if (i != 0) SizedBox(height: sizes.cardSpacing * 0.6),
-                  _DeliveryTileSkeleton(sizes: sizes),
-                ],
-              ],
-            )
-          : stats.recentOrders.isEmpty
-          ? Container(
-              key: const ValueKey('delivery-empty'),
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 28),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.event_available_rounded,
-                    color: AppColors.black.withValues(alpha: 0.25),
-                    size: 32,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.noDeliveriesToday,
-                    style: AppFonts.style(
-                      color: AppColors.black.withValues(alpha: 0.5),
-                      fontSize: sizes.labelFontSize - 1,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : Column(
-              key: const ValueKey('delivery-loaded'),
-              children: [
-                for (int i = 0; i < stats.recentOrders.length; i++) ...[
-                  if (i != 0) SizedBox(height: sizes.cardSpacing * 0.6),
-                  Builder(
-                    builder: (context) {
-                      final recent = stats.recentOrders[i];
-                      return OrderSummaryTile(
-                        customerName: recent.customerName,
-                        customerImage: recent.customer.image,
-                        orderNumber: recent.orderNumber,
-                        status: recent.status,
-                        totalAmount: recent.totalAmount.toString(),
-                        deliveryDate: recent.deliveryDate,
-                        orderDate: recent.orderDate,
-                        itemsSummary: recent.template?.name ?? '',
-                        balanceAmount: recent.balanceAmount.toDouble(),
-                        sizes: sizes,
-                        onTap: () async {
-                          final result = await Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => OrderDetailScreen(orderId: recent.id),
-                            ),
-                          );
-                          if (result == true && context.mounted) {
-                            context.read<HomeBloc>().add(const RefreshHomeStats());
-                          }
-                        },
-                      );
-                    },
-                  ),
-                ],
-              ],
-            ),
-    );
-  }
-}
 
 class _DeliveryTileSkeleton extends StatelessWidget {
   final AppSizes sizes;

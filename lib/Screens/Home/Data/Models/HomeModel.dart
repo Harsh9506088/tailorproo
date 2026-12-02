@@ -3,12 +3,14 @@ class HomeStats {
   final CustomerStats customers;
   final int pendingDeliveries;
   final List<RecentOrder> recentOrders;
+  final TodayWork today;
 
   const HomeStats({
     required this.orders,
     required this.customers,
     required this.pendingDeliveries,
     required this.recentOrders,
+    this.today = TodayWork.empty,
   });
 
   factory HomeStats.empty() => HomeStats(
@@ -30,6 +32,89 @@ class HomeStats {
       recentOrders: (json['recentOrders'] as List? ?? const [])
           .map((e) => RecentOrder.fromJson((e as Map).cast<String, dynamic>()))
           .toList(),
+      today: json['today'] is Map
+          ? TodayWork.fromJson((json['today'] as Map).cast<String, dynamic>())
+          : TodayWork.empty,
+    );
+  }
+}
+
+/// What the shop has to do today: open orders due today or late, and the
+/// counts and money on the Home screen's tiles.
+class TodayWork {
+  final int dueTodayCount;
+  final int overdueCount;
+  final int readyCount;
+  final num moneyPending;
+  final List<TodayOrder> orders;
+
+  const TodayWork({
+    required this.dueTodayCount,
+    required this.overdueCount,
+    required this.readyCount,
+    required this.moneyPending,
+    required this.orders,
+  });
+
+  static const empty = TodayWork(dueTodayCount: 0, overdueCount: 0, readyCount: 0, moneyPending: 0, orders: []);
+
+  factory TodayWork.fromJson(Map<String, dynamic> json) => TodayWork(
+        dueTodayCount: _asInt(json['dueTodayCount']),
+        overdueCount: _asInt(json['overdueCount']),
+        readyCount: _asInt(json['readyCount']),
+        moneyPending: _asNum(json['moneyPending']),
+        orders: (json['orders'] as List? ?? const [])
+            .map((e) => TodayOrder.fromJson((e as Map).cast<String, dynamic>()))
+            .toList(),
+      );
+}
+
+class TodayOrder {
+  final int id;
+  final String orderNumber;
+  final String status;
+  final String priority;
+  final DateTime? deliveryDate;
+  final bool overdue;
+  final num totalAmount;
+  final num balanceAmount;
+  final String customerName;
+  final String customerMobile;
+  final List<({String name, int quantity})> garments;
+
+  const TodayOrder({
+    required this.id,
+    required this.orderNumber,
+    required this.status,
+    required this.priority,
+    required this.deliveryDate,
+    required this.overdue,
+    required this.totalAmount,
+    required this.balanceAmount,
+    required this.customerName,
+    required this.customerMobile,
+    required this.garments,
+  });
+
+  bool get urgent => priority.toUpperCase() == 'URGENT';
+
+  factory TodayOrder.fromJson(Map<String, dynamic> json) {
+    final customer = (json['customer'] as Map?)?.cast<String, dynamic>() ?? const {};
+    return TodayOrder(
+      id: _asInt(json['id']),
+      orderNumber: _asString(json['orderNumber']),
+      status: _asString(json['status'], fallback: 'PENDING'),
+      priority: _asString(json['priority'], fallback: 'NORMAL'),
+      deliveryDate: _asDateTime(json['deliveryDate'])?.toLocal(),
+      overdue: json['overdue'] == true,
+      totalAmount: _asNum(json['totalAmount']),
+      balanceAmount: _asNum(json['balanceAmount']),
+      customerName: _asString(customer['name']),
+      customerMobile: _asString(customer['mobileNumber']),
+      garments: [
+        for (final g in (json['garments'] as List? ?? const []))
+          if (g is Map) (name: _asString(g['name']), quantity: _asInt(g['quantity'])),
+      ],
     );
   }
 }
