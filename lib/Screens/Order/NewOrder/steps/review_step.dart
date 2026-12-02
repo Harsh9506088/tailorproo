@@ -8,6 +8,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../AppColors.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../Data/Models/OrderModel.dart';
+import '../../../../Core/Theme/tokens.dart';
+import '../../../../Core/UI/garment_glyph.dart';
 import '../garment_words.dart';
 import '../new_order_draft.dart';
 import 'money_step.dart';
@@ -145,7 +147,7 @@ class ReviewStep extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
                   children: [
-                    Text(GarmentWords.picture(item.garment.name), style: const TextStyle(fontSize: 26)),
+                    GarmentGlyph(item.garment.name, size: 28, color: TpColors.inkMuted),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(

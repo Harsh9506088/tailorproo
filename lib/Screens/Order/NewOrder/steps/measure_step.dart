@@ -6,6 +6,8 @@ import '../../../../AppColors.dart';
 import '../../../../Core/Network/api_client.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../Data/Repository/OrderRepository.dart';
+import '../../../../Core/Theme/tokens.dart';
+import '../../../../Core/UI/garment_glyph.dart';
 import '../garment_words.dart';
 import '../inch_format.dart';
 import '../new_order_draft.dart';
@@ -159,8 +161,9 @@ class _MeasureStepState extends State<MeasureStep> {
                   showCheckmark: false,
                   selectedColor: AppColors.primary,
                   backgroundColor: AppColors.surface,
+                  avatar: GarmentGlyph(items[i].garment.name, size: 20, color: active ? TpColors.onBrand : TpColors.inkMuted),
                   label: Text(
-                    '${GarmentWords.picture(items[i].garment.name)} ${GarmentWords.garment(context, items[i].garment.name)}'
+                    '${GarmentWords.garment(context, items[i].garment.name)}'
                     '${items[i].measurements.isNotEmpty ? ' ✓' : ''}',
                     style: AppFonts.style(
                       fontSize: 17,
@@ -176,7 +179,7 @@ class _MeasureStepState extends State<MeasureStep> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
           child: Row(
             children: [
-              Text(GarmentWords.picture(item.garment.name), style: const TextStyle(fontSize: 30)),
+              GarmentGlyph(item.garment.name, size: 30, color: TpColors.ink),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

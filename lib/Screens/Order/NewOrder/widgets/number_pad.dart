@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../../AppColors.dart';
+import '../../../../Core/Theme/tokens.dart';
 import '../inch_format.dart';
 
 /// A big on-screen keypad, so numbers never need the phone keyboard.
@@ -40,7 +41,7 @@ class NumberPad extends StatelessWidget {
           ];
 
     return Container(
-      color: AppColors.surface,
+      color: TpColors.sunk,
       padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -88,7 +89,7 @@ class _Key extends StatelessWidget {
     final background = filled
         ? AppColors.primary
         : accent
-            ? AppColors.secondaryLight.withValues(alpha: 0.18)
+            ? TpColors.brassTint
             : AppColors.white;
     final foreground = filled ? AppColors.white : AppColors.black;
 

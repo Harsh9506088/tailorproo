@@ -187,3 +187,40 @@ class ErrorNote extends StatelessWidget {
     );
   }
 }
+
+/// Grey rows shaped like the real list while it loads.
+class RowsSkeleton extends StatelessWidget {
+  const RowsSkeleton({super.key, this.rows = 5});
+
+  final int rows;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget bar(double w) => Container(
+          width: w,
+          height: 14,
+          decoration: BoxDecoration(color: TpColors.sunk, borderRadius: BorderRadius.circular(6)),
+        );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < rows; i++)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: TpSpace.gutter, vertical: TpSpace.m),
+            child: Row(
+              children: [
+                Container(width: 44, height: 44, decoration: const BoxDecoration(color: TpColors.sunk, shape: BoxShape.circle)),
+                const SizedBox(width: TpSpace.s),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [bar(140), const SizedBox(height: TpSpace.xs), bar(210)],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}

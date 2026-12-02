@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../../AppColors.dart';
-import '../../../../Constants/GarmentColors.dart';
+import '../../../../Core/Theme/tokens.dart';
+import '../../../../Core/UI/garment_glyph.dart';
 import '../../../../Core/Network/api_client.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../Garment/Data/Models/GarmentModel.dart';
@@ -89,7 +90,7 @@ class _GarmentStepState extends State<GarmentStep> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('✂️', style: TextStyle(fontSize: 56)),
+              const GarmentGlyph('', size: 56, strokeWidth: 2, color: TpColors.inkFaint),
               const SizedBox(height: 12),
               Text(l10n.wizNoGarments, style: AppFonts.style(fontSize: 20, fontWeight: FontWeight.w600)),
               const SizedBox(height: 20),
@@ -167,21 +168,17 @@ class _GarmentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final picked = quantity > 0;
-    final tint = GarmentColors.colorFor(garment.name);
     final localName = GarmentWords.garment(context, garment.name);
     final showEnglish = localName != garment.name;
 
     return Material(
-      color: picked ? AppColors.primary.withValues(alpha: 0.08) : AppColors.white,
+      color: picked ? TpColors.brandTint : TpColors.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: BorderSide(
-          color: picked ? AppColors.primary : AppColors.black.withValues(alpha: 0.1),
-          width: picked ? 2.5 : 1,
-        ),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        side: BorderSide(color: picked ? TpColors.brand : TpColors.line, width: picked ? 2 : 1),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
         onTap: () {
           HapticFeedback.lightImpact();
           onAdd();
@@ -194,32 +191,25 @@ class _GarmentCard extends StatelessWidget {
                 child: Stack(
                   children: [
                     Center(
-                      child: Container(
-                        width: 64,
-                        height: 64,
-                        decoration: BoxDecoration(color: tint.withValues(alpha: 0.2), shape: BoxShape.circle),
-                        alignment: Alignment.center,
-                        child: Text(GarmentWords.picture(garment.name), style: const TextStyle(fontSize: 34)),
+                      child: GarmentGlyph(
+                        garment.name,
+                        size: 52,
+                        strokeWidth: 2,
+                        color: picked ? TpColors.brandDeep : TpColors.ink,
                       ),
                     ),
                     if (picked)
                       const Positioned(
                         top: 0,
                         right: 0,
-                        child: Icon(Icons.check_circle_rounded, color: AppColors.primary, size: 26),
+                        child: Icon(Icons.check_circle_rounded, color: TpColors.brand, size: 24),
                       ),
                   ],
                 ),
               ),
-              Text(localName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppFonts.style(fontSize: 19, fontWeight: FontWeight.w700, height: 1.2)),
+              Text(localName, maxLines: 1, overflow: TextOverflow.ellipsis, style: TpText.bodyStrong()),
               if (showEnglish)
-                Text(garment.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppFonts.style(fontSize: 14, color: AppColors.black.withValues(alpha: 0.6), height: 1.2)),
+                Text(garment.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TpText.caption()),
               const SizedBox(height: 6),
               SizedBox(
                 height: 40,
@@ -230,14 +220,12 @@ class _GarmentCard extends StatelessWidget {
                           _RoundButton(icon: Icons.remove_rounded, onTap: onRemove),
                           SizedBox(
                             width: 44,
-                            child: Text('$quantity',
-                                textAlign: TextAlign.center,
-                                style: AppFonts.style(fontSize: 22, fontWeight: FontWeight.w800)),
+                            child: Text('$quantity', textAlign: TextAlign.center, style: TpText.figure(size: 22)),
                           ),
                           _RoundButton(icon: Icons.add_rounded, onTap: onAdd),
                         ],
                       )
-                    : const Icon(Icons.add_circle_outline_rounded, color: AppColors.primary, size: 32),
+                    : const Icon(Icons.add_rounded, color: TpColors.brand, size: 28),
               ),
             ],
           ),

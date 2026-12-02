@@ -4,6 +4,8 @@ import 'package:tailorproo/Core/Theme/AppFonts.dart';
 
 import '../../../../AppColors.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../Core/Theme/tokens.dart';
+import '../../../../Core/UI/garment_glyph.dart';
 import '../garment_words.dart';
 import '../inch_format.dart';
 import '../new_order_draft.dart';
@@ -55,7 +57,7 @@ class _MoneyStepState extends State<MoneyStep> {
                 children: [
                   for (var i = 0; i < draft.items.length; i++)
                     _AmountRow(
-                      leading: GarmentWords.picture(draft.items[i].garment.name),
+                      leading: GarmentGlyph(draft.items[i].garment.name, size: 28, color: TpColors.inkMuted),
                       title: '${GarmentWords.garment(context, draft.items[i].garment.name)} × ${draft.items[i].quantity}',
                       caption: l10n.wizPricePerPiece,
                       value: draft.items[i].price,
@@ -67,7 +69,7 @@ class _MoneyStepState extends State<MoneyStep> {
                     ),
                   const SizedBox(height: 4),
                   _AmountRow(
-                    leading: '💵',
+                    leading: const Icon(Icons.payments_outlined, size: 28, color: TpColors.inkMuted),
                     title: l10n.wizAdvance,
                     value: draft.advance,
                     selected: _target == -1,
@@ -110,7 +112,7 @@ class _AmountRow extends StatelessWidget {
     this.trailing,
   });
 
-  final String leading;
+  final Widget leading;
   final String title;
   final String? caption;
   final String value;
@@ -138,7 +140,7 @@ class _AmountRow extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             child: Row(
               children: [
-                Text(leading, style: const TextStyle(fontSize: 28)),
+                SizedBox(width: 32, child: Center(child: leading)),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -187,7 +189,7 @@ class _Totals extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: AppColors.headerGradient),
+        color: TpColors.brandDeep,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(

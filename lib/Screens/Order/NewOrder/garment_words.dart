@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// Hindi names and a picture for the garments and measurements tailors use
+/// Hindi names for the garments and measurements tailors use
 /// every day. The database keeps English names (Shirt, Chest…); these are
 /// only what the screen shows, so a tailor reads "कमीज़" and "छाती".
 class GarmentWords {
@@ -30,33 +30,6 @@ class GarmentWords {
     'dress': 'ड्रेस',
     'skirt': 'स्कर्ट',
     'frock': 'फ्रॉक',
-  };
-
-  // Emoji draw on every Android phone with no image files to ship.
-  static const Map<String, String> _garmentPicture = {
-    'shirt': '👔',
-    'pant': '👖',
-    'trouser': '👖',
-    'jeans': '👖',
-    'pyjama': '👖',
-    'pajama': '👖',
-    'salwar': '👖',
-    'kurta': '👘',
-    'kurti': '👘',
-    'kameez': '👘',
-    'blouse': '👚',
-    'suit': '👗',
-    'dress': '👗',
-    'frock': '👗',
-    'lehenga': '👗',
-    'skirt': '👗',
-    'saree': '🥻',
-    'sari': '🥻',
-    'sherwani': '🧥',
-    'jacket': '🧥',
-    'coat': '🧥',
-    'blazer': '🧥',
-    'waistcoat': '🦺',
   };
 
   static const Map<String, String> _fieldHindi = {
@@ -95,9 +68,6 @@ class GarmentWords {
   /// A measurement's word in the current language, e.g. "छाती" for Chest.
   static String field(BuildContext context, String name) =>
       _isHindi(context) ? _fieldHindi[_key(name)] ?? name : name;
-
-  /// A picture for the garment; a pair of scissors when we don't know it.
-  static String picture(String name) => _match(_garmentPicture, name) ?? '✂️';
 
   static bool _isHindi(BuildContext context) =>
       Localizations.localeOf(context).languageCode == 'hi';

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../order_status.dart';
+import '../../../Core/Theme/tokens.dart';
+import '../../../Core/UI/tp_widgets.dart';
 import '../Widget/next_step_button.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -21,9 +23,7 @@ import '../Bloc/OrderListEvent.dart';
 import '../Bloc/OrderListState.dart';
 import '../Data/Models/OrderModel.dart';
 import '../Data/Repository/OrderRepository.dart';
-import '../../CreateOrderScreen.dart';
 import '../OrderModeDialog/OrderModeDialog.dart';
-import '../Widget/OrderListTile.dart';
 import '../Widget/OrderSummaryTile.dart';
 
 // ---------------------------------------------------------------------------
@@ -431,9 +431,7 @@ class _OrderListScreenBodyState extends State<_OrderListScreenBody> {
     bool isGrid,
   ) {
     if (state.status == OrderListStatus.loading && state.orders.isEmpty) {
-      return const Center(
-        child: SpinKitWave(color: AppColors.primary, size: 36),
-      );
+      return const Align(alignment: Alignment.topCenter, child: RowsSkeleton());
     }
 
     if (state.status == OrderListStatus.failure && state.orders.isEmpty) {
@@ -486,10 +484,7 @@ class _NewOrderFab extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return FloatingActionButton.extended(
-      backgroundColor: AppColors.primary,
       heroTag: null,
-      foregroundColor: AppColors.black,
-      elevation: 4,
       onPressed: () async {
         final result = await startNewOrderFlow(context);
         if (result != null && context.mounted) {
@@ -503,18 +498,8 @@ class _NewOrderFab extends StatelessWidget {
           );
         }
       },
-      icon: Icon(
-        Icons.add_rounded,
-        size: sizes.iconSize * 0.55,
-        color: AppColors.white,
-      ),
-      label: Text(
-        l10n.actionNewOrder,
-        style: AppFonts.style(
-          fontWeight: FontWeight.w700,
-          color: AppColors.white,
-        ),
-      ),
+      icon: const Icon(Icons.add_rounded, size: 26),
+      label: Text(l10n.actionNewOrder),
     );
   }
 }
@@ -536,38 +521,15 @@ class _SearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Container(
-      height: 48,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.black.withValues(alpha: 0.05)),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: TextField(
-        controller: controller,
-        onChanged: onChanged,
-        style: AppFonts.style(
-          fontSize: sizes.labelFontSize + 1,
-          color: AppColors.black,
-        ),
-        decoration: InputDecoration(
-          hintText: l10n.searchOrdersHint,
-          hintStyle: AppFonts.style(
-            fontSize: sizes.labelFontSize,
-            color: AppColors.black.withValues(alpha: 0.4),
-          ),
-          prefixIcon: Icon(Icons.search_rounded, color: AppColors.primaryDark),
-          border: InputBorder.none,
-          isDense: true,
-          contentPadding: const EdgeInsets.symmetric(vertical: 14),
-        ),
+    return TextField(
+      controller: controller,
+      onChanged: onChanged,
+      textInputAction: TextInputAction.search,
+      style: TpText.body(),
+      decoration: InputDecoration(
+        hintText: l10n.searchOrdersHint,
+        prefixIcon: const Icon(Icons.search_rounded),
+        contentPadding: const EdgeInsets.symmetric(vertical: 12),
       ),
     );
   }
@@ -592,10 +554,10 @@ class _StatusFilterRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return SizedBox(
-      height: 38,
+      height: 44,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: EdgeInsets.symmetric(horizontal: sizes.horizontalPadding),
+        padding: const EdgeInsets.symmetric(horizontal: TpSpace.xs),
         children: [
           _FilterChip(
             label: l10n.allFilter,
@@ -605,7 +567,6 @@ class _StatusFilterRow extends StatelessWidget {
             sizes: sizes,
           ),
           for (final status in kOrderStatuses) ...[
-            SizedBox(width: sizes.cardSpacing * 0.5),
             _FilterChip(
               label: statusLabel(context, status),
               active: selected == status,
@@ -637,27 +598,32 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        alignment: Alignment.center,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: active ? color.withValues(alpha: 0.12) : AppColors.surface,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: active ? color : AppColors.black.withValues(alpha: 0.08),
-            width: 1.2,
-          ),
-        ),
-        child: Text(
-          label,
-          style: AppFonts.style(
-            fontSize: sizes.labelFontSize - 1,
-            fontWeight: active ? FontWeight.w700 : FontWeight.w500,
-            color: active ? color : AppColors.black.withValues(alpha: 0.55),
+    return Semantics(
+      selected: active,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: TpRadius.controlR,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: TpSpace.s),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const SizedBox(height: 3),
+              Text(
+                label,
+                style: TpText.label(color: active ? TpColors.ink : TpColors.inkMuted)
+                    .copyWith(fontWeight: active ? FontWeight.w700 : FontWeight.w500),
+              ),
+              const SizedBox(height: 6),
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 180),
+                curve: Curves.easeOutCubic,
+                height: 2.5,
+                width: active ? 28 : 0,
+                decoration: BoxDecoration(color: TpColors.brand, borderRadius: BorderRadius.circular(2)),
+              ),
+            ],
           ),
         ),
       ),
@@ -691,58 +657,24 @@ class _DateRangeRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final hasRange = startDate != null && endDate != null;
 
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: onPick,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-          color: hasRange
-              ? AppColors.primary.withValues(alpha: 0.08)
-              : AppColors.surface,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: hasRange
-                ? AppColors.primary.withValues(alpha: 0.5)
-                : AppColors.black.withValues(alpha: 0.08),
+    return Row(
+      children: [
+        TextButton.icon(
+          onPressed: onPick,
+          style: TextButton.styleFrom(
+            foregroundColor: hasRange ? TpColors.brand : TpColors.inkMuted,
+            padding: const EdgeInsets.symmetric(horizontal: TpSpace.xs),
           ),
+          icon: const Icon(Icons.calendar_month_outlined, size: 20),
+          label: Text(hasRange ? '${_fmt(startDate!)} – ${_fmt(endDate!)}' : l10n.filterByDeliveryDate),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.date_range_rounded,
-              size: sizes.labelFontSize + 2,
-              color: AppColors.primaryDark,
-            ),
-            const SizedBox(width: 6),
-            Text(
-              hasRange
-                  ? '${_fmt(startDate!)} - ${_fmt(endDate!)}'
-                  : l10n.filterByDeliveryDate,
-              style: AppFonts.style(
-                fontSize: sizes.labelFontSize - 1,
-                fontWeight: FontWeight.w600,
-                color: hasRange
-                    ? AppColors.primaryDark
-                    : AppColors.black.withValues(alpha: 0.55),
-              ),
-            ),
-            if (hasRange) ...[
-              const SizedBox(width: 6),
-              InkWell(
-                onTap: onClear,
-                borderRadius: BorderRadius.circular(12),
-                child: Icon(
-                  Icons.close_rounded,
-                  size: sizes.labelFontSize + 2,
-                  color: AppColors.black.withValues(alpha: 0.4),
-                ),
-              ),
-            ],
-          ],
-        ),
-      ),
+        if (hasRange)
+          IconButton(
+            tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
+            onPressed: onClear,
+            icon: const Icon(Icons.close_rounded, size: 20, color: TpColors.inkMuted),
+          ),
+      ],
     );
   }
 }
@@ -772,20 +704,15 @@ class _OrderList extends StatelessWidget {
     return ListView.separated(
       controller: scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: EdgeInsets.fromLTRB(
-        sizes.horizontalPadding,
-        sizes.cardSpacing * 0.5,
-        sizes.horizontalPadding,
-        sizes.cardSpacing * 6,
-      ),
+      padding: const EdgeInsets.only(bottom: 96),
       itemCount: orders.length + (showLoadMore ? 1 : 0),
-      separatorBuilder: (_, _) => SizedBox(height: sizes.cardSpacing * 0.7),
+      separatorBuilder: (_, _) => const Divider(indent: TpSpace.gutter + 44 + TpSpace.s, endIndent: TpSpace.gutter),
       itemBuilder: (context, index) {
         if (index >= orders.length) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 20),
             child: Center(
-              child: SpinKitWave(color: AppColors.primary, size: 24),
+              child: SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)),
             ),
           );
         }
@@ -868,37 +795,8 @@ class _OrderTile extends StatelessWidget {
     required this.onDelete,
   });
 
-  String _fmtDate(BuildContext context, String iso) {
-    final l10n = AppLocalizations.of(context)!;
-    try {
-      final d = DateTime.parse(iso).toLocal();
-      const months = [
-        'Jan',
-        'Feb',
-        'Mar',
-        'Apr',
-        'May',
-        'Jun',
-        'Jul',
-        'Aug',
-        'Sep',
-        'Oct',
-        'Nov',
-        'Dec',
-      ];
-      return l10n.dueDateLabel('${d.day} ${months[d.month - 1]}');
-    } catch (_) {
-      return iso;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final garmentSummary = order.items
-        .map((i) => '${i.garmentTypeName ?? 'Item'} x${i.quantity}')
-        .join(', ');
-
     return BlocBuilder<DeleteOrderBloc, DeleteOrderState>(
       builder: (context, deleteState) {
         final isDeleting =
@@ -906,14 +804,18 @@ class _OrderTile extends StatelessWidget {
             deleteState.orderId == order.id;
 
         return OrderSummaryTile(
+          orderId: order.id,
           customerName: order.customer?.name ?? 'Unknown customer',
           customerImage: order.customer?.image,
           orderNumber: order.orderNumber,
           status: order.status,
+          priority: order.priority,
           balanceAmount: double.tryParse(order.balanceAmount) ?? 0,
           totalAmount: order.totalAmount,
           deliveryDate: DateTime.tryParse(order.deliveryDate)?.toLocal(),
-          itemsSummary: garmentSummary,
+          garments: [
+            for (final i in order.items) (name: i.garmentTypeName ?? '', quantity: i.quantity),
+          ],
           isQuickOrder: order.isQuickOrder,
           sizes: sizes,
           isBusy: isDeleting,
@@ -979,48 +881,12 @@ class _ErrorState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.wifi_off_rounded,
-              size: 48,
-              color: AppColors.black.withValues(alpha: 0.25),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: AppFonts.style(
-                color: AppColors.black.withValues(alpha: 0.6),
-                fontSize: 14,
-              ),
-            ),
-            const SizedBox(height: 16),
-            TextButton(
-              onPressed: onRetry,
-              child: Text(
-                l10n.retry,
-                style: AppFonts.style(
-                  color: AppColors.primaryDark,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: ErrorNote(message: message, retryLabel: AppLocalizations.of(context)!.retry, onRetry: onRetry),
     );
   }
 }
 
-// ---------------------------------------------------------------------------
-// Empty state.
-// ---------------------------------------------------------------------------
 class _EmptyState extends StatelessWidget {
   final AppSizes sizes;
 
@@ -1030,33 +896,7 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.inventory_2_outlined,
-            size: sizes.iconSize * 1.4,
-            color: AppColors.black.withValues(alpha: 0.25),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            l10n.noOrdersFound,
-            style: AppFonts.style(
-              fontSize: sizes.labelFontSize + 2,
-              fontWeight: FontWeight.w700,
-              color: AppColors.black.withValues(alpha: 0.6),
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.tryDifferentSearchOrFilter,
-            style: AppFonts.style(
-              fontSize: sizes.labelFontSize - 1,
-              color: AppColors.black.withValues(alpha: 0.4),
-            ),
-          ),
-        ],
-      ),
+      child: EmptyNote(icon: Icons.receipt_long_outlined, title: '${l10n.noOrdersFound}\n${l10n.tryDifferentSearchOrFilter}'),
     );
   }
 }
