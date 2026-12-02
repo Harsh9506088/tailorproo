@@ -110,7 +110,7 @@ class _BottomNav extends StatelessWidget {
 
     return Container(
       margin: EdgeInsets.fromLTRB(14, 0, 14, 10),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
       decoration: BoxDecoration(
         color: AppColors.background,
         borderRadius: BorderRadius.circular(24),
@@ -126,7 +126,7 @@ class _BottomNav extends StatelessWidget {
         top: false,
         minimum: EdgeInsets.zero,
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (int i = 0; i < items.length; i++)
               _NavIcon(
@@ -169,58 +169,58 @@ class _NavIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? AppColors.primaryDark : AppColors.black.withValues(alpha: 0.45);
+    final color = active ? AppColors.primaryDark : AppColors.black.withValues(alpha: 0.6);
 
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
-      splashColor: AppColors.primaryDark.withValues(alpha: 0.08),
-      highlightColor: Colors.transparent,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 220),
-        curve: Curves.easeOut,
-        padding: EdgeInsets.symmetric(
-          horizontal: active ? 16 : 10,
-          vertical: 8,
-        ),
-        decoration: BoxDecoration(
-          color: active
-              ? AppColors.primaryDark.withValues(alpha: 0.1)
-              : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 180),
-              transitionBuilder: (child, anim) =>
-                  ScaleTransition(scale: anim, child: child),
-              child: Icon(
-                active ? item.activeIcon : item.icon,
-                key: ValueKey(active),
-                color: color,
-                size: sizes.iconSize * 0.62,
-              ),
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOut,
-              child: active
-                  ? Padding(
-                padding: const EdgeInsets.only(left: 6),
-                child: Text(
-                  item.label,
-                  style: AppFonts.style(
+    // Every tab always shows its name under the icon: an icon alone is
+    // guesswork for someone who doesn't read English menus every day.
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: item.label,
+        excludeSemantics: true,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          splashColor: AppColors.primaryDark.withValues(alpha: 0.08),
+          highlightColor: Colors.transparent,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOut,
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: active
+                        ? AppColors.primaryDark.withValues(alpha: 0.12)
+                        : Colors.transparent,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(
+                    active ? item.activeIcon : item.icon,
                     color: color,
-                    fontSize: sizes.labelFontSize - 3,
-                    fontWeight: FontWeight.w700,
+                    size: sizes.iconSize * 0.75,
                   ),
                 ),
-              )
-                  : const SizedBox.shrink(),
+                const SizedBox(height: 2),
+                Text(
+                  item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppFonts.style(
+                    color: color,
+                    fontSize: sizes.captionFontSize,
+                    fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                    height: 1.1,
+                  ),
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
