@@ -21,6 +21,12 @@ class SessionManager {
     return prefs.getString(_accessTokenKey);
   }
 
+  /// The signed-in person's role, such as OWNER; null if not saved.
+  static Future<String?> getUserRole() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_userRoleKey);
+  }
+
   static Future<void> clearSession() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_accessTokenKey);

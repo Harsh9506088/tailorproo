@@ -2318,6 +2318,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No measurements yet} =1{1 measurement} other{{count} measurements}}'**
   String measurementCountLabel(int count);
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase this account for good'**
+  String get deleteAccountSubtitle;
+
+  /// No description provided for @deleteAccountOwnerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your whole shop for good: every customer, order, measurement, payment and photo, and your staff\'s logins. It can\'t be undone.'**
+  String get deleteAccountOwnerBody;
+
+  /// No description provided for @deleteAccountStaffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes your login for good. The shop and its orders stay.'**
+  String get deleteAccountStaffBody;
+
+  /// No description provided for @deleteAccountPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password, to confirm'**
+  String get deleteAccountPasswordHint;
+
+  /// No description provided for @deleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get deleteAccountConfirm;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted'**
+  String get deleteAccountDone;
 }
 
 class _AppLocalizationsDelegate

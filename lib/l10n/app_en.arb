@@ -709,5 +709,12 @@
         "type": "int"
       }
     }
-  }
+  },
+  "deleteAccountTitle": "Delete account",
+  "deleteAccountSubtitle": "Erase this account for good",
+  "deleteAccountOwnerBody": "This deletes your whole shop for good: every customer, order, measurement, payment and photo, and your staff's logins. It can't be undone.",
+  "deleteAccountStaffBody": "This deletes your login for good. The shop and its orders stay.",
+  "deleteAccountPasswordHint": "Your password, to confirm",
+  "deleteAccountConfirm": "Delete for good",
+  "deleteAccountDone": "Your account has been deleted"
 }

@@ -1232,4 +1232,27 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountSubtitle => 'Erase this account for good';
+
+  @override
+  String get deleteAccountOwnerBody =>
+      'This deletes your whole shop for good: every customer, order, measurement, payment and photo, and your staff\'s logins. It can\'t be undone.';
+
+  @override
+  String get deleteAccountStaffBody =>
+      'This deletes your login for good. The shop and its orders stay.';
+
+  @override
+  String get deleteAccountPasswordHint => 'Your password, to confirm';
+
+  @override
+  String get deleteAccountConfirm => 'Delete for good';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted';
 }

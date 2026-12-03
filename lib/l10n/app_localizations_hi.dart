@@ -1228,4 +1228,27 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get deleteAccountTitle => 'खाता हटाएँ';
+
+  @override
+  String get deleteAccountSubtitle => 'यह खाता हमेशा के लिए मिटाएँ';
+
+  @override
+  String get deleteAccountOwnerBody =>
+      'इससे आपकी पूरी दुकान हमेशा के लिए मिट जाएगी: सभी ग्राहक, ऑर्डर, नाप, भुगतान और फोटो, और कर्मचारियों के लॉगिन। यह वापस नहीं होगा।';
+
+  @override
+  String get deleteAccountStaffBody =>
+      'इससे आपका लॉगिन हमेशा के लिए मिट जाएगा। दुकान और उसके ऑर्डर बने रहेंगे।';
+
+  @override
+  String get deleteAccountPasswordHint => 'पक्का करने के लिए अपना पासवर्ड';
+
+  @override
+  String get deleteAccountConfirm => 'हमेशा के लिए मिटाएँ';
+
+  @override
+  String get deleteAccountDone => 'आपका खाता मिटा दिया गया है';
 }

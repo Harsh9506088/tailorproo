@@ -39,5 +39,12 @@ class AuthRepository {
     throw ApiException(body['message']?.toString() ?? 'Login failed');
   }
 
-
+  /// Deletes the signed-in account for good once its password checks out.
+  /// For an owner the whole shop goes with it.
+  Future<void> deleteAccount(String password) async {
+    final response = await _apiClient.delete(ApiEndpoints.deleteAccount, data: {'password': password});
+    final body = response.data;
+    if (body is Map<String, dynamic> && body['success'] == true) return;
+    throw ApiException(body is Map ? body['message']?.toString() ?? 'Could not delete the account' : 'Could not delete the account');
+  }
 }

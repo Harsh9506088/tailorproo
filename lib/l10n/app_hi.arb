@@ -368,5 +368,12 @@
   "editDiscardTitle": "बदलाव छोड़ दें?",
   "editDiscardBody": "ऑर्डर पहले जैसा ही रहेगा।",
   "editGarmentGone": "इस ऑर्डर का एक कपड़ा आपकी सूची से हटा दिया गया है, इसलिए यहाँ नहीं दिख रहा।",
-  "measurementCountLabel": "{count, plural, =0{अभी कोई नाप नहीं} other{{count} नाप}}"
+  "measurementCountLabel": "{count, plural, =0{अभी कोई नाप नहीं} other{{count} नाप}}",
+  "deleteAccountTitle": "खाता हटाएँ",
+  "deleteAccountSubtitle": "यह खाता हमेशा के लिए मिटाएँ",
+  "deleteAccountOwnerBody": "इससे आपकी पूरी दुकान हमेशा के लिए मिट जाएगी: सभी ग्राहक, ऑर्डर, नाप, भुगतान और फोटो, और कर्मचारियों के लॉगिन। यह वापस नहीं होगा।",
+  "deleteAccountStaffBody": "इससे आपका लॉगिन हमेशा के लिए मिट जाएगा। दुकान और उसके ऑर्डर बने रहेंगे।",
+  "deleteAccountPasswordHint": "पक्का करने के लिए अपना पासवर्ड",
+  "deleteAccountConfirm": "हमेशा के लिए मिटाएँ",
+  "deleteAccountDone": "आपका खाता मिटा दिया गया है"
 }
