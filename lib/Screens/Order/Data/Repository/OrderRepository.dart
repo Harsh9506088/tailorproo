@@ -63,6 +63,7 @@ class OrderRepository {
       'discountAmount': r.discountAmount.toString(),
       if (r.notes != null) 'notes': r.notes,
       'items': jsonEncode(r.items.map((i) => i.toJson()).toList()),
+      if (r.removeReferenceImage && !hasLocalImage) 'removeReferenceImage': 'true',
       if (hasLocalImage)
         'image': await MultipartFile.fromFile(
           path,

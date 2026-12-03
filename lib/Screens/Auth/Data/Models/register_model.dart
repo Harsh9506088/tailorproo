@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import '../../../../Core/Network/api_endpoints.dart';
 
 // -------------------- REQUEST --------------------
 class RegisterRequest {
@@ -128,7 +129,7 @@ class ShopModel {
       ownerName: json['ownerName'] ?? '',
       mobileNumber: json['mobileNumber'] ?? '',
       address: json['address'] ?? '',
-      logo: json['logo'],
+      logo: fileUrlOrNull(json['logo']),
       subscriptionStatus: json['subscriptionStatus'] ?? '',
     );
   }

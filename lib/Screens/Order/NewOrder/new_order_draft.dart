@@ -55,6 +55,10 @@ class NewOrderDraft extends ChangeNotifier {
   /// Discount given; kept from an order being edited, zero for new ones.
   double discount = 0;
 
+  /// The photo an edited order had when it was opened, so taking it off can
+  /// be sent as a removal.
+  String? originalPhoto;
+
   /// Builds a draft holding an existing order, so the same steps that take
   /// a new order can change this one. [garments] are the shop's garments;
   /// an item whose garment has since been deleted is left out.
@@ -95,10 +99,9 @@ class NewOrderDraft extends ChangeNotifier {
       }
       draft.items.add(item);
     }
-    // Only a stored web link can be shown again; anything else (an old
-    // phone path) is left out, and the server keeps whatever it has.
-    final photo = order.referenceImagePath ?? '';
-    draft.photoPath = photo.startsWith('http') ? photo : null;
+    // The model already turned the stored photo into a full address.
+    draft.photoPath = order.referenceImagePath;
+    draft.originalPhoto = order.referenceImagePath;
     draft.notes = order.notes ?? '';
     draft.deliveryDate = DateTime.tryParse(order.deliveryDate)?.toLocal();
     if (draft.deliveryDate != null) {
@@ -221,6 +224,7 @@ class NewOrderDraft extends ChangeNotifier {
       discountAmount: discount,
       notes: notes.trim().isEmpty ? null : notes.trim(),
       referenceImagePath: photoPath,
+      removeReferenceImage: originalPhoto != null && photoPath == null,
       items: [
         for (final item in items)
           OrderItemInput(

@@ -1,3 +1,4 @@
+import '../../../../Core/Network/api_endpoints.dart';
 class HomeStats {
   final OrderStats orders;
   final CustomerStats customers;
@@ -200,7 +201,7 @@ class OrderCustomer {
       id: _asInt(json['id']),
       name: _asString(json['name']),
       mobileNumber: _asString(json['mobileNumber']),
-      image: json['image'] as String?,
+      image: fileUrlOrNull(json['image']),
     );
   }
 }
@@ -301,7 +302,7 @@ class RecentOrder {
       balanceAmount: _asNum(json['balanceAmount']),
       discountAmount: _asNum(json['discountAmount']),
       notes: json['notes'] as String?,
-      referenceImagePath: json['referenceImagePath'] as String?,
+      referenceImagePath: fileUrlOrNull(json['referenceImagePath']),
       styleDetails: json['styleDetails'] as String?,
       createdAt: _asDateTime(json['createdAt']),
       updatedAt: _asDateTime(json['updatedAt']),

@@ -1,3 +1,4 @@
+import '../../../../Core/Network/api_endpoints.dart';
 class ProfileModel {
   const ProfileModel({
     required this.id,
@@ -70,7 +71,7 @@ class ShopModel {
     return ShopModel(
       id: json['id'] as int,
       name: json['name']?.toString() ?? '',
-      logo: json['logo']?.toString(),
+      logo: fileUrlOrNull(json['logo']),
       subscriptionStatus: json['subscriptionStatus']?.toString() ?? '',
       ownerName: json['ownerName']?.toString(),
       address: json['address']?.toString(),

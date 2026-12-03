@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import '../../../../Core/Network/api_endpoints.dart';
 
 // -------------------- REQUEST --------------------
 class AddCustomerRequest {
@@ -94,7 +95,7 @@ class CustomerModel {
       state: json['state'],
       pincode: json['pincode'],
       notes: json['notes'],
-      image: json['image'],
+      image: fileUrlOrNull(json['image']),
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
     );
@@ -371,7 +372,7 @@ class CustomerDetailModel {
       state: json['state'],
       pincode: json['pincode'],
       notes: json['notes'],
-      image: json['image'],
+      image: fileUrlOrNull(json['image']),
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
       orders: ordersList,

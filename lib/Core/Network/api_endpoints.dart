@@ -40,3 +40,14 @@ class ApiEndpoints {
     return '$fileBaseUrl$normalizedPath';
   }
 }
+
+/// A file the API names (an order's photo, a customer's picture, a shop's
+/// logo) as a full address the app can load, or null when there's none.
+/// The server hands out "/uploads/…" paths for files it keeps itself.
+String? fileUrlOrNull(Object? value) {
+  final path = value?.toString().trim() ?? '';
+  if (path.isEmpty) return null;
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  if (!path.startsWith('/uploads/') && !path.startsWith('uploads/')) return null;
+  return ApiEndpoints.resolveFileUrl(path);
+}

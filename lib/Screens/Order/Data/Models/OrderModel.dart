@@ -1,3 +1,4 @@
+import '../../../../Core/Network/api_endpoints.dart';
 // -------------------- MEASUREMENT --------------------
 class OrderMeasurementInput {
   OrderMeasurementInput({
@@ -54,8 +55,11 @@ class CreateOrderRequest {
   final double advanceAmount;
   final double discountAmount;
   final String? notes;
-  final String? referenceImagePath; // NEW
+  final String? referenceImagePath;
   final List<OrderItemInput> items;
+
+  /// Editing only: the order's photo was taken off and should be cleared.
+  final bool removeReferenceImage;
 
   CreateOrderRequest({
     required this.customerId,
@@ -69,6 +73,7 @@ class CreateOrderRequest {
     this.notes,
     this.referenceImagePath,
     required this.items,
+    this.removeReferenceImage = false,
   });
 
   Map<String, dynamic> toJson() {
@@ -147,7 +152,7 @@ class OrderCustomerSummary {
       id: json['id'],
       name: json['name'] ?? '',
       mobileNumber: json['mobileNumber'] ?? '',
-      image: json['image'] as String?, // NEW
+      image: fileUrlOrNull(json['image'])
     );
   }
 }
@@ -450,7 +455,7 @@ class OrderDetailModel {
       balanceAmount: json['balanceAmount']?.toString() ?? '0',
       discountAmount: json['discountAmount']?.toString() ?? '0',
       notes: json['notes'],
-      referenceImagePath: json['referenceImagePath'] as String?,
+      referenceImagePath: fileUrlOrNull(json['referenceImagePath']),
       customer: json['customer'] != null
           ? OrderCustomerSummary.fromJson(json['customer'])
           : null,
