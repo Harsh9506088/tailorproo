@@ -1255,4 +1255,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'Your account has been deleted';
+
+  @override
+  String get whatsappConsentTitle => 'Send order updates on WhatsApp';
+
+  @override
+  String get whatsappConsentHint =>
+      'Ask the customer first. When off, they get no messages.';
 }

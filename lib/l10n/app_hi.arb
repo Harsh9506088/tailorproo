@@ -375,5 +375,7 @@
   "deleteAccountStaffBody": "इससे आपका लॉगिन हमेशा के लिए मिट जाएगा। दुकान और उसके ऑर्डर बने रहेंगे।",
   "deleteAccountPasswordHint": "पक्का करने के लिए अपना पासवर्ड",
   "deleteAccountConfirm": "हमेशा के लिए मिटाएँ",
-  "deleteAccountDone": "आपका खाता मिटा दिया गया है"
+  "deleteAccountDone": "आपका खाता मिटा दिया गया है",
+  "whatsappConsentTitle": "ऑर्डर की जानकारी WhatsApp पर भेजें",
+  "whatsappConsentHint": "पहले ग्राहक से पूछ लें। बंद रहने पर कोई मैसेज नहीं जाएगा।"
 }

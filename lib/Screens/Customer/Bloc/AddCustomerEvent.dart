@@ -18,6 +18,7 @@ class AddCustomerSubmitted extends AddCustomerEvent {
     this.pincode,
     this.notes,
     this.image,
+    this.whatsappOptIn = true,
   });
 
   final String name;
@@ -29,6 +30,7 @@ class AddCustomerSubmitted extends AddCustomerEvent {
   final String? pincode;
   final String? notes;
   final File? image;
+  final bool whatsappOptIn;
 
   @override
   List<Object?> get props => [
@@ -41,5 +43,6 @@ class AddCustomerSubmitted extends AddCustomerEvent {
     pincode,
     notes,
     image,
+    whatsappOptIn,
   ];
 }

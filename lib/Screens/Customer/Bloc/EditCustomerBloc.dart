@@ -32,6 +32,7 @@ class EditCustomerBloc extends Bloc<EditCustomerEvent, EditCustomerState> {
           pincode: event.pincode,
           notes: event.notes,
           image: event.image,
+          whatsappOptIn: event.whatsappOptIn,
           removeImage: event.removeImage,
         ),
       );

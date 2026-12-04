@@ -14,8 +14,11 @@ class AddCustomerRequest {
     this.pincode,
     this.notes,
     this.image,
+    this.whatsappOptIn = true,
   });
 
+  /// Agreed to order updates on WhatsApp; nothing is sent without it.
+  final bool whatsappOptIn;
   final String name;
   final String mobileNumber;
   final String? email;
@@ -31,6 +34,7 @@ class AddCustomerRequest {
       'name': name,
       'mobileNumber': mobileNumber,
       'address': address,
+      'whatsappOptIn': whatsappOptIn.toString(),
     };
 
     if (email != null && email!.trim().isNotEmpty) map['email'] = email;
@@ -65,10 +69,12 @@ class CustomerModel {
     this.pincode,
     this.notes,
     this.image,
+    this.whatsappOptIn = true,
     required this.createdAt,
     required this.updatedAt,
   });
 
+  final bool whatsappOptIn;
   final int id;
   final int shopId;
   final String name;
@@ -96,6 +102,7 @@ class CustomerModel {
       pincode: json['pincode'],
       notes: json['notes'],
       image: fileUrlOrNull(json['image']),
+      whatsappOptIn: json['whatsappOptIn'] != false,
       createdAt: json['createdAt'] ?? '',
       updatedAt: json['updatedAt'] ?? '',
     );
@@ -167,7 +174,10 @@ class UpdateCustomerRequest {
     this.notes,
     this.image,
     this.removeImage = false,
+    this.whatsappOptIn = true,
   });
+
+  final bool whatsappOptIn;
 
   final String name;
   final String mobileNumber;
@@ -189,6 +199,7 @@ class UpdateCustomerRequest {
       'name': name,
       'mobileNumber': mobileNumber,
       'address': address,
+      'whatsappOptIn': whatsappOptIn.toString(),
     };
 
     if (email != null && email!.trim().isNotEmpty) map['email'] = email;

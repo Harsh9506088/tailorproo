@@ -1251,4 +1251,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'आपका खाता मिटा दिया गया है';
+
+  @override
+  String get whatsappConsentTitle => 'ऑर्डर की जानकारी WhatsApp पर भेजें';
+
+  @override
+  String get whatsappConsentHint =>
+      'पहले ग्राहक से पूछ लें। बंद रहने पर कोई मैसेज नहीं जाएगा।';
 }

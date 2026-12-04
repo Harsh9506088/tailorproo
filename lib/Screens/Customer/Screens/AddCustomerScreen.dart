@@ -9,6 +9,7 @@ import 'package:tailorproo/Screens/Customer/Data/Repository/CustomerRepository.d
 
 import '../../../AppColors.dart';
 import '../../../Core/Theme/tokens.dart';
+import '../../../Core/UI/tp_widgets.dart';
 import '../../../Constants/AppSizeClass.dart';
 import '../../../Widget/AppHeader.dart';
 import '../../../Widget/AppTextField.dart';
@@ -80,6 +81,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
 
   File? _pickedImage;
   bool _existingImageRemoved = false;
+  late bool _whatsappOptIn;
 
   AppLocalizations get l10n => AppLocalizations.of(context)!;
 
@@ -90,6 +92,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
     _nameController = TextEditingController(text: c?.name ?? '');
     _numberController = TextEditingController(text: c?.mobileNumber ?? '');
     _addressController = TextEditingController(text: c?.address ?? '');
+    _whatsappOptIn = c?.whatsappOptIn ?? true;
   }
 
   @override
@@ -172,6 +175,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
           notes: '',
           image: _pickedImage,
           removeImage: _existingImageRemoved,
+          whatsappOptIn: _whatsappOptIn,
         ),
       );
     } else {
@@ -186,6 +190,7 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
           pincode: '',
           notes: '',
           image: _pickedImage,
+          whatsappOptIn: _whatsappOptIn,
         ),
       );
     }
@@ -297,6 +302,12 @@ class _AddCustomerScreenBodyState extends State<_AddCustomerScreenBody> {
                                 icon: Icons.location_on_rounded,
                                 keyboardType: TextInputType.streetAddress,
                                 maxLines: 3,
+                              ),
+                              SizedBox(height: sizes.cardSpacing * 1.3),
+
+                              _WhatsAppConsent(
+                                value: _whatsappOptIn,
+                                onChanged: isBusy ? null : (v) => setState(() => _whatsappOptIn = v),
                               ),
                               SizedBox(height: sizes.cardSpacing * 2.5),
 
@@ -537,6 +548,32 @@ class _DeleteButton extends StatelessWidget {
       style: TextButton.styleFrom(foregroundColor: TpColors.late, minimumSize: const Size.fromHeight(52)),
       icon: const Icon(Icons.delete_outline_rounded),
       label: Text(AppLocalizations.of(context)!.deleteCustomerButton),
+    );
+  }
+}
+
+/// Whether the customer agreed to order updates on WhatsApp. The tailor asks
+/// out loud; on by default, and nothing is sent when it's off.
+class _WhatsAppConsent extends StatelessWidget {
+  const _WhatsAppConsent({required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool>? onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return GroupedRows(
+      children: [
+        SwitchListTile(
+          value: value,
+          onChanged: onChanged,
+          contentPadding: const EdgeInsets.symmetric(horizontal: TpSpace.m, vertical: TpSpace.xxs),
+          secondary: const Icon(Icons.chat_outlined, color: TpColors.inkMuted),
+          title: Text(l10n.whatsappConsentTitle, style: TpText.bodyStrong()),
+          subtitle: Text(l10n.whatsappConsentHint, style: TpText.caption(color: TpColors.inkMuted)),
+        ),
+      ],
     );
   }
 }

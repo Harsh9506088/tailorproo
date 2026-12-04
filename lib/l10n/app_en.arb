@@ -716,5 +716,7 @@
   "deleteAccountStaffBody": "This deletes your login for good. The shop and its orders stay.",
   "deleteAccountPasswordHint": "Your password, to confirm",
   "deleteAccountConfirm": "Delete for good",
-  "deleteAccountDone": "Your account has been deleted"
+  "deleteAccountDone": "Your account has been deleted",
+  "whatsappConsentTitle": "Send order updates on WhatsApp",
+  "whatsappConsentHint": "Ask the customer first. When off, they get no messages."
 }

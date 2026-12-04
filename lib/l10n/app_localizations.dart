@@ -2360,6 +2360,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deleted'**
   String get deleteAccountDone;
+
+  /// No description provided for @whatsappConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send order updates on WhatsApp'**
+  String get whatsappConsentTitle;
+
+  /// No description provided for @whatsappConsentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the customer first. When off, they get no messages.'**
+  String get whatsappConsentHint;
 }
 
 class _AppLocalizationsDelegate

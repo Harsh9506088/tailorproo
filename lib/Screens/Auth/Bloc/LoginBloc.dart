@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../Constants/Local/LocaleCubit.dart';
 import '../../../Core/Session/SessionManager.dart';
 import '../../../Core/Network/api_exceptions.dart';
 import '../Data/Models/login_model.dart';
@@ -53,5 +54,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
       shopId: data.user.shopId,
       role: data.user.role,
     );
+    LocaleCubit.syncMessageLanguage();
   }
 }

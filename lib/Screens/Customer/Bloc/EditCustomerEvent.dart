@@ -19,6 +19,7 @@ class EditCustomerSubmitted extends EditCustomerEvent {
     this.pincode,
     this.notes,
     this.image,
+    this.whatsappOptIn = true,
     this.removeImage = false,
   });
 
@@ -32,6 +33,7 @@ class EditCustomerSubmitted extends EditCustomerEvent {
   final String? pincode;
   final String? notes;
   final File? image;
+  final bool whatsappOptIn;
   final bool removeImage;
 
   @override
@@ -47,5 +49,6 @@ class EditCustomerSubmitted extends EditCustomerEvent {
     notes,
     image,
     removeImage,
+    whatsappOptIn,
   ];
 }

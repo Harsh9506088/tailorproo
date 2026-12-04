@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../Constants/Local/LocaleCubit.dart';
 import '../../../Core/Session/SessionManager.dart';
 import '../../../Core/Network/api_exceptions.dart';
 import '../Data/Models/register_model.dart';
@@ -54,5 +55,6 @@ class RegisterBloc extends Bloc<RegisterEvent, RegisterState> {
       shopId: data.shop.id,
       role: data.user.role,
     );
+    LocaleCubit.syncMessageLanguage();
   }
 }
