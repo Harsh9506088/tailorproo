@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import '../../../Core/Session/SessionManager.dart';
 import '../../../Core/Network/api_exceptions.dart';
 import '../Data/Models/login_model.dart';
 import '../Data/repository/auth_repository.dart';
@@ -46,11 +46,12 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
   }
 
   Future<void> _saveSession(LoginResponse data) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('access_token', data.accessToken);
-    await prefs.setString('refresh_token', data.refreshToken);
-    await prefs.setInt('user_id', data.user.id);
-    await prefs.setInt('shop_id', data.user.shopId);
-    await prefs.setString('user_role', data.user.role);
+    await SessionManager.saveSession(
+      accessToken: data.accessToken,
+      refreshToken: data.refreshToken,
+      userId: data.user.id,
+      shopId: data.user.shopId,
+      role: data.user.role,
+    );
   }
 }

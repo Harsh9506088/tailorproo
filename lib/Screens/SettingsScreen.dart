@@ -56,11 +56,7 @@ class SettingsScreen extends StatelessWidget {
         content: Text(l10n.logoutConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.cancel)),
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: TextButton.styleFrom(foregroundColor: TpColors.late),
-            child: Text(l10n.logoutTitle),
-          ),
+          TextButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(l10n.logoutTitle)),
         ],
       ),
     );
