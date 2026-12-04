@@ -36,6 +36,19 @@ class SessionManager {
     await prefs.setString(_userRoleKey, role);
   }
 
+  /// Swaps in a renewed pair of tokens, keeping the ids and role.
+  static Future<void> saveTokens(String accessToken, String refreshToken) async {
+    await _secure.write(key: _accessTokenKey, value: accessToken);
+    await _secure.write(key: _refreshTokenKey, value: refreshToken);
+    _accessToken = accessToken;
+    _loaded = true;
+  }
+
+  static Future<String?> getRefreshToken() async {
+    await getAccessToken(); // moves tokens from an older version first
+    return _secure.read(key: _refreshTokenKey);
+  }
+
   static Future<String?> getAccessToken() async {
     if (_loaded) return _accessToken;
     _accessToken = await _secure.read(key: _accessTokenKey);

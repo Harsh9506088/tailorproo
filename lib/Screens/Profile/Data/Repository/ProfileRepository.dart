@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 
 import '../../../../Core/Network/api_client.dart';
+import '../../../../Core/Session/SessionManager.dart';
 import '../../../../Core/Network/api_endpoints.dart';
 import '../../../../Core/Network/api_exceptions.dart';
 import '../Model/ProfileModel.dart';
@@ -64,7 +65,13 @@ class ProfileRepository {
     final data = response.data;
 
     if (data is Map<String, dynamic> && data['success'] == true) {
-      return ProfileModel.fromUpdateResponse(data['data'] as Map<String, dynamic>);
+      final body = data['data'] as Map<String, dynamic>;
+      // A new password cancels older sessions; the server sends this phone
+      // fresh tokens so it stays signed in.
+      if (body['accessToken'] is String && body['refreshToken'] is String) {
+        await SessionManager.saveTokens(body['accessToken'] as String, body['refreshToken'] as String);
+      }
+      return ProfileModel.fromUpdateResponse(body);
     }
 
     throw ApiException(

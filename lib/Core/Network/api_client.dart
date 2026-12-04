@@ -29,11 +29,28 @@ class ApiClient {
           handler.next(options);
         },
         onError: (error, handler) async {
-          // A 401 on anything but login means the saved token is no longer
-          // valid: forget it once, and let the app send the person back to
-          // the login screen instead of failing on every screen.
-          final isLogin = error.requestOptions.path.endsWith(ApiEndpoints.login);
-          if (error.response?.statusCode == 401 && !isLogin && !_expiring) {
+          // A 401 means the access token ran out or was refused. Renew it
+          // quietly and repeat the request; only when renewal is refused
+          // does the person go back to the login screen.
+          final path = error.requestOptions.path;
+          final isAuthCall = path.endsWith(ApiEndpoints.login) || path.endsWith(ApiEndpoints.refresh);
+          final alreadyRetried = error.requestOptions.extra['retried'] == true;
+          if (error.response?.statusCode != 401 || isAuthCall || alreadyRetried) {
+            return handler.next(error);
+          }
+          final renewed = await _renewOnce();
+          if (renewed == _Renewal.renewed) {
+            try {
+              final retry = error.requestOptions;
+              retry.extra['retried'] = true;
+              retry.headers['Authorization'] = 'Bearer ${await SessionManager.getAccessToken()}';
+              if (retry.data is FormData) retry.data = (retry.data as FormData).clone();
+              return handler.resolve(await _dio.fetch(retry));
+            } on DioException catch (e) {
+              return handler.next(e);
+            }
+          }
+          if (renewed == _Renewal.refused && !_expiring) {
             _expiring = true;
             await SessionManager.clearSession();
             onSessionExpired?.call();
@@ -58,6 +75,34 @@ class ApiClient {
   static bool _expiring = false;
 
   factory ApiClient() => _instance;
+
+  // Several requests can fail at once when the token runs out; they all wait
+  // on the same renewal instead of each sending its own.
+  static Future<_Renewal>? _renewal;
+
+  Future<_Renewal> _renewOnce() {
+    return _renewal ??= _renew().whenComplete(() => _renewal = null);
+  }
+
+  Future<_Renewal> _renew() async {
+    final refreshToken = await SessionManager.getRefreshToken();
+    if (refreshToken == null || refreshToken.isEmpty) return _Renewal.refused;
+    try {
+      // A bare Dio, so this call never runs through the interceptor above.
+      final res = await Dio(BaseOptions(baseUrl: ApiEndpoints.baseUrl, connectTimeout: const Duration(seconds: 15)))
+          .post(ApiEndpoints.refresh, data: {'refreshToken': refreshToken});
+      final data = res.data is Map ? res.data['data'] : null;
+      if (data is Map && data['accessToken'] is String && data['refreshToken'] is String) {
+        await SessionManager.saveTokens(data['accessToken'] as String, data['refreshToken'] as String);
+        return _Renewal.renewed;
+      }
+      return _Renewal.refused;
+    } on DioException catch (e) {
+      // No signal is not a refusal: keep the session for when it's back.
+      final code = e.response?.statusCode;
+      return code == 401 || code == 403 ? _Renewal.refused : _Renewal.unreachable;
+    }
+  }
 
   late final Dio _dio;
 
@@ -130,3 +175,5 @@ class ApiClient {
     return _dio.patch(path, data: data);
   }
 }
+
+enum _Renewal { renewed, refused, unreachable }

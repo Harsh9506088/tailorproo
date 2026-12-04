@@ -11,6 +11,7 @@ class ApiEndpoints {
 
   static const String register = '/auth/register';
   static const String login = '/auth/login';
+  static const String refresh = '/auth/refresh';
   static const String profile = '/auth/profile';
   static const String deleteAccount = '/auth/delete-account';
   static const String customers = '/customers';
