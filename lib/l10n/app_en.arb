@@ -718,5 +718,10 @@
   "deleteAccountConfirm": "Delete for good",
   "deleteAccountDone": "Your account has been deleted",
   "whatsappConsentTitle": "Send order updates on WhatsApp",
-  "whatsappConsentHint": "Ask the customer first. When off, they get no messages."
+  "whatsappConsentHint": "Ask the customer first. When off, they get no messages.",
+  "takePaymentAction": "Take payment",
+  "takePaymentTitle": "How much did they pay?",
+  "paymentSaved": "Payment saved",
+  "paidSoFarLabel": "Paid",
+  "savePaymentButton": "Save payment"
 }

@@ -19,6 +19,7 @@ class ApiEndpoints {
   static const String garments = '/garments';
   static const String templates = '/templates';
   static const String orders = '/orders';
+  static const String payments = '/payments';
   static const String quickOrders = '/order-quick';
 
   // Home

@@ -1262,4 +1262,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get whatsappConsentHint =>
       'Ask the customer first. When off, they get no messages.';
+
+  @override
+  String get takePaymentAction => 'Take payment';
+
+  @override
+  String get takePaymentTitle => 'How much did they pay?';
+
+  @override
+  String get paymentSaved => 'Payment saved';
+
+  @override
+  String get paidSoFarLabel => 'Paid';
+
+  @override
+  String get savePaymentButton => 'Save payment';
 }

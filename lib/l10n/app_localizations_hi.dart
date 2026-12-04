@@ -1258,4 +1258,19 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get whatsappConsentHint =>
       'पहले ग्राहक से पूछ लें। बंद रहने पर कोई मैसेज नहीं जाएगा।';
+
+  @override
+  String get takePaymentAction => 'पैसे लें';
+
+  @override
+  String get takePaymentTitle => 'कितने पैसे मिले?';
+
+  @override
+  String get paymentSaved => 'पैसे जमा हो गए';
+
+  @override
+  String get paidSoFarLabel => 'जमा';
+
+  @override
+  String get savePaymentButton => 'पैसे जमा करें';
 }

@@ -2372,6 +2372,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ask the customer first. When off, they get no messages.'**
   String get whatsappConsentHint;
+
+  /// No description provided for @takePaymentAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Take payment'**
+  String get takePaymentAction;
+
+  /// No description provided for @takePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How much did they pay?'**
+  String get takePaymentTitle;
+
+  /// No description provided for @paymentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved'**
+  String get paymentSaved;
+
+  /// No description provided for @paidSoFarLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get paidSoFarLabel;
+
+  /// No description provided for @savePaymentButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get savePaymentButton;
 }
 
 class _AppLocalizationsDelegate

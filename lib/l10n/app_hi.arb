@@ -377,5 +377,10 @@
   "deleteAccountConfirm": "हमेशा के लिए मिटाएँ",
   "deleteAccountDone": "आपका खाता मिटा दिया गया है",
   "whatsappConsentTitle": "ऑर्डर की जानकारी WhatsApp पर भेजें",
-  "whatsappConsentHint": "पहले ग्राहक से पूछ लें। बंद रहने पर कोई मैसेज नहीं जाएगा।"
+  "whatsappConsentHint": "पहले ग्राहक से पूछ लें। बंद रहने पर कोई मैसेज नहीं जाएगा।",
+  "takePaymentAction": "पैसे लें",
+  "takePaymentTitle": "कितने पैसे मिले?",
+  "paymentSaved": "पैसे जमा हो गए",
+  "paidSoFarLabel": "जमा",
+  "savePaymentButton": "पैसे जमा करें"
 }

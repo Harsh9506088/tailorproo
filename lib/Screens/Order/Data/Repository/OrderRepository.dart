@@ -196,6 +196,20 @@ class OrderRepository {
     }
   }
 
+  /// Money taken after booking, at any point before or after hand-over:
+  /// it moves from the balance to what's been paid.
+  Future<void> recordPayment(int orderId, double amount, {String method = 'CASH'}) async {
+    final response = await _apiClient.post(
+      ApiEndpoints.payments,
+      data: {'orderId': orderId, 'amount': amount, 'paymentMethod': method, 'paymentType': 'BALANCE'},
+    );
+    final body = response.data;
+    if (body is Map<String, dynamic> && body['success'] == true) return;
+    throw ApiException(
+      body is Map<String, dynamic> ? (body['message']?.toString() ?? 'Failed to save payment') : 'Failed to save payment',
+    );
+  }
+
   Future<OrderDetailModel> updateOrderStatus(
     int id,
     String status, {

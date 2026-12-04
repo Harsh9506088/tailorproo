@@ -596,7 +596,20 @@ class _DeliveryAmountSheet extends StatefulWidget {
   final double balance;
   final AppSizes sizes;
 
-  const _DeliveryAmountSheet({required this.balance, required this.sizes});
+  const _DeliveryAmountSheet({
+    required this.balance,
+    required this.sizes,
+    this.title,
+    this.confirmLabel,
+    this.mustBePositive = false,
+  });
+
+  /// Default to the hand-over question and button.
+  final String? title;
+  final String? confirmLabel;
+
+  /// Taking a payment needs some money; handing over may take none.
+  final bool mustBePositive;
 
   @override
   State<_DeliveryAmountSheet> createState() => _DeliveryAmountSheetState();
@@ -607,6 +620,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
   String? _error;
 
   String _fmt(double v) => v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toStringAsFixed(2);
+  String _shown(double v) => NumberFormat.decimalPattern('en_IN').format(v);
 
   @override
   void initState() {
@@ -625,7 +639,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
     final l10n = AppLocalizations.of(context)!;
     final value = double.tryParse(_controller.text.trim());
 
-    if (value == null || value < 0) {
+    if (value == null || value < 0 || (widget.mustBePositive && value == 0)) {
       setState(() => _error = l10n.errEnterValidAmount);
       return;
     }
@@ -669,7 +683,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
               ),
               SizedBox(height: sizes.cardSpacing),
               Text(
-                l10n.deliveryAmountTitle,
+                widget.title ?? l10n.deliveryAmountTitle,
                 style: AppFonts.style(
                   color: AppColors.black,
                   fontSize: sizes.titleFontSize - 2,
@@ -678,7 +692,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
               ),
               const SizedBox(height: 4),
               Text(
-                '${l10n.balanceDueLabel2}: ₹${_fmt(widget.balance)}',
+                '${l10n.balanceDueLabel2}: ₹${_shown(widget.balance)}',
                 style: AppFonts.style(color: AppColors.black.withValues(alpha: 0.55), fontSize: sizes.labelFontSize),
               ),
               SizedBox(height: sizes.cardSpacing * 1.2),
@@ -718,7 +732,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
               ] else if (remaining > 0) ...[
                 const SizedBox(height: 6),
                 Text(
-                  '${l10n.balanceDueLabel2}: ₹${_fmt(remaining.toDouble())}',
+                  '${l10n.balanceDueLabel2}: ₹${_shown(remaining.toDouble())}',
                   style: AppFonts.style(
                     color: Colors.orange.shade700,
                     fontSize: sizes.labelFontSize - 1,
@@ -739,7 +753,7 @@ class _DeliveryAmountSheetState extends State<_DeliveryAmountSheet> {
                     decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(16)),
                     child: Center(
                       child: Text(
-                        l10n.confirmDeliveredButton,
+                        widget.confirmLabel ?? l10n.confirmDeliveredButton,
                         style: AppFonts.style(
                           color: AppColors.white,
                           fontSize: sizes.labelFontSize + 1,
@@ -852,6 +866,7 @@ class _OrderBody extends StatelessWidget {
             ],
           ),
         ],
+        _MoneySection(order: order, onChanged: onChanged),
         if (!order.isQuickOrder) ...[
           SectionLabel(
             l10n.itemsAndMeasurementsLabel,
@@ -947,6 +962,84 @@ Future<void> _shareMeasurementPdf(BuildContext context, OrderDetailModel order) 
         ),
       );
     }
+  }
+}
+
+/// What the order costs, what's been paid and what's owed, with a way to
+/// take money at any time — not only at hand-over.
+class _MoneySection extends StatelessWidget {
+  const _MoneySection({required this.order, required this.onChanged});
+
+  final OrderDetailModel order;
+  final VoidCallback onChanged;
+
+  String _rs(String v) => '₹${NumberFormat.decimalPattern('en_IN').format(double.tryParse(v) ?? 0)}';
+
+  Future<void> _take(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+    final balance = double.tryParse(order.balanceAmount) ?? 0;
+    final amount = await showModalBottomSheet<double>(
+      showDragHandle: false,
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => _DeliveryAmountSheet(
+        balance: balance,
+        sizes: AppSizes.of(context),
+        title: l10n.takePaymentTitle,
+        confirmLabel: l10n.savePaymentButton,
+        mustBePositive: true,
+      ),
+    );
+    if (amount == null || amount <= 0 || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await OrderRepository(ApiClient()).recordPayment(order.id, amount);
+      HapticFeedback.mediumImpact();
+      messenger.showSnackBar(SnackBar(content: Text(l10n.paymentSaved)));
+      onChanged();
+    } catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(e.toString())));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final balance = double.tryParse(order.balanceAmount) ?? 0;
+    final open = !const {'CANCELLED', 'RETURNED'}.contains(order.status.toUpperCase());
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SectionLabel(l10n.wizStepMoney),
+        GroupedRows(
+          children: [
+            FactRow(label: l10n.wizTotal, value: _rs(order.totalAmount)),
+            FactRow(label: l10n.paidSoFarLabel, value: _rs(order.advanceAmount)),
+            FactRow(
+              label: l10n.wizBalance,
+              value: balance > 0 ? _rs(order.balanceAmount) : l10n.fullyPaid,
+              valueColor: balance > 0 ? TpColors.brass : TpColors.statusReady,
+            ),
+            if (open && balance > 0)
+              InkWell(
+                onTap: () => _take(context),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(TpSpace.m, TpSpace.s, TpSpace.m, TpSpace.s),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.currency_rupee_rounded, color: TpColors.brand),
+                      const SizedBox(width: TpSpace.m),
+                      Expanded(child: Text(l10n.takePaymentAction, style: TpText.bodyStrong(color: TpColors.brand))),
+                      const Icon(Icons.chevron_right_rounded, color: TpColors.inkFaint),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
   }
 }
 
